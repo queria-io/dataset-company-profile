@@ -29,12 +29,14 @@ models:
         - "CALL company_profile.set_option('parquet_row_group_size', 2048, schema => 'profile')"
         - "CALL company_profile.set_option('parquet_compression', 'zstd', schema => 'profile')"
       # 分けて書くテーブルは 1 スレッドで書き、法人番号の並びを保つ。書き出しの区切りを全行数 (約 500 万) より大きくして、
-      # shard ごとに 1 ファイルにする (手元の計測でメモリの最大は約 9 GB)
-      profile_company:
-        +partitioned_by: shard
-        +pre-hook:
-          - "SET threads = 1"
-          - "SET partitioned_write_flush_threshold = 6144000"
-        +post-hook:
-          - "RESET threads"
-          - "RESET partitioned_write_flush_threshold"
+      # shard ごとに 1 ファイルにする (手元の計測でメモリの最大は約 9 GB)。
+      # モデルは models/profile/mart/ にあるので、設定も mart の下に書く (profile の直下に書くと効かない)
+      mart:
+        profile_company:
+          +partitioned_by: shard
+          +pre-hook:
+            - "SET threads = 1"
+            - "SET partitioned_write_flush_threshold = 6144000"
+          +post-hook:
+            - "RESET threads"
+            - "RESET partitioned_write_flush_threshold"

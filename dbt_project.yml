@@ -40,3 +40,10 @@ models:
           +post-hook:
             - "RESET threads"
             - "RESET partitioned_write_flush_threshold"
+        # 財務の訂正履歴も法人番号の下 3 桁ごとのファイルに分け、法人番号・決算期・公表日時の順を保つ
+        profile_financials:
+          +partitioned_by: shard
+          +pre-hook:
+            - "SET threads = 1"
+          +post-hook:
+            - "RESET threads"

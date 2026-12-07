@@ -1,6 +1,6 @@
 # 企業カルテ
 
-法人番号を軸に、法人の基本情報・企業属性・上場情報・最新の売上高・人的資本の指標をまとめたデータセットです。補助金と国の落札は 1 件 1 行でも引けます。
+法人番号を軸に、法人の基本情報・企業属性・上場情報・最新の売上高・人的資本の指標をまとめたデータセットです。補助金と国の落札は 1 件 1 行で、有価証券報告書の財務の値は訂正を含めて 1 書類 1 行で引けます。
 
 ## 出典と利用条件
 
@@ -10,7 +10,7 @@ Queria の公開データセットを読んで作ります。
 | --- | --- |
 | 国税庁法人番号公表サイト | `houjin_bangou.main.mart_houjin_bangou`、`houjin_bangou.main.mart_houjin_bangou_history` |
 | gBizINFO | `gbizinfo.main.mart_gbizinfo_company`、`gbizinfo.main.mart_gbizinfo_workplace`、`gbizinfo.main.mart_gbizinfo_subsidy` |
-| EDINET | `edinet.main.mart_companies`、`edinet.main.mart_business_results`、`edinet.main.mart_human_capital` |
+| EDINET | `edinet.main.mart_companies`、`edinet.main.mart_business_results`、`edinet.main.mart_human_capital`、`edinet.main.mart_company_financial_history` |
 | 調達ポータル | `p_portal.main.procurement_award` |
 | 女性の活躍推進企業データベース | `positive_ryouritsu.josei_katsuyaku.company` |
 
@@ -22,6 +22,7 @@ Queria の公開データセットを読んで作ります。
 | --- | --- |
 | `profile.company` | 法人の基本情報・企業属性・上場情報・最新の売上高・人的資本。1 行が現存する 1 法人 |
 | `profile.public_funds` | 法人が受け取った補助金と国の落札。1 行が 1 件 |
+| `profile.financials` | 有報と訂正有報の財務の値と、EDINET で公表された日時。1 行が 1 書類 |
 | `profile.city` | 市区町村ごとの法人数・上場企業・公的なお金・直近 1 年の新設と閉鎖。1 行が 1 市区町村 |
 
 ## 使い方
@@ -45,6 +46,17 @@ SELECT event_date, fund_type, title, amount, issuer,
 FROM company_profile.profile.public_funds
 WHERE corporate_number = '法人番号13桁'
 ORDER BY event_date DESC NULLS LAST;
+```
+
+ある日の時点で公表済みだった決算の値を見る（後の訂正を混ぜない）:
+
+```sql
+SELECT period_end, disclosed_at, is_amendment, revenue, operating_income, net_income, source_url
+FROM company_profile.profile.financials
+WHERE corporate_number = '法人番号13桁'
+  AND disclosed_at <= TIMESTAMP '2024-06-30 23:59:59'
+  AND (superseded_at IS NULL OR superseded_at > TIMESTAMP '2024-06-30 23:59:59')
+ORDER BY period_end;
 ```
 
 市区町村ごとの企業数と公的なお金を比べる:
@@ -103,4 +115,4 @@ ORDER BY company_count DESC;
 
 ## ファイルの分け方
 
-DuckLake のカタログを読まずに Parquet を直接読んで法人番号から 1 行を引けるよう、表は毎回まるごと作り直し、行グループを 2,048 行にしています。法人の表（`profile.company`）は法人番号の下 3 桁（`shard`）ごとのファイルに分け、ファイルの中は法人番号の順に並べています。
+DuckLake のカタログを読まずに Parquet を直接読んで法人番号から 1 行を引けるよう、表は毎回まるごと作り直し、行グループを 2,048 行にしています。法人の表（`profile.company`）と財務の表（`profile.financials`）は法人番号の下 3 桁（`shard`）ごとのファイルに分け、ファイルの中は法人番号の順（財務は法人番号・決算期・公表日時の順）に並べています。

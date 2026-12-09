@@ -66,6 +66,8 @@ spatial_coverage: [JP]
 update_frequency: monthly
 schemas:
   - name: profile
-    title: 企業カルテ
+    title:
+      ja: 企業カルテ
+      en: Company profile
 
 synonyms: [企業カルテ, 法人カルテ, 企業プロファイル, 法人の概要]

@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 市区町村の企業カルテ
-description: |-
-  市区町村ごとの現存法人数・上場企業数・上場企業の平均年間給与の中央値・補助金と国の落札の合計・直近 1 年の法人の新設と閉鎖をまとめた表です。1 行が 1 市区町村です。
+title:
+  ja: 市区町村の企業カルテ
+  en: Company indicators by city
+description:
+  ja: |-
+    市区町村ごとの現存法人数・上場企業数・上場企業の平均年間給与の中央値・補助金と国の落札の合計・直近 1 年の法人の新設と閉鎖を集計したテーブルです。1 行が 1 市区町村です。
 
-  新設と閉鎖の集計期間は period_start 以上 period_end 以下です。新設は法人番号指定年月日、閉鎖は登記記録の閉鎖年月日で数えます。
+    新設と閉鎖の集計期間は `period_start` 以上 `period_end` 以下です。新設は法人番号指定年月日、閉鎖は登記記録の閉鎖年月日で集計します。
+  en: |-
+    Company indicators for each city: the number of active corporations, the number of listed companies, the median of the average annual salary of listed companies, the totals of subsidies and national contract awards, and the numbers of corporations established and closed in the last year. Each row is one city.
+
+    The period for establishments and closures runs from `period_start` to `period_end`, inclusive. Establishments are counted by the corporate number assignment date, and closures by the closure date in the registration record.
 sources: [houjin-bangou, info, disclosure2, p-portal]
 columns:
   - name: prefecture_code
@@ -26,7 +33,7 @@ columns:
     title: 上場企業数
   - name: listed_average_annual_salary_median
     title: 上場企業の平均年間給与の中央値
-    description: 円。平均年間給与を開示した上場企業だけで計算
+    description: 円。平均年間給与を開示した上場企業のみを対象に算出
   - name: subsidy_total_amount
     title: 補助金の合計額
     description: 円

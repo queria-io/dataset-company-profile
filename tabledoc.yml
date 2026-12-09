@@ -1,10 +1,17 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: company_profile
-title: 企業カルテ
-description: |-
-  法人番号を軸に、法人の基本情報・企業属性・上場情報・最新の売上高・人的資本・補助金と国の落札・有価証券報告書の財務の訂正履歴をまとめたデータセットです。
+title:
+  ja: 企業カルテ
+  en: Company profile
+description:
+  ja: |-
+    法人番号を軸に、法人の基本情報・企業属性・上場情報・最新の売上高・人的資本・補助金と国の落札・有価証券報告書の財務の訂正履歴をまとめたデータセットです。
 
-  国税庁法人番号公表サイト、gBizINFO、EDINET、調達ポータル、女性の活躍推進企業データベースの公開データを Queria が加工しています。
+    国税庁法人番号公表サイト、gBizINFO、EDINET、調達ポータル、女性の活躍推進企業データベースの公開データを Queria が加工しています。
+  en: |-
+    A dataset organized around the corporate number. It brings together the basic information of a corporation, company attributes, listing information, the latest sales, human capital, subsidies and national contract awards, and the correction history of financial data in securities reports.
+
+    Queria processes public data from the National Tax Agency Corporate Number Publication Site, gBizINFO, EDINET, the Government Procurement Portal, and the Database for Women's Participation and Career Advancement.
 image: cover.png
 topics:
   - 企業

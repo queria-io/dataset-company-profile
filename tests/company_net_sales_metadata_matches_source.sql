@@ -1,28 +1,28 @@
 with business_results as (
     select *
-    from edinet.main.mart_business_results
-    where corporate_number is not null and year_offset = 0
+    from edinet.filings.business_results
+    where legal_entity_number is not null and year_offset = 0
     qualify row_number() over (
-        partition by corporate_number
-        order by period_end desc nulls last, doc_id desc
+        partition by legal_entity_number
+        order by period_end desc nulls last, document_id desc
     ) = 1
 )
 
 select c.legal_entity_number
 from {{ ref('profile_companies') }} c
-left join business_results b on b.corporate_number = c.legal_entity_number
-left join gbizinfo.main.mart_gbizinfo_company g on g.corporate_number = c.legal_entity_number
+left join business_results b on b.legal_entity_number = c.legal_entity_number
+left join gbizinfo.corporate_activities.companies g on g.legal_entity_number = c.legal_entity_number
 where (
-        c.latest_net_sales_source = 'edinet.main.mart_business_results'
+        c.latest_net_sales_source = 'edinet.filings.business_results'
         and (
             c.latest_net_sales_period is distinct from cast(b.period_end as varchar)
-            or c.latest_net_sales_source_id is distinct from b.doc_id
+            or c.latest_net_sales_source_id is distinct from b.document_id
             or c.latest_net_sales_source_url is distinct from
-                'https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?' || b.doc_id
+                'https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?' || b.document_id
         )
     )
     or (
-        c.latest_net_sales_source = 'gbizinfo.main.mart_gbizinfo_company'
+        c.latest_net_sales_source = 'gbizinfo.corporate_activities.companies'
         and (
             c.latest_net_sales_period is distinct from g.latest_fiscal_year
             or c.latest_net_sales_source_id is not null

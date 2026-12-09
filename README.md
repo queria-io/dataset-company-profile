@@ -8,9 +8,9 @@ Queria の公開データセットを読んで作ります。
 
 | 原典 | 使うテーブル |
 | --- | --- |
-| 国税庁法人番号公表サイト | `houjin_bangou.main.mart_houjin_bangou`、`houjin_bangou.main.mart_houjin_bangou_history` |
-| gBizINFO | `gbizinfo.main.mart_gbizinfo_company`、`gbizinfo.main.mart_gbizinfo_workplace`、`gbizinfo.main.mart_gbizinfo_subsidy` |
-| EDINET | `edinet.main.mart_companies`、`edinet.main.mart_business_results`、`edinet.main.mart_human_capital`、`edinet.main.mart_company_financial_history` |
+| 国税庁法人番号公表サイト | `houjin_bangou.legal_entities.legal_entity_numbers`、`houjin_bangou.legal_entities.legal_entity_number_changes` |
+| gBizINFO | `gbizinfo.corporate_activities.companies`、`gbizinfo.corporate_activities.workplaces`、`gbizinfo.corporate_activities.subsidies` |
+| EDINET | `edinet.filings.companies`、`edinet.filings.business_results`、`edinet.filings.human_capital`、`edinet.filings.company_financial_history` |
 | 調達ポータル | `p_portal.main.procurement_award` |
 | 女性の活躍推進企業データベース | `positive_ryouritsu.josei_katsuyaku.company` |
 
@@ -73,7 +73,7 @@ ORDER BY company_count DESC;
 
 ## 作り方と注意
 
-- 母集団は `houjin_bangou.main.mart_houjin_bangou` にある現存法人です
+- 母集団は `houjin_bangou.legal_entities.legal_entity_numbers` にある現存法人です
 - 市区町村コードは 5 桁、全国地方公共団体コードは検査数字付きの 6 桁です
 - 平均年間給与は EDINET の提出会社単体の値です
 - 女性管理職比率は出典の単位をそろえた百分率です

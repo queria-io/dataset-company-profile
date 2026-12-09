@@ -82,32 +82,32 @@ select
     end as company_kind,
     h.prefecture_code,
     h.prefecture,
-    h.prefecture_code || h.city_code as city_code,
+    h.city_code,
     h.local_government_code,
     h.city_and_county,
     h.assignment_date,
-    'houjin_bangou.main.mart_houjin_bangou' as base_source,
+    'houjin_bangou.legal_entities.legal_entity_numbers' as base_source,
     h.update_date as base_as_of,
 
     g.capital_stock,
-    if(g.capital_stock is not null, 'gbizinfo.main.mart_gbizinfo_company', null) as capital_stock_source,
+    if(g.capital_stock is not null, 'gbizinfo.corporate_activities.companies', null) as capital_stock_source,
     cast(null as date) as capital_stock_as_of,
     g.employee_number,
-    if(g.employee_number is not null, 'gbizinfo.main.mart_gbizinfo_company', null) as employee_number_source,
+    if(g.employee_number is not null, 'gbizinfo.corporate_activities.companies', null) as employee_number_source,
     cast(null as date) as employee_number_as_of,
     g.date_of_establishment as establishment_date,
     coalesce(year(g.date_of_establishment), g.founding_year) as establishment_year,
     if(
         g.date_of_establishment is not null or g.founding_year is not null,
-        'gbizinfo.main.mart_gbizinfo_company',
+        'gbizinfo.corporate_activities.companies',
         null
     ) as establishment_source,
     cast(null as date) as establishment_as_of,
     coalesce(e.industry, m.industry, g.business_items) as industry,
     case
-        when e.industry is not null then 'edinet.main.mart_companies'
+        when e.industry is not null then 'edinet.filings.companies'
         when m.industry is not null then 'positive_ryouritsu.josei_katsuyaku.company'
-        when g.business_items is not null then 'gbizinfo.main.mart_gbizinfo_company'
+        when g.business_items is not null then 'gbizinfo.corporate_activities.companies'
     end as industry_source,
     if(
         e.industry is not null,
@@ -142,7 +142,7 @@ select
     end as securities_code,
     case
         when e.listing_status = '非上場' then null
-        when e.securities_code is not null then 'edinet.main.mart_companies'
+        when e.securities_code is not null then 'edinet.filings.companies'
         when e.listing_status is distinct from '非上場' and m.securities_code is not null
             then 'positive_ryouritsu.josei_katsuyaku.company'
     end as securities_code_source,
@@ -159,7 +159,7 @@ select
         null
     ) as securities_code_as_of,
     case
-        when e.listing_status is not null then 'edinet.main.mart_companies'
+        when e.listing_status is not null then 'edinet.filings.companies'
         when m.market_segment is not null then 'positive_ryouritsu.josei_katsuyaku.company'
     end as listing_source,
     if(
@@ -175,8 +175,8 @@ select
         when g.latest_net_sales is not null then g.latest_fiscal_year
     end as latest_net_sales_period,
     case
-        when b.net_sales is not null then 'edinet.main.mart_business_results'
-        when g.latest_net_sales is not null then 'gbizinfo.main.mart_gbizinfo_company'
+        when b.net_sales is not null then 'edinet.filings.business_results'
+        when g.latest_net_sales is not null then 'gbizinfo.corporate_activities.companies'
     end as latest_net_sales_source,
     if(b.net_sales is not null, b.document_id, null) as latest_net_sales_source_id,
     if(
@@ -186,7 +186,7 @@ select
     ) as latest_net_sales_source_url,
 
     hc.average_annual_salary,
-    if(hc.average_annual_salary is not null, 'edinet.main.mart_human_capital', null) as average_annual_salary_source,
+    if(hc.average_annual_salary is not null, 'edinet.filings.human_capital', null) as average_annual_salary_source,
     if(hc.average_annual_salary is not null, hc.document_id, null) as average_annual_salary_source_id,
     if(
         hc.average_annual_salary is not null,
@@ -196,8 +196,8 @@ select
     if(hc.average_annual_salary is not null, hc.period_end, null) as average_annual_salary_as_of,
     coalesce(hc.average_age, g.avg_age) as average_age,
     case
-        when hc.average_age is not null then 'edinet.main.mart_human_capital'
-        when g.avg_age is not null then 'gbizinfo.main.mart_gbizinfo_company'
+        when hc.average_age is not null then 'edinet.filings.human_capital'
+        when g.avg_age is not null then 'gbizinfo.corporate_activities.companies'
     end as average_age_source,
     if(hc.average_age is not null, hc.document_id, null) as average_age_source_id,
     if(
@@ -212,9 +212,9 @@ select
         w.female_manager_ratio
     ) as female_manager_ratio,
     case
-        when hc.female_manager_ratio is not null then 'edinet.main.mart_human_capital'
+        when hc.female_manager_ratio is not null then 'edinet.filings.human_capital'
         when m.women_in_management_pct is not null then 'positive_ryouritsu.josei_katsuyaku.company'
-        when w.female_manager_ratio is not null then 'gbizinfo.main.mart_gbizinfo_workplace'
+        when w.female_manager_ratio is not null then 'gbizinfo.corporate_activities.workplaces'
     end as female_manager_ratio_source,
     if(hc.female_manager_ratio is not null, hc.document_id, null) as female_manager_ratio_source_id,
     if(
@@ -232,7 +232,7 @@ select
         when s.subsidy_count is null then 0
         else s.subsidy_total_amount
     end as subsidy_total_amount,
-    'gbizinfo.main.mart_gbizinfo_subsidy' as subsidy_source,
+    'gbizinfo.corporate_activities.subsidies' as subsidy_source,
     s.subsidy_as_of,
     coalesce(p.procurement_count, 0) as procurement_count,
     coalesce(p.procurement_total_amount, 0) as procurement_total_amount,

@@ -35,7 +35,7 @@ funds_summary as (
 
 history_summary as (
     select
-        prefecture_code || city_code as city_code,
+        city_code,
         count(distinct legal_entity_number) filter (
             where process = '01'
               and assignment_date between current_date - interval '1 year' and current_date
@@ -45,8 +45,8 @@ history_summary as (
               and close_date between current_date - interval '1 year' and current_date
         ) as closed_company_count_last_year
     from {{ ref('stg_houjin_bangou_history') }}
-    where prefecture_code is not null and city_code is not null
-    group by prefecture_code, city_code
+    where city_code is not null
+    group by city_code
 )
 
 select
@@ -68,9 +68,9 @@ select
     cast(current_date - interval '1 year' as date) as period_start,
     current_date as period_end,
     f.public_funds_as_of,
-    'company_profile.profile.company' as company_source,
+    'company_profile.profile.companies' as company_source,
     'company_profile.profile.public_funds' as public_funds_source,
-    'houjin_bangou.main.mart_houjin_bangou_history' as company_history_source
+    'houjin_bangou.legal_entities.legal_entity_number_changes' as company_history_source
 from company_summary c
 left join funds_summary f using (city_code)
 left join history_summary h using (city_code)

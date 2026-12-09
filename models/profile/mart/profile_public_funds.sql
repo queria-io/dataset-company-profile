@@ -8,7 +8,7 @@ with funds as (
         certification_date as event_date,
         issuer,
         'gbizinfo' as source_dataset,
-        'main.mart_gbizinfo_subsidy' as source_table,
+        'corporate_activities.subsidies' as source_table,
         cast(null as varchar) as source_record_id
     from {{ ref('stg_gbizinfo_subsidy') }}
     where legal_entity_number is not null

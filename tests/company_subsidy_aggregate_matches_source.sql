@@ -1,17 +1,17 @@
 with subsidy as (
     select
-        corporate_number,
+        legal_entity_number,
         count(*) as subsidy_count,
         count(*) filter (where amount is null) as null_amount_count,
         sum(amount) as known_total_amount
-    from gbizinfo.main.mart_gbizinfo_subsidy
-    where corporate_number is not null
-    group by corporate_number
+    from gbizinfo.corporate_activities.subsidies
+    where legal_entity_number is not null
+    group by legal_entity_number
 )
 
 select c.legal_entity_number
 from {{ ref('profile_companies') }} c
-left join subsidy s on s.corporate_number = c.legal_entity_number
+left join subsidy s on s.legal_entity_number = c.legal_entity_number
 where c.subsidy_count is distinct from coalesce(s.subsidy_count, 0)
    or c.subsidy_total_amount is distinct from case
        when s.subsidy_count is null then 0

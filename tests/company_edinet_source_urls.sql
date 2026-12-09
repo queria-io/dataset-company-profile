@@ -1,5 +1,5 @@
-select corporate_number
-from {{ ref('profile_company') }}
+select legal_entity_number
+from {{ ref('profile_companies') }}
 where (
         industry_source = 'edinet.main.mart_companies'
         and industry_source_url is distinct from

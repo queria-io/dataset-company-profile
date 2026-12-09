@@ -1,10 +1,10 @@
 select
-    corporate_number,
+    legal_entity_number,
     is_listed,
     listing_status,
     market_segment,
     securities_code
-from {{ ref('profile_company') }}
+from {{ ref('profile_companies') }}
 where listing_status = '非上場'
   and (
       is_listed is distinct from false

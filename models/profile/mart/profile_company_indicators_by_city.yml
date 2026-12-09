@@ -1,15 +1,15 @@
 version: 2
 
 models:
-  - name: profile_city
+  - name: profile_company_indicators_by_city
     columns:
       - name: prefecture_code
         data_tests: [not_null]
-      - name: prefecture_name
+      - name: prefecture
       - name: city_code
         data_tests: [unique, not_null]
-      - name: lg_code
-      - name: city_name
+      - name: local_government_code
+      - name: city_and_county
       - name: company_count
       - name: listed_company_count
       - name: listed_average_annual_salary_median

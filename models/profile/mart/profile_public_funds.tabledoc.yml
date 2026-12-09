@@ -9,10 +9,10 @@ columns:
   - name: fund_id
     title: 行 ID
     description: 出典・法人番号・内容・金額・日付のハッシュと、同じ内容の行内の連番から作った識別子
-  - name: corporate_number
+  - name: legal_entity_number
     title: 法人番号
     description: 13 桁
-    entity: corporate_number
+    entity: legal_entity_number
   - name: company_name
     title: 商号または名称
     description: 原典に記載された名称

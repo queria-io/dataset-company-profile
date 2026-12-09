@@ -9,9 +9,9 @@ with subsidy as (
     group by corporate_number
 )
 
-select c.corporate_number
-from {{ ref('profile_company') }} c
-left join subsidy s using (corporate_number)
+select c.legal_entity_number
+from {{ ref('profile_companies') }} c
+left join subsidy s on s.corporate_number = c.legal_entity_number
 where c.subsidy_count is distinct from coalesce(s.subsidy_count, 0)
    or c.subsidy_total_amount is distinct from case
        when s.subsidy_count is null then 0

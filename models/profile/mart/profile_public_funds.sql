@@ -1,8 +1,6 @@
-{{ config(alias='public_funds') }}
-
 with funds as (
     select
-        corporate_number,
+        legal_entity_number,
         name as company_name,
         'subsidy' as fund_type,
         title,
@@ -13,12 +11,12 @@ with funds as (
         'main.mart_gbizinfo_subsidy' as source_table,
         cast(null as varchar) as source_record_id
     from {{ ref('stg_gbizinfo_subsidy') }}
-    where corporate_number is not null
+    where legal_entity_number is not null
 
     union all
 
     select
-        corporate_number,
+        legal_entity_number,
         trade_name as company_name,
         'procurement' as fund_type,
         procurement_item_name as title,
@@ -29,7 +27,7 @@ with funds as (
         'main.procurement_award' as source_table,
         procurement_item_no as source_record_id
     from {{ ref('stg_p_portal_procurement_award') }}
-    where corporate_number is not null
+    where legal_entity_number is not null
 ),
 
 funds_with_id as (
@@ -40,7 +38,7 @@ funds_with_id as (
             source_dataset,
             source_table,
             coalesce(source_record_id, ''),
-            corporate_number,
+            legal_entity_number,
             coalesce(title, ''),
             coalesce(cast(amount as varchar), ''),
             coalesce(cast(event_date as varchar), ''),
@@ -52,9 +50,9 @@ funds_with_id as (
 select
     fund_id_base || '-' || row_number() over (
         partition by fund_id_base
-        order by source_dataset, source_table, corporate_number
+        order by source_dataset, source_table, legal_entity_number
     ) as fund_id,
-    corporate_number,
+    legal_entity_number,
     company_name,
     fund_type,
     title,
@@ -65,4 +63,4 @@ select
     source_table,
     source_record_id
 from funds_with_id
-order by corporate_number, event_date, fund_type, fund_id
+order by legal_entity_number, event_date, fund_type, fund_id

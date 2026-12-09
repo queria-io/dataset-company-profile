@@ -1,21 +1,21 @@
 version: 2
 
 models:
-  - name: profile_company
+  - name: profile_companies
     columns:
       - name: shard
         data_tests: [not_null]
-      - name: corporate_number
+      - name: legal_entity_number
         data_tests: [unique, not_null]
       - name: name
         data_tests: [not_null]
       - name: company_kind_code
       - name: company_kind
       - name: prefecture_code
-      - name: prefecture_name
+      - name: prefecture
       - name: city_code
-      - name: lg_code
-      - name: city_name
+      - name: local_government_code
+      - name: city_and_county
       - name: assignment_date
       - name: base_source
       - name: base_as_of

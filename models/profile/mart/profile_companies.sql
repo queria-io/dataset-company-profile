@@ -1,11 +1,9 @@
-{{ config(alias='company') }}
-
 with edinet_company as (
     select *
     from {{ ref('stg_edinet_companies') }}
-    where corporate_number is not null
+    where legal_entity_number is not null
     qualify row_number() over (
-        partition by corporate_number
+        partition by legal_entity_number
         order by (listing_status = '上場') desc, edinet_code
     ) = 1
 ),
@@ -13,9 +11,9 @@ with edinet_company as (
 josei_company as (
     select *
     from {{ ref('stg_positive_ryouritsu_company') }}
-    where corporate_number is not null
+    where legal_entity_number is not null
     qualify row_number() over (
-        partition by corporate_number
+        partition by legal_entity_number
         order by last_updated desc nulls last, company_name
     ) = 1
 ),
@@ -23,51 +21,51 @@ josei_company as (
 business_results as (
     select *
     from {{ ref('stg_edinet_business_results') }}
-    where corporate_number is not null and year_offset = 0
+    where legal_entity_number is not null and year_offset = 0
     qualify row_number() over (
-        partition by corporate_number
-        order by period_end desc nulls last, doc_id desc
+        partition by legal_entity_number
+        order by period_end desc nulls last, document_id desc
     ) = 1
 ),
 
 human_capital as (
     select *
     from {{ ref('stg_edinet_human_capital') }}
-    where corporate_number is not null
+    where legal_entity_number is not null
     qualify row_number() over (
-        partition by corporate_number
-        order by period_end desc nulls last, submit_date desc nulls last, doc_id desc
+        partition by legal_entity_number
+        order by period_end desc nulls last, submit_date desc nulls last, document_id desc
     ) = 1
 ),
 
 subsidy as (
     select
-        corporate_number,
+        legal_entity_number,
         count(*) as subsidy_count,
         case
             when count(amount) = count(*) then sum(amount)
         end as subsidy_total_amount,
         max(certification_date) as subsidy_as_of
     from {{ ref('stg_gbizinfo_subsidy') }}
-    where corporate_number is not null
-    group by corporate_number
+    where legal_entity_number is not null
+    group by legal_entity_number
 ),
 
 procurement as (
     select
-        corporate_number,
+        legal_entity_number,
         count(*) as procurement_count,
         sum(award_price) as procurement_total_amount,
         max(award_date) as procurement_as_of
     from {{ ref('stg_p_portal_procurement_award') }}
-    where corporate_number is not null
-    group by corporate_number
+    where legal_entity_number is not null
+    group by legal_entity_number
 )
 
 select
     -- 法人番号から 1 件を引くときに読むファイル (法人番号の下 3 桁ごとに分けて書く。dbt_project.yml)
-    right(h.corporate_number, 3) as shard,
-    h.corporate_number,
+    right(h.legal_entity_number, 3) as shard,
+    h.legal_entity_number,
     h.name,
     h.kind as company_kind_code,
     case h.kind
@@ -83,10 +81,10 @@ select
         when '499' then 'その他'
     end as company_kind,
     h.prefecture_code,
-    h.prefecture_name,
+    h.prefecture,
     h.prefecture_code || h.city_code as city_code,
-    h.lg_code,
-    h.city_name,
+    h.local_government_code,
+    h.city_and_county,
     h.assignment_date,
     'houjin_bangou.main.mart_houjin_bangou' as base_source,
     h.update_date as base_as_of,
@@ -139,22 +137,22 @@ select
     ) as market_segment_as_of,
     case
         when e.listing_status = '非上場' then null
-        when e.sec_code is not null then e.sec_code
+        when e.securities_code is not null then e.securities_code
         else m.securities_code
     end as securities_code,
     case
         when e.listing_status = '非上場' then null
-        when e.sec_code is not null then 'edinet.main.mart_companies'
+        when e.securities_code is not null then 'edinet.main.mart_companies'
         when e.listing_status is distinct from '非上場' and m.securities_code is not null
             then 'positive_ryouritsu.josei_katsuyaku.company'
     end as securities_code_source,
     if(
-        e.listing_status is distinct from '非上場' and e.sec_code is not null,
+        e.listing_status is distinct from '非上場' and e.securities_code is not null,
         'https://disclosure2dl.edinet-fsa.go.jp/searchdocument/codelist/Edinetcode.zip',
         null
     ) as securities_code_source_url,
     if(
-        e.sec_code is null
+        e.securities_code is null
             and e.listing_status is distinct from '非上場'
             and m.securities_code is not null,
         m.last_updated,
@@ -180,19 +178,19 @@ select
         when b.net_sales is not null then 'edinet.main.mart_business_results'
         when g.latest_net_sales is not null then 'gbizinfo.main.mart_gbizinfo_company'
     end as latest_net_sales_source,
-    if(b.net_sales is not null, b.doc_id, null) as latest_net_sales_source_id,
+    if(b.net_sales is not null, b.document_id, null) as latest_net_sales_source_id,
     if(
         b.net_sales is not null,
-        'https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?' || b.doc_id,
+        'https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?' || b.document_id,
         null
     ) as latest_net_sales_source_url,
 
     hc.average_annual_salary,
     if(hc.average_annual_salary is not null, 'edinet.main.mart_human_capital', null) as average_annual_salary_source,
-    if(hc.average_annual_salary is not null, hc.doc_id, null) as average_annual_salary_source_id,
+    if(hc.average_annual_salary is not null, hc.document_id, null) as average_annual_salary_source_id,
     if(
         hc.average_annual_salary is not null,
-        'https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?' || hc.doc_id,
+        'https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?' || hc.document_id,
         null
     ) as average_annual_salary_source_url,
     if(hc.average_annual_salary is not null, hc.period_end, null) as average_annual_salary_as_of,
@@ -201,10 +199,10 @@ select
         when hc.average_age is not null then 'edinet.main.mart_human_capital'
         when g.avg_age is not null then 'gbizinfo.main.mart_gbizinfo_company'
     end as average_age_source,
-    if(hc.average_age is not null, hc.doc_id, null) as average_age_source_id,
+    if(hc.average_age is not null, hc.document_id, null) as average_age_source_id,
     if(
         hc.average_age is not null,
-        'https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?' || hc.doc_id,
+        'https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?' || hc.document_id,
         null
     ) as average_age_source_url,
     if(hc.average_age is not null, hc.period_end, null) as average_age_as_of,
@@ -218,10 +216,10 @@ select
         when m.women_in_management_pct is not null then 'positive_ryouritsu.josei_katsuyaku.company'
         when w.female_manager_ratio is not null then 'gbizinfo.main.mart_gbizinfo_workplace'
     end as female_manager_ratio_source,
-    if(hc.female_manager_ratio is not null, hc.doc_id, null) as female_manager_ratio_source_id,
+    if(hc.female_manager_ratio is not null, hc.document_id, null) as female_manager_ratio_source_id,
     if(
         hc.female_manager_ratio is not null,
-        'https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?' || hc.doc_id,
+        'https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?' || hc.document_id,
         null
     ) as female_manager_ratio_source_url,
     case
@@ -241,12 +239,12 @@ select
     'p_portal.main.procurement_award' as procurement_source,
     p.procurement_as_of
 from {{ ref('stg_houjin_bangou') }} h
-left join {{ ref('stg_gbizinfo_company') }} g using (corporate_number)
-left join {{ ref('stg_gbizinfo_workplace') }} w using (corporate_number)
-left join edinet_company e using (corporate_number)
-left join josei_company m using (corporate_number)
-left join business_results b using (corporate_number)
-left join human_capital hc using (corporate_number)
-left join subsidy s using (corporate_number)
-left join procurement p using (corporate_number)
-order by h.corporate_number
+left join {{ ref('stg_gbizinfo_company') }} g using (legal_entity_number)
+left join {{ ref('stg_gbizinfo_workplace') }} w using (legal_entity_number)
+left join edinet_company e using (legal_entity_number)
+left join josei_company m using (legal_entity_number)
+left join business_results b using (legal_entity_number)
+left join human_capital hc using (legal_entity_number)
+left join subsidy s using (legal_entity_number)
+left join procurement p using (legal_entity_number)
+order by h.legal_entity_number

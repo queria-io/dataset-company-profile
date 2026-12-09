@@ -6,6 +6,9 @@ profile: "company_profile"
 model-paths: ["models"]
 macro-paths: ["shared/macros"]
 
+vars:
+  public_names: true
+
 clean-targets:
   - "target"
   - "dbt_packages"
@@ -32,7 +35,7 @@ models:
       # shard ごとに 1 ファイルにする (手元の計測でメモリの最大は約 9 GB)。
       # モデルは models/profile/mart/ にあるので、設定も mart の下に書く (profile の直下に書くと効かない)
       mart:
-        profile_company:
+        profile_companies:
           +partitioned_by: shard
           +pre-hook:
             - "SET threads = 1"

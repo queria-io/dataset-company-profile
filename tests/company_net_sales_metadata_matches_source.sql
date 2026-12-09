@@ -8,10 +8,10 @@ with business_results as (
     ) = 1
 )
 
-select c.corporate_number
-from {{ ref('profile_company') }} c
-left join business_results b using (corporate_number)
-left join gbizinfo.main.mart_gbizinfo_company g using (corporate_number)
+select c.legal_entity_number
+from {{ ref('profile_companies') }} c
+left join business_results b on b.corporate_number = c.legal_entity_number
+left join gbizinfo.main.mart_gbizinfo_company g on g.corporate_number = c.legal_entity_number
 where (
         c.latest_net_sales_source = 'edinet.main.mart_business_results'
         and (

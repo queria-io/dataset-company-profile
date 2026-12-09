@@ -3,7 +3,7 @@ with coverage as (
         count(*) as listed_company_count,
         count(*) filter (where city_code is not null)::double
             / nullif(count(*), 0) as ratio
-    from {{ ref('profile_company') }}
+    from {{ ref('profile_companies') }}
     where is_listed
 )
 

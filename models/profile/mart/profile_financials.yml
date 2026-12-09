@@ -5,11 +5,11 @@ models:
     columns:
       - name: shard
         data_tests: [not_null]
-      - name: corporate_number
+      - name: legal_entity_number
         data_tests: [not_null]
       - name: period_end
         data_tests: [not_null]
       - name: disclosed_at
         data_tests: [not_null]
-      - name: doc_id
+      - name: document_id
         data_tests: [unique, not_null]

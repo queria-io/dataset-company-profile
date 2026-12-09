@@ -1,14 +1,21 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 法人が受け取った公的なお金
-description: |-
-  法人が受け取った補助金と国の落札を 1 件 1 行にそろえた表です。法人番号で company と結合できます。
+title:
+  ja: 法人が受け取った公的なお金
+  en: Public funds received by corporations
+description:
+  ja: |-
+    法人が受け取った補助金と国の落札を、1 件 1 行で収録したテーブルです。法人番号で `companies` テーブルと結合できます。
 
-  補助金は gBizINFO、国の落札は調達ポータルから読みます。gBizINFO の補助金には原本 ID がないため、該当する source_record_id は NULL です。Jグランツは制度の公募情報で受給法人を持たないため、この表には含めません。
+    補助金は gBizINFO、国の落札は調達ポータルから取得します。gBizINFO の補助金には原本 ID がないため、該当する `source_record_id` は NULL です。Jグランツは制度の公募情報で受給法人を持たないため、このテーブルには含めません。
+  en: |-
+    Subsidies and national contract awards received by corporations, one row per record. Join to the `companies` table by corporate number.
+
+    Subsidies come from gBizINFO and national contract awards from the Government Procurement Portal. gBizINFO subsidies have no identifier in the original data, so `source_record_id` is NULL for them. Jgrants (Jグランツ) is not included because it publishes calls for applications for subsidy programs and has no recipient corporations.
 sources: [info, p-portal]
 columns:
   - name: fund_id
     title: 行 ID
-    description: 出典・法人番号・内容・金額・日付のハッシュと、同じ内容の行内の連番から作った識別子
+    description: 出典・法人番号・内容・金額・日付のハッシュと、同じ内容の行の連番から作った識別子
   - name: legal_entity_number
     title: 法人番号
     description: 13 桁

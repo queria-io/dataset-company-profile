@@ -1,14 +1,21 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 企業カルテ
-description: |-
-  法人番号を軸に、法人の基本情報・企業属性・上場情報・最新の売上高・人的資本・補助金と国の落札の集計を 1 行にまとめた表です。1 行が国税庁法人番号公表サイトにある現存法人 1 つです。
+title:
+  ja: 企業カルテ
+  en: Company profile
+description:
+  ja: |-
+    法人番号を軸に、法人の基本情報・企業属性・上場情報・最新の売上高・人的資本・補助金と国の落札の集計を 1 行に結合したテーブルです。1 行が国税庁法人番号公表サイトにある現存法人 1 つです。
 
-  値の出典は対応する source、原本 URL は source_url、時点は as_of または period、原本の識別子は source_id の列で確認できます。元テーブルに原本 URL、時点または原本 ID がない場合は NULL です。
+    各値の出典は `<項目>_source`、原本の URL は `<項目>_source_url`、時点は `<項目>_as_of` または `<項目>_period`、原本の識別子は `<項目>_source_id` の列で確認できます。出典のテーブルに原本の URL・時点・識別子がない場合は NULL です。
+  en: |-
+    One row per active corporation listed on the National Tax Agency Corporate Number Publication Site. Each row combines the corporation's basic information, company attributes, listing information, latest sales, human capital data, and totals of subsidies and national contract awards, keyed by the corporate number.
+
+    For each item, the source is in `<item>_source`, the URL of the original in `<item>_source_url`, the point in time in `<item>_as_of` or `<item>_period`, and the identifier of the original in `<item>_source_id`. A column is NULL when the source table has no original URL, point in time, or identifier.
 sources: [houjin-bangou, info, disclosure2, p-portal, positivedb]
 columns:
   - name: shard
     title: 法人番号の下 3 桁
-    description: ファイルを分ける単位。法人番号から 1 件を引くときに、読むファイルを決める
+    description: ファイルを分ける単位。法人番号から 1 件を取得するときに、読むファイルを決める
   - name: legal_entity_number
     title: 法人番号
     description: 13 桁

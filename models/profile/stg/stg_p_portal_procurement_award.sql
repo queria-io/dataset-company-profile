@@ -1,8 +1,8 @@
 {# p_portal.main.procurement_award を読む。Queria の公開データセットの表をこのデータセットの raw とみなす。
-   列は配布元の語彙の名前 (legal_entity_number など) なので、このデータセットの名前にそろえる #}
+   使う列だけを選び、このデータセットの名前にそろえる #}
 
 select
-    legal_entity_number as corporate_number,
+    legal_entity_number,
     award_party as trade_name,
     project_name as procurement_item_name,
     award_price,

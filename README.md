@@ -8,9 +8,9 @@ Queria の公開データセットを読んで作ります。
 
 | 原典 | 使うテーブル |
 | --- | --- |
-| 国税庁法人番号公表サイト | `houjin_bangou.main.mart_houjin_bangou`、`houjin_bangou.main.mart_houjin_bangou_history` |
-| gBizINFO | `gbizinfo.main.mart_gbizinfo_company`、`gbizinfo.main.mart_gbizinfo_workplace`、`gbizinfo.main.mart_gbizinfo_subsidy` |
-| EDINET | `edinet.main.mart_companies`、`edinet.main.mart_business_results`、`edinet.main.mart_human_capital`、`edinet.main.mart_company_financial_history` |
+| 国税庁法人番号公表サイト | `houjin_bangou.legal_entities.legal_entity_numbers`、`houjin_bangou.legal_entities.legal_entity_number_changes` |
+| gBizINFO | `gbizinfo.corporate_activities.companies`、`gbizinfo.corporate_activities.workplaces`、`gbizinfo.corporate_activities.subsidies` |
+| EDINET | `edinet.filings.companies`、`edinet.filings.business_results`、`edinet.filings.human_capital`、`edinet.filings.company_financial_history` |
 | 調達ポータル | `p_portal.main.procurement_award` |
 | 女性の活躍推進企業データベース | `positive_ryouritsu.josei_katsuyaku.company` |
 
@@ -20,20 +20,20 @@ Queria の公開データセットを読んで作ります。
 
 | テーブル | 内容 |
 | --- | --- |
-| `profile.company` | 法人の基本情報・企業属性・上場情報・最新の売上高・人的資本。1 行が現存する 1 法人 |
+| `profile.companies` | 法人の基本情報・企業属性・上場情報・最新の売上高・人的資本。1 行が現存する 1 法人 |
 | `profile.public_funds` | 法人が受け取った補助金と国の落札。1 行が 1 件 |
 | `profile.financials` | 有報と訂正有報の財務の値と、EDINET で公表された日時。1 行が 1 書類 |
-| `profile.city` | 市区町村ごとの法人数・上場企業・公的なお金・直近 1 年の新設と閉鎖。1 行が 1 市区町村 |
+| `profile.company_indicators_by_city` | 市区町村ごとの法人数・上場企業・公的なお金・直近 1 年の新設と閉鎖。1 行が 1 市区町村 |
 
 ## 使い方
 
 上場企業を平均年間給与の高い順に並べる:
 
 ```sql
-SELECT corporate_number, name, city_name, market_segment,
+SELECT legal_entity_number, name, city_and_county, market_segment,
        average_annual_salary, average_annual_salary_as_of,
        average_annual_salary_source_url
-FROM company_profile.profile.company
+FROM company_profile.profile.companies
 WHERE is_listed
 ORDER BY average_annual_salary DESC NULLS LAST;
 ```
@@ -44,7 +44,7 @@ ORDER BY average_annual_salary DESC NULLS LAST;
 SELECT event_date, fund_type, title, amount, issuer,
        source_table, source_record_id
 FROM company_profile.profile.public_funds
-WHERE corporate_number = '法人番号13桁'
+WHERE legal_entity_number = '法人番号13桁'
 ORDER BY event_date DESC NULLS LAST;
 ```
 
@@ -53,7 +53,7 @@ ORDER BY event_date DESC NULLS LAST;
 ```sql
 SELECT period_end, disclosed_at, is_amendment, revenue, operating_income, net_income, source_url
 FROM company_profile.profile.financials
-WHERE corporate_number = '法人番号13桁'
+WHERE legal_entity_number = '法人番号13桁'
   AND disclosed_at <= TIMESTAMP '2024-06-30 23:59:59'
   AND (superseded_at IS NULL OR superseded_at > TIMESTAMP '2024-06-30 23:59:59')
 ORDER BY period_end;
@@ -62,18 +62,18 @@ ORDER BY period_end;
 市区町村ごとの企業数と公的なお金を比べる:
 
 ```sql
-SELECT city_name, company_count, listed_company_count,
+SELECT city_and_county, company_count, listed_company_count,
        listed_average_annual_salary_median,
        subsidy_total_amount, procurement_total_amount,
        new_company_count_last_year, closed_company_count_last_year
-FROM company_profile.profile.city
+FROM company_profile.profile.company_indicators_by_city
 WHERE prefecture_code = '13'
 ORDER BY company_count DESC;
 ```
 
 ## 作り方と注意
 
-- 母集団は `houjin_bangou.main.mart_houjin_bangou` にある現存法人です
+- 母集団は `houjin_bangou.legal_entities.legal_entity_numbers` にある現存法人です
 - 市区町村コードは 5 桁、全国地方公共団体コードは検査数字付きの 6 桁です
 - 平均年間給与は EDINET の提出会社単体の値です
 - 女性管理職比率は出典の単位をそろえた百分率です
@@ -88,7 +88,7 @@ ORDER BY company_count DESC;
 
 ## 主要列の取得率
 
-2026-11-08 に、`profile.company` の母集団 5,021,418 法人に対する NULL でない値を集計しました。
+2026-11-08 に、`profile.companies` の母集団 5,021,418 法人に対する NULL でない値を集計しました。
 
 | 列 | 取得行数 | 取得率 |
 | --- | ---: | ---: |
@@ -107,12 +107,12 @@ ORDER BY company_count DESC;
 
 | 日付 | 対象 | 原因 | 影響行数 |
 | --- | --- | --- | ---: |
-| 2026-11-09 | `profile.company` の市場区分・証券コード | EDINET が非上場でも、EDINET または MHLW の証券コード・市場区分を残していた | 44 |
-| 2026-11-09 | `profile.company.latest_net_sales_period` | 売上高を gBizINFO にフォールバックしても、期だけ EDINET を優先していた | 84 |
-| 2026-11-09 | `profile.company.subsidy_total_amount`、`profile.city.subsidy_total_amount` | 金額不明の補助金を合計から除外し、全件不明の法人を 0 円にしていた | 237 法人、153 市区町村 |
-| 2026-11-09 | `profile.company` の EDINET 由来の値 | 原本 URL の列がなかった | 6,965 |
+| 2026-11-09 | `profile.companies` の市場区分・証券コード | EDINET が非上場でも、EDINET または MHLW の証券コード・市場区分を残していた | 44 |
+| 2026-11-09 | `profile.companies.latest_net_sales_period` | 売上高を gBizINFO にフォールバックしても、期だけ EDINET を優先していた | 84 |
+| 2026-11-09 | `profile.companies.subsidy_total_amount`、`profile.company_indicators_by_city.subsidy_total_amount` | 金額不明の補助金を合計から除外し、全件不明の法人を 0 円にしていた | 237 法人、153 市区町村 |
+| 2026-11-09 | `profile.companies` の EDINET 由来の値 | 原本 URL の列がなかった | 6,965 |
 | 2026-11-09 | 上場企業の市区町村コード取得率の試験 | 上場企業が 0 件のとき、比率が NULL になって試験が成功していた | データ行への影響なし |
 
 ## ファイルの分け方
 
-DuckLake のカタログを読まずに Parquet を直接読んで法人番号から 1 行を引けるよう、表は毎回まるごと作り直し、行グループを 2,048 行にしています。法人の表（`profile.company`）と財務の表（`profile.financials`）は法人番号の下 3 桁（`shard`）ごとのファイルに分け、ファイルの中は法人番号の順（財務は法人番号・決算期・公表日時の順）に並べています。
+DuckLake のカタログを読まずに Parquet を直接読んで法人番号から 1 行を引けるよう、表は毎回まるごと作り直し、行グループを 2,048 行にしています。法人の表（`profile.companies`）と財務の表（`profile.financials`）は法人番号の下 3 桁（`shard`）ごとのファイルに分け、ファイルの中は法人番号の順（財務は法人番号・決算期・公表日時の順）に並べています。

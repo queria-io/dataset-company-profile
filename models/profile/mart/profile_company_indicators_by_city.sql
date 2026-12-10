@@ -1,18 +1,16 @@
-{{ config(alias='city') }}
-
 with company as (
     select *
-    from {{ ref('profile_company') }}
+    from {{ ref('profile_companies') }}
     where city_code is not null
 ),
 
 company_summary as (
     select
         prefecture_code,
-        min(prefecture_name) as prefecture_name,
+        min(prefecture) as prefecture,
         city_code,
-        min(lg_code) as lg_code,
-        min(city_name) as city_name,
+        min(local_government_code) as local_government_code,
+        min(city_and_county) as city_and_county,
         count(*) as company_count,
         count(*) filter (where is_listed) as listed_company_count,
         median(average_annual_salary) filter (
@@ -31,32 +29,32 @@ funds_summary as (
         sum(f.amount) filter (where f.fund_type = 'procurement') as procurement_total_amount,
         max(f.event_date) as public_funds_as_of
     from company c
-    join {{ ref('profile_public_funds') }} f using (corporate_number)
+    join {{ ref('profile_public_funds') }} f using (legal_entity_number)
     group by c.city_code
 ),
 
 history_summary as (
     select
-        prefecture_code || city_code as city_code,
-        count(distinct corporate_number) filter (
+        city_code,
+        count(distinct legal_entity_number) filter (
             where process = '01'
               and assignment_date between current_date - interval '1 year' and current_date
         ) as new_company_count_last_year,
-        count(distinct corporate_number) filter (
+        count(distinct legal_entity_number) filter (
             where process = '21'
               and close_date between current_date - interval '1 year' and current_date
         ) as closed_company_count_last_year
     from {{ ref('stg_houjin_bangou_history') }}
-    where prefecture_code is not null and city_code is not null
-    group by prefecture_code, city_code
+    where city_code is not null
+    group by city_code
 )
 
 select
     c.prefecture_code,
-    c.prefecture_name,
+    c.prefecture,
     c.city_code,
-    c.lg_code,
-    c.city_name,
+    c.local_government_code,
+    c.city_and_county,
     c.company_count,
     c.listed_company_count,
     c.listed_average_annual_salary_median,
@@ -70,9 +68,9 @@ select
     cast(current_date - interval '1 year' as date) as period_start,
     current_date as period_end,
     f.public_funds_as_of,
-    'company_profile.profile.company' as company_source,
+    'company_profile.profile.companies' as company_source,
     'company_profile.profile.public_funds' as public_funds_source,
-    'houjin_bangou.main.mart_houjin_bangou_history' as company_history_source
+    'houjin_bangou.legal_entities.legal_entity_number_changes' as company_history_source
 from company_summary c
 left join funds_summary f using (city_code)
 left join history_summary h using (city_code)

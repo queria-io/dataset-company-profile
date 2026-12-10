@@ -5,7 +5,7 @@ models:
     columns:
       - name: fund_id
         data_tests: [unique, not_null]
-      - name: corporate_number
+      - name: legal_entity_number
         data_tests: [not_null]
       - name: company_name
       - name: fund_type

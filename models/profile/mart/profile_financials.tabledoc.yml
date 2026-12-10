@@ -1,37 +1,45 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 上場企業などの財務の訂正履歴
-description: |-
-  有価証券報告書と訂正有価証券報告書の財務の値を、1 書類 1 行で、EDINET で公表された日時とともに法人番号から引けるように並べた表です。値は `edinet.main.mart_company_financial_history` と同じで、法人番号の無い提出者は含みません。
+title:
+  ja: 上場企業などの財務の訂正履歴
+  en: Financial correction history of listed companies
+description:
+  ja: |-
+    有価証券報告書と訂正有価証券報告書の財務の値を、1 書類 1 行で、EDINET で公表された日時とともに収録したテーブルです。法人番号で取得できます。値は `edinet.filings.company_financial_history` と同じで、法人番号の無い提出者は含みません。
 
-  - ある時刻に公表済みだった値は、同じ決算期（`period_end`）の行のうち、`disclosed_at` がその時刻以前で最後の行です。`superseded_at` が NULL かその時刻より後の行と同じです
-  - 列の意味と値の引き方は `edinet.main.mart_company_financials` と同じです
-primary_key: [doc_id]
+    - ある時刻に公表済みだった値は、同じ決算期（`period_end`）の行のうち、`disclosed_at` がその時刻以前で最も新しい行の値です。この行は、`superseded_at` が NULL またはその時刻より後の行でもあります
+    - 列の意味と値の取り方は `edinet.filings.company_financials` と同じです
+  en: |-
+    Financial values from securities reports and amended securities reports, one row per document, with the date and time each was published on EDINET. You can look them up by corporate number. The values are the same as in `edinet.filings.company_financial_history`, and filers without a corporate number are not included.
+
+    - The value published as of a given time is the row for the same fiscal period (`period_end`) with the latest `disclosed_at` at or before that time. That row also has `superseded_at` either NULL or later than that time.
+    - The columns have the same meaning and are read the same way as in `edinet.filings.company_financials`.
+primary_key: [document_id]
 sources: [disclosure2]
 columns:
   - name: shard
     title: 法人番号の下 3 桁
-    description: ファイルを分ける単位。法人番号から引くときに、読むファイルを決める
-  - name: corporate_number
+    description: ファイルを分ける単位。法人番号から取得するときに、読むファイルを決める
+  - name: legal_entity_number
     title: 提出者法人番号
     description: 13 桁
-    entity: corporate_number
+    entity: legal_entity_number
   - name: edinet_code
-    title: 提出者EDINETコード
-    description: edinet.main.mart_companies と結合できる
-  - name: sec_code
+    title: 提出者 EDINET コード
+    description: edinet.filings.companies と結合できる
+  - name: securities_code
     title: 提出者証券コード
   - name: filer_name
     title: 提出者名
   - name: fiscal_year
     title: 会計年度
-    description: period_end の年。mart_business_results の year_offset = 0 の行と同じ数え方
+    description: period_end の年。business_results の year_offset = 0 の行と同じ数え方
   - name: period_start
     title: 当期会計期間（自）
   - name: period_end
     title: 当期会計期間（至）
   - name: disclosed_at
     title: 公表日時
-    description: 書類が EDINET で公表された日時（提出日時、日本時間）。ある時刻に知り得た値は、この列がその時刻以前の行から選ぶ
+    description: 書類が EDINET で公表された日時（提出日時、日本時間）。ある時刻に公表済みの値は、この列がその時刻以前の行から選ぶ
   - name: superseded_at
     title: 訂正された日時
     description: 同じ会社・同じ決算期の次の書類（訂正有報など）が公表された日時。最新の書類は NULL
@@ -125,12 +133,12 @@ columns:
   - name: revenue_growth
     title: 売上高の前期比
     description: revenue を同じ有報に載った前期の値で割って 1 を引いた値（0.05 なら 5% 増）。決算期を変更した年は月数の違う期間どうしの比
-  - name: doc_id
+  - name: document_id
     title: 書類管理番号
-    description: 値を取った有報または訂正有報。mart_documents / stg_financial_facts と結合できる
-  - name: original_doc_id
+    description: 値の取得元の有報または訂正有報。mart_documents / stg_financial_facts と結合できる
+  - name: original_document_id
     title: 訂正の元の有報の書類管理番号
-    description: 訂正有報は訂正した有報、有報は自分の doc_id
+    description: 訂正有報は訂正した有報、有報は自分の document_id
   - name: source_url
     title: 出典 URL
     description: EDINET の書類の閲覧ページ

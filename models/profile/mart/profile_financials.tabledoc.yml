@@ -22,7 +22,7 @@ columns:
   - name: legal_entity_number
     title: 提出者法人番号
     description: 13 桁
-    entity: legal_entity_number
+    entity: corporate_number
   - name: edinet_code
     title: 提出者 EDINET コード
     description: edinet.filings.companies と結合できる

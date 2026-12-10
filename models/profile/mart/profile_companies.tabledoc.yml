@@ -19,7 +19,7 @@ columns:
   - name: legal_entity_number
     title: 法人番号
     description: 13 桁
-    entity: legal_entity_number
+    entity: corporate_number
   - name: name
     title: 商号または名称
   - name: company_kind_code

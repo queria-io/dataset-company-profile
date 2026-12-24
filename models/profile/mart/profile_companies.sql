@@ -43,7 +43,7 @@ subsidy as (
         legal_entity_number,
         count(*) as subsidy_count,
         case
-            when count(amount) = count(*) then sum(amount)
+            when count(amount) = count(*) then sum(amount)::bigint
         end as subsidy_total_amount,
         max(certification_date) as subsidy_as_of
     from {{ ref('stg_gbizinfo_subsidy') }}

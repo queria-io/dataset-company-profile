@@ -92,6 +92,8 @@ reported as (
         *,
         row_number() over () as reported_id,
         {{ name_key_open }}counterpart_name{{ name_key_close }} as name_key,
+        -- 法人番号の付かない相手を見分ける文字列。かっこ書きを残す (「Ａ (Taiwan) Ltd.」と「Ａ (Korea) Ltd.」は別の会社)
+        regexp_replace({{ halfwidth_open }}counterpart_name{{ halfwidth_close }}, '\s', '', 'g') as written_key,
         regexp_replace({{ halfwidth_open }}coalesce(counterpart_address, ''){{ halfwidth_close }}, '\s', '', 'g') as address_key
     from (select * from shareholders union all select * from affiliates)
 ),
@@ -129,7 +131,7 @@ directed as (
         case when counterpart_holds then counterpart_name else filer_name end as holder_reported_name,
         case when counterpart_holds then filer_name else counterpart_name end as investee_reported_name,
         case when counterpart_holds then 'investee' else 'holder' end as reported_by,
-        name_key as counterpart_key,
+        written_key as counterpart_key,
         relation,
         category,
         voting_rights_ratio,
@@ -149,12 +151,16 @@ grouped as (
     select
         holder_legal_entity_number,
         investee_legal_entity_number,
-        any_value(holder_reported_name order by reported_by, period_end desc) as holder_reported_name,
-        any_value(investee_reported_name order by reported_by desc, period_end desc) as investee_reported_name,
+        any_value(holder_reported_name order by reported_by, period_end desc, holder_reported_name) as holder_reported_name,
+        any_value(investee_reported_name order by reported_by desc, period_end desc, investee_reported_name) as investee_reported_name,
         case min(case relation when 'subsidiary' then 1 when 'affiliate' then 2 else 3 end)
             when 1 then 'subsidiary' when 2 then 'affiliate' else 'shareholder'
         end as relation,
-        any_value(category order by reported_by, period_end desc) filter (where category is not null) as category,
+        -- 残した関係を書いた行の区分。出資する側の書類、新しい書類の順に選ぶ
+        any_value(category order by
+            case relation when 'subsidiary' then 1 when 'affiliate' then 2 else 3 end,
+            reported_by, period_end desc, category
+        ) filter (where category is not null) as category,
         coalesce(
             max(voting_rights_ratio) filter (where reported_by = 'holder'),
             max(voting_rights_ratio)
@@ -163,8 +169,8 @@ grouped as (
         coalesce(bool_and(is_trust_account) filter (where relation = 'shareholder'), false) as is_trust_account,
         bool_or(reported_by = 'holder') as is_reported_by_holder,
         bool_or(reported_by = 'investee') as is_reported_by_investee,
-        max_by(document_id, period_end) filter (where reported_by = 'holder') as holder_document_id,
-        max_by(document_id, period_end) filter (where reported_by = 'investee') as investee_document_id,
+        max_by(document_id, {'period_end': period_end, 'document_id': document_id}) filter (where reported_by = 'holder') as holder_document_id,
+        max_by(document_id, {'period_end': period_end, 'document_id': document_id}) filter (where reported_by = 'investee') as investee_document_id,
         min(match_method) as match_method,
         max(period_end) as period_end,
         any_value(counterpart_key) as counterpart_key

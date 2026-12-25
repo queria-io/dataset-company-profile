@@ -1,0 +1,44 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 会社の順位表
+  en: Company rankings
+description:
+  ja: |-
+    会社を売上高・営業利益・純利益・総資産・従業員数・平均年間給与の大きい順に並べた順位表です。1 行が国・指標・業種の組み合わせ 1 つで、上位 100 社を `companies` に持ちます。`industry` が NULL の行は業種を絞らない順位です。
+
+    並べるのは会社ごとの最新の決算期の値です。その国でいちばん新しい決算期の前 1 年に終わった期だけを対象にします。日本は円、米国は米ドルで報告した会社だけを並べ、金額は換算しません。連結の決算があれば連結、無ければ単体の値で、会計基準（Japan GAAP・US GAAP・IFRS）の違いはそろえていません。連結か単体か・会計基準・決算期は 1 社ごとに `companies` に持ちます。親会社と子会社の両方が開示していれば、両方が並びます。
+
+    従業員数と平均年間給与は日本だけです。平均年間給与は有価証券報告書を出した会社（単体）の値で、持株会社は少人数の値になります。
+  en: |-
+    Rankings of companies by revenue, operating income, net income, total assets, number of employees and average annual salary. One row per combination of country, metric and industry, with the top 100 companies in `companies`. Rows where `industry` is NULL rank all industries together.
+
+    Each company is ranked by its latest fiscal period, and only periods that ended within one year before the newest period end in that country are included. Japan covers companies reporting in JPY and the United States covers companies reporting in USD; amounts are not converted. Consolidated figures are used when available, otherwise non-consolidated ones, and differences between accounting standards (Japan GAAP, US GAAP, IFRS) are not adjusted. Whether a figure is consolidated, its accounting standard and its period end are kept per company in `companies`. When both a parent and its subsidiary file, both appear.
+
+    Number of employees and average annual salary are available for Japan only. Average annual salary is the figure of the filing company itself (non-consolidated), so holding companies report it for a small headcount.
+sources: [disclosure2, edgar]
+columns:
+  - name: ranking_key
+    title: キー
+    description: 国・指標・業種を / でつないだ値。業種を絞らない順位は末尾が空（JP/revenue/）
+  - name: country
+    title: 国
+    description: ISO 3166-1 の 2 文字。JP か US
+    entity: country
+    dimension: categorical
+  - name: metric
+    title: 指標
+    description: revenue（売上高）・operating_income（営業利益）・net_income（純利益）・total_assets（総資産）・number_of_employees（従業員数）・average_annual_salary（平均年間給与）
+    dimension: categorical
+  - name: industry
+    title: 業種
+    description: 日本は EDINET か gBizINFO の業種、米国は SIC の分類名。NULL は業種を絞らない順位
+    dimension: categorical
+  - name: currency
+    title: 通貨
+    description: 金額の指標の通貨。日本は JPY、米国は USD
+  - name: company_count
+    title: 対象の会社数
+    description: この順位に入る会社の数。`companies` に持つのは上位 100 社まで
+  - name: companies
+    title: 上位の会社
+    description: 順位・会社の ID（日本は法人番号、米国は CIK）・名称・英語の名称・証券コードかティッカー・業種・値（金額は 1 通貨単位、従業員数は人）・決算期・連結か（日本だけ）・会計基準

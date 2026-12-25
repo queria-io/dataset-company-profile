@@ -30,6 +30,7 @@ Queria の公開データセットを読んで作ります。
 | `profile.company_indicators_by_city` | 市区町村ごとの法人数・上場企業・公的なお金・直近 1 年の新設と閉鎖。1 行が 1 市区町村 |
 | `profile.company_pages` | 会社 1 社の決算・大株主・補助金・国の事業からの受取・国の落札・提出書類。1 行が 1 社。日本の上場企業と国の事業の支出先、米国の SEC の提出者 |
 | `profile.company_names` | `company_pages` の会社を名称・英語の名称・証券コードから検索するための一覧。1 行が 1 社 |
+| `profile.company_rankings` | 売上高・営業利益・純利益・総資産・従業員数・平均年間給与の順位表。1 行が国・指標・業種の組み合わせ 1 つで、上位 100 社を持つ |
 | `profile.company_relations` | 会社どうしの出資の関係（親会社と子会社・関連会社・大株主）。1 行が出資する側と出資される側の 1 組 |
 
 ## 使い方
@@ -107,6 +108,7 @@ ORDER BY relation, ratio DESC;
 
 - `company_pages` の金額は報告された通貨のままで、換算していません。会計基準（Japan GAAP・US GAAP・IFRS）は決算の期ごとに持ちます
 - `company_pages` の国の事業からの受取は、国から直接受け取った額と、ほかの団体を経由して受け取った額の合計です。直接の支出が予算と執行額の 3 倍を超える事業は合計に含めません
+- `company_rankings` は会社ごとの最新の決算期の値を並べます。金額は換算せず、連結と単体・会計基準の違いはそろえていません。決算期・連結か・会計基準を 1 社ごとに持ちます
 - 日本と米国の対応（`same_as`）は、Wikidata の 1 項目に法人番号と CIK が 1 つずつある会社だけです
 
 - 母集団は `houjin_bangou.legal_entities.legal_entity_numbers` にある現存法人です

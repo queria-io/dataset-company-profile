@@ -14,7 +14,7 @@ Queria の公開データセットを読んで作ります。
 | 調達ポータル | `p_portal.main.procurement_award` |
 | 女性の活躍推進企業データベース | `positive_ryouritsu.josei_katsuyaku.company` |
 | 行政事業レビュー見える化サイト | `rssystem.review.projects`、`rssystem.review.expenditures`、`rssystem.review.block_flows`、`rssystem.review.budgets` |
-| EDINET（決算と大株主） | `edinet.filings.company_financials`、`edinet.filings.company_major_shareholders` |
+| EDINET（決算・大株主・関係会社） | `edinet.filings.company_financials`、`edinet.filings.company_major_shareholders`、`edinet.filings.affiliated_entities` |
 | SEC EDGAR | `us_filings.filings.companies`、`us_filings.filings.company_financials`、`us_filings.filings.filings` |
 | Wikidata | `wikidata.items.external_ids` |
 
@@ -30,6 +30,7 @@ Queria の公開データセットを読んで作ります。
 | `profile.company_indicators_by_city` | 市区町村ごとの法人数・上場企業・公的なお金・直近 1 年の新設と閉鎖。1 行が 1 市区町村 |
 | `profile.company_pages` | 会社 1 社の決算・大株主・補助金・国の事業からの受取・国の落札・提出書類。1 行が 1 社。日本の上場企業と国の事業の支出先、米国の SEC の提出者 |
 | `profile.company_names` | `company_pages` の会社を名称・英語の名称・証券コードから検索するための一覧。1 行が 1 社 |
+| `profile.company_relations` | 会社どうしの出資の関係（親会社と子会社・関連会社・大株主）。1 行が出資する側と出資される側の 1 組 |
 
 ## 使い方
 
@@ -87,7 +88,22 @@ FROM company_profile.profile.company_pages
 WHERE country = 'JP' AND company_id = '法人番号13桁';
 ```
 
+1 社に出資している会社と、その会社が出資している会社を見る（信託口を除き、割合が 5% 以上）:
+
+```sql
+SELECT holder_name, investee_name, relation, ratio, period_end
+FROM company_profile.profile.company_relations
+WHERE '法人番号13桁' IN (holder_legal_entity_number, investee_legal_entity_number)
+  AND NOT is_trust_account AND ratio >= 0.05
+ORDER BY relation, ratio DESC;
+```
+
 ## 作り方と注意
+
+- `company_relations` は、有価証券報告書の「大株主の状況」と「関係会社の状況」を、提出者ごとに最新の年度だけ読みます。提出をやめた会社の関係も残るので、時点は `period_end` で確かめます
+- `company_relations` の相手の法人番号は、書類に書かれた名前を現存する法人の商号と照合して付けます。法人格の略記（㈱ など）を戻し、かっこ書きと空白を除いた商号が同じ法人が 1 つだけならその法人にします（`match_method` が `name`）。複数あるときは、書類の住所の市区町村に本店のある法人が 1 つだけならその法人にします（`name_and_city`）
+- `company_relations` の同じ 2 社の関係は 1 行にまとめます。`relation` は子会社、関連会社、大株主の順に強いものを入れ、議決権の割合と持株比率は別の列に残します
+- `company_relations` の大株主のうち、名称に「信託口」などのかっこ書きがある行は `is_trust_account` が true です。信託銀行が名義人の株式で、多くの会社に出てきます
 
 - `company_pages` の金額は報告された通貨のままで、換算していません。会計基準（Japan GAAP・US GAAP・IFRS）は決算の期ごとに持ちます
 - `company_pages` の国の事業からの受取は、国から直接受け取った額と、ほかの団体を経由して受け取った額の合計です。直接の支出が予算と執行額の 3 倍を超える事業は合計に含めません

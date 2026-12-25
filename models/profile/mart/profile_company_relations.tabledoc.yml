@@ -1,0 +1,72 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 会社どうしの出資の関係
+  en: Ownership relations between companies
+description:
+  ja: |-
+    会社どうしの出資の関係を、出資する側（holder）と出資される側（investee）の 1 組 1 行で収録したテーブルです。親会社と子会社、関連会社、大株主の 3 種類を `relation` で区別します。
+
+    有価証券報告書の「大株主の状況」と「関係会社の状況」を、提出者ごとに最新の年度だけ読みます。同じ 2 社の関係が複数の箇所に書かれているとき（大株主と「その他の関係会社」、親会社の書類と子会社の書類など）は 1 行にまとめ、最も強い関係を `relation` に入れます。
+
+    書類には相手の名前しか書かれていないため、現存する法人の商号と照合して法人番号を付けます。法人番号が付かない大株主（個人、外国の機関など）は収録しません。法人番号が付かない関係会社（外国の子会社など）は、法人番号を NULL にして名前で収録します。
+  en: |-
+    Ownership relations between companies, one row per pair of a holder and an investee. `relation` tells parent and subsidiary, affiliate, and major shareholder apart.
+
+    The table reads the major shareholders and the affiliated entities reported in securities reports, using only the latest fiscal year of each filer. When the same two companies are reported in more than one place (as a major shareholder and as an other affiliated company, or in the reports of both the parent and the subsidiary), they are merged into one row and `relation` holds the strongest relation.
+
+    Reports give only the name of the other company, so the name is matched to the registered names of existing corporations to find its corporate number. Major shareholders without a corporate number (individuals, foreign institutions and others) are not included. Affiliated entities without a corporate number (such as foreign subsidiaries) are included by name with a NULL corporate number.
+sources: [disclosure2, houjin-bangou]
+columns:
+  - name: relation_id
+    title: 行 ID
+    description: 出資する側と出資される側（法人番号。無ければ名前）のハッシュ
+  - name: holder_legal_entity_number
+    title: 出資する側の法人番号
+    description: 13 桁。照合できなかった関係会社は NULL
+    entity: legal_entity
+  - name: holder_name
+    title: 出資する側の名称
+    description: 法人番号があれば現在の商号。無ければ書類に書かれた名称
+  - name: investee_legal_entity_number
+    title: 出資される側の法人番号
+    description: 13 桁。照合できなかった関係会社は NULL
+    entity: legal_entity
+  - name: investee_name
+    title: 出資される側の名称
+    description: 法人番号があれば現在の商号。無ければ書類に書かれた名称
+  - name: relation
+    title: 関係
+    description: subsidiary=親会社と子会社、affiliate=関連会社（持分法適用会社と、その他の関係会社）、shareholder=大株主の一覧にだけ出てくる
+    dimension: categorical
+  - name: category
+    title: 書類の区分
+    description: 「関係会社の状況」に書かれた区分（連結子会社、持分法適用関連会社など）。大株主だけの行は NULL
+  - name: voting_rights_ratio
+    title: 議決権の割合
+    description: 「関係会社の状況」の議決権の所有割合。0 から 1。両方の書類にあるときは出資する側の書類の値
+  - name: shareholding_ratio
+    title: 持株比率
+    description: 「大株主の状況」の発行済株式に対する割合。0 から 1。同じ株主が複数の口座で出てくるときは合計
+  - name: ratio
+    title: 割合
+    description: 議決権の割合と持株比率の大きいほう。割合で絞り込むときに使う
+  - name: is_trust_account
+    title: 信託口
+    description: 大株主の名称のかっこ書きに「信託」を含む（信託口、投信口など）。信託銀行が名義人の株式で、実際の出資者ではない
+  - name: is_reported_by_holder
+    title: 出資する側の書類にある
+  - name: is_reported_by_investee
+    title: 出資される側の書類にある
+  - name: match_method
+    title: 照合の方法
+    description: name=同じ商号の現存法人が 1 つだけ、name_and_city=法人格と商号が同じ法人のうち、書類の住所の市区町村に本店のある法人が 1 つだけ。相手に法人番号が無い行は NULL
+    dimension: categorical
+  - name: period_end
+    title: 決算期末
+    description: 関係が書かれた書類の決算期末。複数の書類にあるときは新しいほう
+  - name: holder_document_id
+    title: 出資する側の書類 ID
+    description: EDINET の書類管理番号
+  - name: investee_document_id
+    title: 出資される側の書類 ID
+    description: EDINET の書類管理番号

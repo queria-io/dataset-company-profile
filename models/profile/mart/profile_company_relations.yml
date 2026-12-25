@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: profile_company_relations
+    columns:
+      - name: relation_id
+        data_tests: [unique, not_null]
+      - name: holder_legal_entity_number
+      - name: holder_name
+        data_tests: [not_null]
+      - name: investee_legal_entity_number
+      - name: investee_name
+        data_tests: [not_null]
+      - name: relation
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [subsidiary, affiliate, shareholder]
+      - name: category
+      - name: voting_rights_ratio
+      - name: shareholding_ratio
+      - name: ratio
+      - name: is_trust_account
+        data_tests: [not_null]
+      - name: is_reported_by_holder
+        data_tests: [not_null]
+      - name: is_reported_by_investee
+        data_tests: [not_null]
+      - name: match_method
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [name, name_and_city]
+      - name: period_end
+        data_tests: [not_null]
+      - name: holder_document_id
+      - name: investee_document_id

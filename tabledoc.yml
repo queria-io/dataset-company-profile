@@ -57,6 +57,9 @@ sources:
   - id: edgar
     title: SEC EDGAR
     url: https://www.sec.gov/search-filings
+  - id: gleif
+    title: GLEIF LEI データ
+    url: https://www.gleif.org/en/lei-data/gleif-golden-copy
   - id: wikidata
     title: Wikidata
     url: https://www.wikidata.org/

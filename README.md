@@ -16,6 +16,7 @@ Queria の公開データセットを読んで作ります。
 | 行政事業レビュー見える化サイト | `rssystem.review.projects`、`rssystem.review.expenditures`、`rssystem.review.block_flows`、`rssystem.review.budgets` |
 | EDINET（決算・大株主・関係会社） | `edinet.filings.company_financials`、`edinet.filings.company_major_shareholders`、`edinet.filings.affiliated_entities` |
 | SEC EDGAR | `us_filings.filings.companies`、`us_filings.filings.company_financials`、`us_filings.filings.filings` |
+| GLEIF | `gleif.legal_entities.entities`、`gleif.legal_entities.registration_numbers` |
 | Wikidata | `wikidata.items.external_ids` |
 
 元データの利用規約に従います。

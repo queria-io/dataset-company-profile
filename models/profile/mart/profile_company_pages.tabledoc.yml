@@ -22,86 +22,194 @@ description:
 sources: [houjin-bangou, info, disclosure2, p-portal, rssystem, edgar, wikidata]
 columns:
   - name: page_key
-    title: キー
-    description: 国と会社の ID をつないだ値。JP-<法人番号> か US-<CIK>
+    title:
+      ja: キー
+      en: Key
+    description:
+      ja: 国と会社の ID をつないだ値。JP-<法人番号> か US-<CIK>
+      en: Value joining country and company ID. JP-<corporate number> or US-<CIK>
   - name: country
-    title: 国
-    description: ISO 3166-1 の 2 文字。JP か US
+    title:
+      ja: 国
+      en: Country
+    description:
+      ja: ISO 3166-1 の 2 文字。JP か US
+      en: 2 letters of ISO 3166-1. JP or US
     entity: country
     dimension: categorical
   - name: company_id
-    title: 会社の ID
-    description: 日本は 13 桁の法人番号、米国は 10 桁の CIK
+    title:
+      ja: 会社の ID
+      en: Company ID
+    description:
+      ja: 日本は 13 桁の法人番号、米国は 10 桁の CIK
+      en: 13-digit corporate number for Japan, 10-digit CIK for the US
   - name: name
-    title: 名称
-    description: 日本は商号または名称、米国は SEC に登録された名称
+    title:
+      ja: 名称
+      en: Name
+    description:
+      ja: 日本は商号または名称、米国は SEC に登録された名称
+      en: For Japan, the trade name or name; for the US, the name registered with the SEC
   - name: name_en
-    title: 英語の名称
-    description: 日本は EDINET の提出者名（英字）、無ければ法人番号公表サイトの英語表記。どちらも無ければ NULL
+    title:
+      ja: 英語の名称
+      en: English name
+    description:
+      ja: 日本は EDINET の提出者名（英字）、無ければ法人番号公表サイトの英語表記。どちらも無ければ NULL
+      en: For Japan, the EDINET filer name (in Latin letters), or if absent, the English name on the Corporate Number Publication Site. NULL if neither exists
   - name: company_kind
-    title: 法人種別
-    description: 日本だけ
+    title:
+      ja: 法人種別
+      en: Corporation type
+    description:
+      ja: 日本だけ
+      en: Japan only
     dimension: categorical
   - name: location
-    title: 所在地
-    description: 日本は本店の都道府県と市区町村、米国は設立された州か国
+    title:
+      ja: 所在地
+      en: Location
+    description:
+      ja: 日本は本店の都道府県と市区町村、米国は設立された州か国
+      en: For Japan, the prefecture and municipality of the head office; for the US, the state or country of incorporation
   - name: industry
-    title: 業種
-    description: 日本は EDINET か gBizINFO の業種、米国は SIC の分類名
+    title:
+      ja: 業種
+      en: Industry
+    description:
+      ja: 日本は EDINET か gBizINFO の業種、米国は SIC の分類名
+      en: For Japan, the EDINET or gBizINFO industry; for the US, the SIC classification name
   - name: is_listed
-    title: 上場
-    description: 日本は上場企業なら true。米国はティッカーのある提出者だけを収録するので常に true
+    title:
+      ja: 上場
+      en: Listed
+    description:
+      ja: 日本は上場企業なら true。米国はティッカーのある提出者だけを収録するので常に true
+      en: For Japan, true if a listed company. For the US, only filers with a ticker are included, so always true
   - name: ticker
-    title: 証券コード・ティッカー
-    description: 日本は 5 桁の証券コード、米国は最初のティッカー
+    title:
+      ja: 証券コード・ティッカー
+      en: Securities code or ticker
+    description:
+      ja: 日本は 5 桁の証券コード、米国は最初のティッカー
+      en: 5-digit securities code for Japan, first ticker for the US
   - name: exchanges
-    title: 取引所
-    description: 米国だけ。複数あればカンマ区切り
+    title:
+      ja: 取引所
+      en: Exchange
+    description:
+      ja: 米国だけ。複数あればカンマ区切り
+      en: United States only. Comma-separated if there are several
   - name: same_as
-    title: 別の国の同じ会社
-    description: 日本と米国の両方で開示している会社の、相手の国・会社の ID・名称。Wikidata の 1 項目に法人番号と CIK が 1 つずつある会社だけ
+    title:
+      ja: 別の国の同じ会社
+      en: Same company in another country
+    description:
+      ja: 日本と米国の両方で開示している会社の、相手の国・会社の ID・名称。Wikidata の 1 項目に法人番号と CIK が 1 つずつある会社だけ
+      en: For companies that disclose in both Japan and the US, the other country, company ID and name. Only companies with exactly one corporate number and one CIK in a single Wikidata item
   - name: financial_count
-    title: 決算の期数
-    description: 元のテーブルにある決算の行数
+    title:
+      ja: 決算の期数
+      en: Number of fiscal periods settled
+    description:
+      ja: 元のテーブルにある決算の行数
+      en: Number of settlement rows in the source table
   - name: financials
-    title: 決算
-    description: 新しい 5 期。決算期・連結か（日本だけ）・書類の種類（米国だけ）・会計基準（Japan GAAP・US GAAP・IFRS）・通貨・売上高・営業利益・純利益・総資産・原本の URL。会社が報告していない項目は NULL
+    title:
+      ja: 決算
+      en: Settlement of accounts
+    description:
+      ja: 新しい 5 期。決算期・連結か（日本だけ）・書類の種類（米国だけ）・会計基準（Japan GAAP・US GAAP・IFRS）・通貨・売上高・営業利益・純利益・総資産・原本の URL。会社が報告していない項目は NULL
+      en: Latest 5 fiscal periods. Fiscal period end, whether consolidated (Japan only), document type (US only), accounting standard (Japan GAAP, US GAAP, IFRS), currency, net sales, operating income, net income, total assets and URL of the original. Items the company does not report are NULL
   - name: major_shareholders
-    title: 大株主
-    description: 日本だけ。最新の有価証券報告書の上位 10 名。名称・持株比率（0〜1）・決算期・原本の URL
+    title:
+      ja: 大株主
+      en: Major shareholders
+    description:
+      ja: 日本だけ。最新の有価証券報告書の上位 10 名。名称・持株比率（0〜1）・決算期・原本の URL
+      en: Japan only. Top 10 shareholders in the latest annual securities report. Name, shareholding ratio (0 to 1), fiscal period end and URL of the original
   - name: subsidy_count
-    title: 補助金の件数
-    description: 日本だけ
+    title:
+      ja: 補助金の件数
+      en: Number of subsidies
+    description:
+      ja: 日本だけ
+      en: Japan only
   - name: subsidy_total_amount
-    title: 補助金の合計
-    description: 日本だけ。円
+    title:
+      ja: 補助金の合計
+      en: Total subsidies
+    description:
+      ja: 日本だけ。円
+      en: Japan only. Yen
   - name: subsidies
-    title: 補助金
-    description: 日本だけ。金額の大きい 6 件。件名・交付機関・交付決定日・金額（円、1 円未満は四捨五入）
+    title:
+      ja: 補助金
+      en: Subsidy
+    description:
+      ja: 日本だけ。金額の大きい 6 件。件名・交付機関・交付決定日・金額（円、1 円未満は四捨五入）
+      en: Japan only. 6 cases with the largest amounts. Subject, granting organization, grant decision date and amount (yen, fractions under 1 yen rounded)
   - name: procurement_count
-    title: 国の落札の件数
-    description: 日本だけ
+    title:
+      ja: 国の落札の件数
+      en: Number of national government contract awards
+    description:
+      ja: 日本だけ
+      en: Japan only
   - name: procurement_total_amount
-    title: 国の落札の合計
-    description: 日本だけ。円
+    title:
+      ja: 国の落札の合計
+      en: Total of national government contract awards
+    description:
+      ja: 日本だけ。円
+      en: Japan only. Yen
   - name: procurement_awards
-    title: 国の落札
-    description: 日本だけ。金額の大きい 6 件。件名・発注機関・落札決定日・金額（円、1 円未満は四捨五入）
+    title:
+      ja: 国の落札
+      en: National government contract awards
+    description:
+      ja: 日本だけ。金額の大きい 6 件。件名・発注機関・落札決定日・金額（円、1 円未満は四捨五入）
+      en: Japan only. 6 cases with the largest amounts. Subject, ordering organization, award decision date and amount (yen, fractions under 1 yen rounded)
   - name: government_payment_fiscal_year
-    title: 国の事業からの受取の年度
-    description: 日本だけ。支出のあった会計年度（最新のレビュー年度の前年度）
+    title:
+      ja: 国の事業からの受取の年度
+      en: Fiscal year of receipts from national government projects
+    description:
+      ja: 日本だけ。支出のあった会計年度（最新のレビュー年度の前年度）
+      en: Japan only. Fiscal year of the expenditure (the year before the latest review year)
   - name: government_payment_count
-    title: 国の事業からの受取の事業数
-    description: 日本だけ
+    title:
+      ja: 国の事業からの受取の事業数
+      en: Number of projects with receipts from national government projects
+    description:
+      ja: 日本だけ
+      en: Japan only
   - name: government_payment_total_amount
-    title: 国の事業からの受取の合計
-    description: 日本だけ。円。国から直接受け取った額と、ほかの団体を経由して受け取った額の合計。直接の支出が予算と執行額の 3 倍を超える事業は、金額の誤りが疑われるので含めない
+    title:
+      ja: 国の事業からの受取の合計
+      en: Total receipts from national government projects
+    description:
+      ja: 日本だけ。円。国から直接受け取った額と、ほかの団体を経由して受け取った額の合計。直接の支出が予算と執行額の 3 倍を超える事業は、金額の誤りが疑われるので含めない
+      en: Japan only. Yen. Total of amounts received directly from the national government and amounts received via other organizations. Projects whose direct expenditures exceed 3 times the budget and executed amount are excluded because the amounts are suspected to be wrong
   - name: government_payments
-    title: 国の事業からの受取
-    description: 日本だけ。金額の大きい 6 事業。事業 ID・事業名・府省庁・金額（円）・国から直接受け取ったか・合計から除いたか・レビューシートの URL
+    title:
+      ja: 国の事業からの受取
+      en: Receipts from national government projects
+    description:
+      ja: 日本だけ。金額の大きい 6 事業。事業 ID・事業名・府省庁・金額（円）・国から直接受け取ったか・合計から除いたか・レビューシートの URL
+      en: Japan only. 6 projects with the largest amounts. Project ID, project name, ministry or agency, amount (yen), whether received directly from the national government, whether excluded from the total, and URL of the review sheet
   - name: filing_count
-    title: 提出書類の件数
-    description: 米国だけ。Form 10-K・10-Q・8-K・20-F・40-F・6-K の件数
+    title:
+      ja: 提出書類の件数
+      en: Number of submitted documents
+    description:
+      ja: 米国だけ。Form 10-K・10-Q・8-K・20-F・40-F・6-K の件数
+      en: United States only. Number of Form 10-K, 10-Q, 8-K, 20-F, 40-F and 6-K filings
   - name: filings
-    title: 提出書類
-    description: 米国だけ。新しい 6 件。書類の種類・提出日・書類の URL
+    title:
+      ja: 提出書類
+      en: Submitted documents
+    description:
+      ja: 米国だけ。新しい 6 件。書類の種類・提出日・書類の URL
+      en: United States only. The 6 newest filings. Document type, filing date and document URL

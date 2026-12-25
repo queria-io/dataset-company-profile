@@ -18,7 +18,9 @@ description:
 sources: [disclosure2, houjin-bangou]
 columns:
   - name: relation_id
-    title: 行 ID
+    title:
+      ja: 行 ID
+      en: Row ID
     description: 出資する側と出資される側（法人番号。無ければ名前）のハッシュ
   - name: holder_legal_entity_number
     title: 出資する側の法人番号
@@ -45,7 +47,9 @@ columns:
     title: 議決権の割合
     description: 「関係会社の状況」の議決権の所有割合。0 から 1。両方の書類にあるときは出資する側の書類の値
   - name: shareholding_ratio
-    title: 持株比率
+    title:
+      ja: 持株比率
+      en: Shareholding ratio
     description: 「大株主の状況」の発行済株式に対する割合。0 から 1。同じ株主が複数の口座で出てくるときは合計
   - name: ratio
     title: 割合

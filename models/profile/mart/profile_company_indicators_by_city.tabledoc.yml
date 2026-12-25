@@ -14,45 +14,91 @@ description:
 sources: [houjin-bangou, info, disclosure2, p-portal]
 columns:
   - name: prefecture_code
-    title: 都道府県コード
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
   - name: city_code
-    title: 市区町村コード
-    description: 5 桁
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 5 桁
+      en: 5 digits
   - name: local_government_code
-    title: 全国地方公共団体コード
-    description: 検査数字付きの 6 桁
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: 検査数字付きの 6 桁
+      en: 6 digits with check digit
     entity: city
   - name: city_and_county
-    title: 市区町村名
+    title:
+      ja: 市区町村名
+      en: Municipality name
   - name: company_count
-    title: 現存法人数
+    title:
+      ja: 現存法人数
+      en: Number of existing corporations
   - name: listed_company_count
-    title: 上場企業数
+    title:
+      ja: 上場企業数
+      en: Number of listed companies
   - name: listed_average_annual_salary_median
-    title: 上場企業の平均年間給与の中央値
-    description: 円。平均年間給与を開示した上場企業のみを対象に算出
+    title:
+      ja: 上場企業の平均年間給与の中央値
+      en: Median average annual salary of listed companies
+    description:
+      ja: 円。平均年間給与を開示した上場企業のみを対象に算出
+      en: yen. Calculated only for listed companies that disclosed average annual salary
   - name: subsidy_total_amount
-    title: 補助金の合計額
-    description: 円
+    title:
+      ja: 補助金の合計額
+      en: Total subsidy amount
+    description:
+      ja: 円
+      en: yen
   - name: procurement_total_amount
-    title: 国の落札の合計額
-    description: 円
+    title:
+      ja: 国の落札の合計額
+      en: Total amount of national government contract awards
+    description:
+      ja: 円
+      en: yen
   - name: new_company_count_last_year
-    title: 直近 1 年の新設法人数
+    title:
+      ja: 直近 1 年の新設法人数
+      en: Newly established corporations in the last 1 year
   - name: closed_company_count_last_year
-    title: 直近 1 年の閉鎖法人数
+    title:
+      ja: 直近 1 年の閉鎖法人数
+      en: Closed corporations in the last 1 year
   - name: period_start
-    title: 新設・閉鎖の集計開始日
+    title:
+      ja: 新設・閉鎖の集計開始日
+      en: Aggregation start date for openings and closures
   - name: period_end
-    title: 新設・閉鎖の集計終了日
+    title:
+      ja: 新設・閉鎖の集計終了日
+      en: Aggregation end date for openings and closures
   - name: public_funds_as_of
-    title: 公的なお金の最終日
+    title:
+      ja: 公的なお金の最終日
+      en: Last date of public money
   - name: company_source
-    title: 法人数と上場企業の出典テーブル
+    title:
+      ja: 法人数と上場企業の出典テーブル
+      en: Source table of number of corporations and listed companies
   - name: public_funds_source
-    title: 公的なお金の出典テーブル
+    title:
+      ja: 公的なお金の出典テーブル
+      en: Source table for public money
   - name: company_history_source
-    title: 新設・閉鎖の出典テーブル
+    title:
+      ja: 新設・閉鎖の出典テーブル
+      en: Source table of openings and closures

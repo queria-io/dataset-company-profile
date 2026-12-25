@@ -52,7 +52,7 @@ columns:
     description: 議決権の割合と持株比率の大きいほう。割合で絞り込むときに使う
   - name: is_trust_account
     title: 信託口
-    description: 大株主の名称のかっこ書きに「信託」を含む（信託口、投信口など）。信託銀行が名義人の株式で、実際の出資者ではない
+    description: 大株主の名称に信託口・年金口・投信口などの口座の名義が書かれている。信託銀行が名義人の株式で、実際の出資者ではない。報告書が口座の名義を書かず銀行名だけを書いた行は false
   - name: is_reported_by_holder
     title: 出資する側の書類にある
   - name: is_reported_by_investee

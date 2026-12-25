@@ -30,4 +30,4 @@ models:
           - not_null
           - accepted_values:
               arguments:
-                values: [edinet, us_filings, wikidata]
+                values: [edinet, gleif, us_filings, wikidata]

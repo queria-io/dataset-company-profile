@@ -8,14 +8,14 @@ description:
 
     ある ID から会社を探すときは `id_type` と `id_value` で絞り、会社が持つ ID を一覧するときは `country` と `company_id` で絞ります。
 
-    Wikidata から得た対応は、Wikidata の 1 項目と会社が 1 対 1 に決まる組だけです。LEI と ISIN は Wikidata に登録がある会社と、SEC に LEI を届け出た米国の会社だけで、全部の会社を網羅しません。
+    Wikidata から得た対応は、Wikidata の 1 項目と会社が 1 対 1 に決まる組だけです。LEI は、GLEIF の登録に書かれた登記の番号（日本は法人番号、米国は CIK）で会社と対応させ、足りない分を SEC への届出と Wikidata で補います。登録の更新が切れた LEI と廃止された LEI も含みます。LEI を持たない会社と、登録に番号が無い会社があるので、全部の会社は網羅しません。ISIN は Wikidata に登録がある会社だけです。
   en: |-
     A table that maps between identifiers of the same company. One row pairs a company (its country `country` and its ID in that country `company_id`) with one other identifier of that company (type `id_type` and value `id_value`). National identifier types are written as `country.type`, such as `jp.edinet_code`; cross-border types, such as `lei`, have no country prefix. `company_id` is the 13-digit corporate number for Japan and the 10-digit CIK for the United States, the same as in `company_pages`.
 
     Filter by `id_type` and `id_value` to find the company for an identifier, or by `country` and `company_id` to list the identifiers of a company.
 
-    Mappings taken from Wikidata are limited to pairs where one Wikidata item and one company match one to one. LEI and ISIN cover only companies registered in Wikidata and US companies that reported an LEI to the SEC; they are not complete.
-sources: [houjin-bangou, disclosure2, edgar, wikidata]
+    Mappings taken from Wikidata are limited to pairs where one Wikidata item and one company match one to one. LEIs are matched by the registration number in the GLEIF record (the corporate number for Japan, the CIK for the United States), and supplemented with SEC filings and Wikidata. Lapsed and retired LEIs are included. Coverage is not complete, because some companies have no LEI and some GLEIF records have no registration number. ISIN covers only companies registered in Wikidata.
+sources: [houjin-bangou, disclosure2, edgar, gleif, wikidata]
 columns:
   - name: country
     title: 国
@@ -38,5 +38,5 @@ columns:
     title: ID の値
   - name: source
     title: 出典
-    description: この対応を得たデータセット。edinet・us_filings・wikidata
+    description: この対応を得たデータセット。edinet・gleif・us_filings・wikidata
     dimension: categorical

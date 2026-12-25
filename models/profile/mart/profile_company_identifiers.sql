@@ -90,6 +90,10 @@ identifier as (
     from company_wikidata as c
     inner join wikidata_id as w on w.wikidata_id = c.wikidata_id and w.property = 'P946'
     union all
+    select c.country, c.company_id, 'ror', w.value, 'wikidata'
+    from company_wikidata as c
+    inner join wikidata_id as w on w.wikidata_id = c.wikidata_id and w.property = 'P6782'
+    union all
     select 'JP', j.company_id, 'us.cik', u.company_id, 'wikidata'
     from jp_wikidata as j
     inner join us_wikidata as u using (wikidata_id)

@@ -22,7 +22,7 @@ models:
           - not_null
           - accepted_values:
               arguments:
-                values: [jp.edinet_code, jp.securities_code, jp.legal_entity, us.ticker, us.ein, us.cik, lei, isin, wikidata]
+                values: [jp.edinet_code, jp.securities_code, jp.legal_entity, us.ticker, us.ein, us.cik, lei, isin, ror, wikidata]
       - name: id_value
         data_tests: [not_null]
       - name: source

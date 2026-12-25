@@ -87,6 +87,26 @@ jp_financial_list as (
     group by legal_entity_number
 ),
 
+-- 決算期末の時点の投資指標。株価は、有報に書かれた PER から EDINET のデータセットが求めた概算
+jp_investment_metric_list as (
+    select
+        f.legal_entity_number,
+        list({
+            'period_end': f.period_end, 'is_consolidated': f.is_consolidated,
+            'stock_price': m.stock_price::double, 'market_cap': m.market_cap::double,
+            'per': m.per::double, 'pbr': m.pbr::double, 'roe': m.roe::double,
+            'eps': f.basic_eps::double, 'bps': f.bps::double,
+            'dividend_per_share': f.dividend_per_share::double, 'dividend_yield': m.dividend_yield::double,
+            'source_url': f.source_url
+        } order by f.period_end desc, f.is_consolidated desc)[1:5] as investment_metrics
+    from {{ ref('stg_edinet_company_financials') }} f
+    inner join {{ ref('stg_edinet_company_metrics') }} m using (edinet_code, period_end)
+    where f.legal_entity_number is not null
+      and f.securities_code is not null
+      and coalesce(f.basic_eps, f.bps, m.per) is not null
+    group by f.legal_entity_number
+),
+
 major_shareholder_list as (
     select
         legal_entity_number,
@@ -150,6 +170,7 @@ jp as (
         if(u.cik is not null, [{'country': 'US', 'company_id': u.cik, 'name': u.name}], null) as same_as,
         coalesce(f.financial_count, 0) as financial_count,
         f.financials,
+        i.investment_metrics,
         s.major_shareholders,
         c.subsidy_count,
         c.subsidy_total_amount,
@@ -164,6 +185,7 @@ jp as (
     from {{ ref('profile_companies') }} c
     left join government_payment_list g using (legal_entity_number)
     left join jp_financial_list f using (legal_entity_number)
+    left join jp_investment_metric_list i using (legal_entity_number)
     left join major_shareholder_list s using (legal_entity_number)
     left join public_fund_list p using (legal_entity_number)
     left join edinet_name en using (legal_entity_number)

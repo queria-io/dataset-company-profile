@@ -66,6 +66,9 @@ columns:
   - name: financials
     title: 決算
     description: 新しい 5 期。決算期・連結か（日本だけ）・書類の種類（米国だけ）・会計基準（Japan GAAP・US GAAP・IFRS）・通貨・売上高・営業利益・純利益・総資産・原本の URL。会社が報告していない項目は NULL
+  - name: investment_metrics
+    title: 投資指標
+    description: 日本の上場企業だけ。新しい 5 期。決算期・連結か・期末の株価（概算）・時価総額（概算、自己株式を含まない）・PER（倍）・PBR（倍）・ROE（0.1 なら 10%）・1 株当たり純利益・1 株当たり純資産・1 株当たり配当額・配当利回り（0.03 なら 3%）・原本の URL。どれも決算期末の時点の値で、今の株価の値ではない。株価は有価証券報告書に書かれた PER から求めた値で、赤字の期は NULL
   - name: major_shareholders
     title: 大株主
     description: 日本だけ。最新の有価証券報告書の上位 10 名。名称・持株比率（0〜1）・決算期・原本の URL

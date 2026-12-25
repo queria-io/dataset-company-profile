@@ -106,9 +106,9 @@ major_shareholder_list as (
 public_fund_list as (
     select
         legal_entity_number,
-        list({'title': title, 'issuer': issuer, 'event_date': event_date, 'amount': amount}
+        list({'title': title, 'issuer': issuer, 'event_date': event_date, 'amount': amount::bigint}
             order by amount desc nulls last, title, fund_id) filter (where fund_type = 'subsidy') as subsidies,
-        list({'title': title, 'issuer': issuer, 'event_date': event_date, 'amount': amount}
+        list({'title': title, 'issuer': issuer, 'event_date': event_date, 'amount': amount::bigint}
             order by amount desc nulls last, title, fund_id) filter (where fund_type = 'procurement') as procurement_awards
     from {{ ref('profile_public_funds') }}
     group by legal_entity_number
@@ -155,7 +155,7 @@ jp as (
         c.subsidy_total_amount,
         p.subsidies[1:6] as subsidies,
         c.procurement_count,
-        c.procurement_total_amount,
+        c.procurement_total_amount::bigint as procurement_total_amount,
         p.procurement_awards[1:6] as procurement_awards,
         (select review_year - 1 from latest_review) as government_payment_fiscal_year,
         coalesce(g.government_payment_count, 0) as government_payment_count,

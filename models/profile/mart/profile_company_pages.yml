@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: profile_company_pages
+    columns:
+      - name: page_key
+        data_tests: [unique, not_null]
+      - name: country
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [JP, US]
+      - name: company_id
+        data_tests: [not_null]
+      - name: name
+        data_tests: [not_null]
+      - name: name_en
+      - name: company_kind
+      - name: location
+      - name: industry
+      - name: is_listed
+        data_tests: [not_null]
+      - name: ticker
+      - name: exchanges
+      - name: same_as
+      - name: financial_count
+        data_tests: [not_null]
+      - name: financials
+      - name: major_shareholders
+      - name: subsidy_count
+      - name: subsidy_total_amount
+      - name: subsidies
+      - name: procurement_count
+      - name: procurement_total_amount
+      - name: procurement_awards
+      - name: government_payment_fiscal_year
+      - name: government_payment_count
+      - name: government_payment_total_amount
+      - name: government_payments
+      - name: filing_count
+      - name: filings

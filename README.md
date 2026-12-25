@@ -13,6 +13,10 @@ Queria の公開データセットを読んで作ります。
 | EDINET | `edinet.filings.companies`、`edinet.filings.business_results`、`edinet.filings.human_capital`、`edinet.filings.company_financial_history` |
 | 調達ポータル | `p_portal.main.procurement_award` |
 | 女性の活躍推進企業データベース | `positive_ryouritsu.josei_katsuyaku.company` |
+| 行政事業レビュー見える化サイト | `rssystem.review.projects`、`rssystem.review.expenditures`、`rssystem.review.block_flows`、`rssystem.review.budgets` |
+| EDINET（決算と大株主） | `edinet.filings.company_financials`、`edinet.filings.company_major_shareholders` |
+| SEC EDGAR | `us_filings.filings.companies`、`us_filings.filings.company_financials`、`us_filings.filings.filings` |
+| Wikidata | `wikidata.items.external_ids` |
 
 元データの利用規約に従います。
 
@@ -24,6 +28,8 @@ Queria の公開データセットを読んで作ります。
 | `profile.public_funds` | 法人が受け取った補助金と国の落札。1 行が 1 件 |
 | `profile.financials` | 有報と訂正有報の財務の値と、EDINET で公表された日時。1 行が 1 書類 |
 | `profile.company_indicators_by_city` | 市区町村ごとの法人数・上場企業・公的なお金・直近 1 年の新設と閉鎖。1 行が 1 市区町村 |
+| `profile.company_pages` | 会社 1 社の決算・大株主・補助金・国の事業からの受取・国の落札・提出書類。1 行が 1 社。日本の上場企業と国の事業の支出先、米国の SEC の提出者 |
+| `profile.company_names` | `company_pages` の会社を名称・英語の名称・証券コードから検索するための一覧。1 行が 1 社 |
 
 ## 使い方
 
@@ -71,7 +77,21 @@ WHERE prefecture_code = '13'
 ORDER BY company_count DESC;
 ```
 
+1 社の決算と国の事業からの受取を 1 行で見る（国と会社の ID で取得します。日本は法人番号、米国は CIK）:
+
+```sql
+SELECT name, name_en, financials[1] AS latest_financials,
+       government_payment_fiscal_year, government_payment_count, government_payment_total_amount,
+       government_payments
+FROM company_profile.profile.company_pages
+WHERE country = 'JP' AND company_id = '法人番号13桁';
+```
+
 ## 作り方と注意
+
+- `company_pages` の金額は報告された通貨のままで、換算していません。会計基準（Japan GAAP・US GAAP・IFRS）は決算の期ごとに持ちます
+- `company_pages` の国の事業からの受取は、国から直接受け取った額と、ほかの団体を経由して受け取った額の合計です。直接の支出が予算と執行額の 3 倍を超える事業は合計に含めません
+- 日本と米国の対応（`same_as`）は、Wikidata の 1 項目に法人番号と CIK が 1 つずつある会社だけです
 
 - 母集団は `houjin_bangou.legal_entities.legal_entity_numbers` にある現存法人です
 - 市区町村コードは 5 桁、全国地方公共団体コードは検査数字付きの 6 桁です

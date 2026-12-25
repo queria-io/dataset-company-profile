@@ -1,0 +1,107 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 会社のページ
+  en: Company pages
+description:
+  ja: |-
+    会社 1 社について、決算・大株主・補助金・国の事業からの受取・国の落札・提出書類を 1 行にまとめたテーブルです。国（`country`）と、その国の会社の ID（`company_id`）で 1 社を取得します。
+
+    日本は上場企業と、最新のレビュー年度に国の事業からお金を受け取った法人で、ID は法人番号です。米国はティッカーのある SEC の提出者で、ID は 10 桁の CIK です。国に無い項目は NULL です。
+
+    繰り返しの項目は LIST で、決算と提出書類は新しい順、ほかは金額や比率の大きい順に、決めた件数まで収録します。全体の件数と合計は `*_count` と `*_total_amount` の列にあります。全件は元のテーブル（`financials`・`public_funds`、`edinet`・`rssystem`・`us_filings` のデータセット）から取得します。
+
+    金額は報告された通貨のままで、換算していません。会計基準が違う会社の値は、そのままでは比較できません。
+  en: |-
+    One row per company, bringing together financial results, major shareholders, subsidies, payments from national government projects, national contract awards and filings. Look up a company by its country (`country`) and its ID in that country (`company_id`).
+
+    Japan covers listed companies and corporations that received money from national government projects in the latest review year; the ID is the corporate number. The United States covers SEC filers that have a ticker; the ID is the 10-digit CIK. Items that a country does not have are NULL.
+
+    Repeated items are LISTs. Financial results and filings are ordered newest first, the others by amount or ratio, up to a fixed number of entries. Total counts and sums are in the `*_count` and `*_total_amount` columns. Read the full records from the source tables (`financials`, `public_funds`, and the `edinet`, `rssystem` and `us_filings` datasets).
+
+    Amounts are in the reported currency and are not converted. Values from companies that use different accounting standards are not directly comparable.
+sources: [houjin-bangou, info, disclosure2, p-portal, rssystem, edgar, wikidata]
+columns:
+  - name: page_key
+    title: キー
+    description: 国と会社の ID をつないだ値。JP-<法人番号> か US-<CIK>
+  - name: country
+    title: 国
+    description: ISO 3166-1 の 2 文字。JP か US
+    entity: country
+    dimension: categorical
+  - name: company_id
+    title: 会社の ID
+    description: 日本は 13 桁の法人番号、米国は 10 桁の CIK
+  - name: name
+    title: 名称
+    description: 日本は商号または名称、米国は SEC に登録された名称
+  - name: name_en
+    title: 英語の名称
+    description: 日本は EDINET の提出者名（英字）、無ければ法人番号公表サイトの英語表記。どちらも無ければ NULL
+  - name: company_kind
+    title: 法人種別
+    description: 日本だけ
+    dimension: categorical
+  - name: location
+    title: 所在地
+    description: 日本は本店の都道府県と市区町村、米国は設立された州か国
+  - name: industry
+    title: 業種
+    description: 日本は EDINET か gBizINFO の業種、米国は SIC の分類名
+  - name: is_listed
+    title: 上場
+    description: 日本は上場企業なら true。米国はティッカーのある提出者だけを収録するので常に true
+  - name: ticker
+    title: 証券コード・ティッカー
+    description: 日本は 5 桁の証券コード、米国は最初のティッカー
+  - name: exchanges
+    title: 取引所
+    description: 米国だけ。複数あればカンマ区切り
+  - name: same_as
+    title: 別の国の同じ会社
+    description: 日本と米国の両方で開示している会社の、相手の国・会社の ID・名称。Wikidata の 1 項目に法人番号と CIK が 1 つずつある会社だけ
+  - name: financial_count
+    title: 決算の期数
+    description: 元のテーブルにある決算の行数
+  - name: financials
+    title: 決算
+    description: 新しい 5 期。決算期・連結か（日本だけ）・書類の種類（米国だけ）・会計基準（Japan GAAP・US GAAP・IFRS）・通貨・売上高・営業利益・純利益・総資産・原本の URL。会社が報告していない項目は NULL
+  - name: major_shareholders
+    title: 大株主
+    description: 日本だけ。最新の有価証券報告書の上位 10 名。名称・持株比率（0〜1）・決算期・原本の URL
+  - name: subsidy_count
+    title: 補助金の件数
+    description: 日本だけ
+  - name: subsidy_total_amount
+    title: 補助金の合計
+    description: 日本だけ。円
+  - name: subsidies
+    title: 補助金
+    description: 日本だけ。金額の大きい 6 件。件名・交付機関・交付決定日・金額（円）
+  - name: procurement_count
+    title: 国の落札の件数
+    description: 日本だけ
+  - name: procurement_total_amount
+    title: 国の落札の合計
+    description: 日本だけ。円
+  - name: procurement_awards
+    title: 国の落札
+    description: 日本だけ。金額の大きい 6 件。件名・発注機関・落札決定日・金額（円）
+  - name: government_payment_fiscal_year
+    title: 国の事業からの受取の年度
+    description: 日本だけ。支出のあった会計年度（最新のレビュー年度の前年度）
+  - name: government_payment_count
+    title: 国の事業からの受取の事業数
+    description: 日本だけ
+  - name: government_payment_total_amount
+    title: 国の事業からの受取の合計
+    description: 日本だけ。円。国から直接受け取った額と、ほかの団体を経由して受け取った額の合計。直接の支出が予算と執行額の 3 倍を超える事業は、金額の誤りが疑われるので含めない
+  - name: government_payments
+    title: 国の事業からの受取
+    description: 日本だけ。金額の大きい 6 事業。事業 ID・事業名・府省庁・金額（円）・国から直接受け取ったか・合計から除いたか・レビューシートの URL
+  - name: filing_count
+    title: 提出書類の件数
+    description: 米国だけ。Form 10-K・10-Q・8-K・20-F・40-F・6-K の件数
+  - name: filings
+    title: 提出書類
+    description: 米国だけ。新しい 6 件。書類の種類・提出日・書類の URL

@@ -67,3 +67,24 @@ company_profile:
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/positive_ryouritsu/tables/"
             OVERRIDE_DATA_PATH: true
+        - path: "ducklake:https://data.queria.io/datasets/queria/rssystem/metadata.db"
+          alias: rssystem
+          is_ducklake: true
+          read_only: true
+          options:
+            DATA_PATH: "https://data.queria.io/datasets/queria/rssystem/tables/"
+            OVERRIDE_DATA_PATH: true
+        - path: "ducklake:https://data.queria.io/datasets/queria/us_filings/metadata.db"
+          alias: us_filings
+          is_ducklake: true
+          read_only: true
+          options:
+            DATA_PATH: "https://data.queria.io/datasets/queria/us_filings/tables/"
+            OVERRIDE_DATA_PATH: true
+        - path: "ducklake:https://data.queria.io/datasets/queria/wikidata/metadata.db"
+          alias: wikidata
+          is_ducklake: true
+          read_only: true
+          options:
+            DATA_PATH: "https://data.queria.io/datasets/queria/wikidata/tables/"
+            OVERRIDE_DATA_PATH: true

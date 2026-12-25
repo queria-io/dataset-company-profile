@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: profile_company_names
+    columns:
+      - name: page_key
+        data_tests: [unique, not_null]
+      - name: country
+        data_tests: [not_null]
+      - name: company_id
+        data_tests: [not_null]
+      - name: name
+        data_tests: [not_null]
+      - name: name_en
+      - name: ticker
+      - name: location
+      - name: industry
+      - name: is_listed
+      - name: latest_revenue
+      - name: latest_revenue_currency

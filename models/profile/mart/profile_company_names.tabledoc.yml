@@ -1,0 +1,41 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 会社のページの名前の一覧
+  en: Names of company pages
+description:
+  ja: |-
+    `company_pages` テーブルの会社を、名称・英語の名称・証券コードやティッカーから検索するための一覧です。1 行が 1 社で、`page_key` で `company_pages` と結合できます。
+  en: |-
+    A list for finding the companies in the `company_pages` table by name, English name, securities code or ticker. One row per company; join to `company_pages` by `page_key`.
+sources: [houjin-bangou, info, disclosure2, edgar]
+columns:
+  - name: page_key
+    title: キー
+    description: 国と会社の ID をつないだ値。JP-<法人番号> か US-<CIK>
+  - name: country
+    title: 国
+    description: ISO 3166-1 の 2 文字。JP か US
+    entity: country
+    dimension: categorical
+  - name: company_id
+    title: 会社の ID
+    description: 日本は 13 桁の法人番号、米国は 10 桁の CIK
+  - name: name
+    title: 名称
+  - name: name_en
+    title: 英語の名称
+  - name: ticker
+    title: 証券コード・ティッカー
+    description: 日本は 5 桁の証券コード、米国は最初のティッカー
+  - name: location
+    title: 所在地
+  - name: industry
+    title: 業種
+  - name: is_listed
+    title: 上場
+  - name: latest_revenue
+    title: 最新の売上高
+    description: 最新の決算期の売上高。通貨は latest_revenue_currency
+  - name: latest_revenue_currency
+    title: 最新の売上高の通貨
+    description: ISO 4217 の 3 文字

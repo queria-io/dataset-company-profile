@@ -1,11 +1,14 @@
 -- 会社の順位表。国・指標・業種の組み合わせごとに 1 行で、値の大きい順に上位 100 社を LIST に持つ。
 -- 比べるのは、会社ごとの最新の決算期。その国でいちばん新しい決算期の前 1 年に終わった期だけを並べる。
 -- 日本は円、米国は米ドルで報告した会社だけ。金額は換算しない。連結があれば連結、無ければ単体で、
--- 連結か単体か・会計基準・決算期を 1 社ごとに持つ。平均年間給与は提出会社 (単体) の値
+-- 連結か単体か・会計基準・決算期を 1 社ごとに持つ。平均年間給与は提出会社 (単体) の値。
+-- 時価総額は日本だけで、決算期末の時点の概算
 with company as (
     select
         page_key, country, company_id, name, name_en, ticker, industry,
-        financials[1] as latest
+        financials[1] as latest,
+        -- 最新の決算と同じ期の投資指標だけを使う
+        list_filter(investment_metrics, lambda m: m.period_end = financials[1].period_end)[1].market_cap as market_cap
     from {{ ref('profile_company_pages') }}
     where financials is not null
 ),
@@ -44,6 +47,7 @@ wide as (
         l.latest.operating_income::double as operating_income,
         l.latest.net_income::double as net_income,
         l.latest.total_assets::double as total_assets,
+        l.market_cap,
         e.number_of_employees::double as number_of_employees,
         s.average_annual_salary::double as average_annual_salary
     from latest l
@@ -56,7 +60,7 @@ wide as (
 
 long as (
     unpivot wide
-    on revenue, operating_income, net_income, total_assets, number_of_employees, average_annual_salary
+    on revenue, operating_income, net_income, total_assets, market_cap, number_of_employees, average_annual_salary
     into name metric value value
 ),
 

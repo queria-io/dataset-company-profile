@@ -12,7 +12,7 @@ models:
           - not_null
           - accepted_values:
               arguments:
-                values: [revenue, operating_income, net_income, total_assets, number_of_employees, average_annual_salary]
+                values: [revenue, operating_income, net_income, total_assets, market_cap, number_of_employees, average_annual_salary]
       - name: industry
       - name: currency
         data_tests: [not_null]

@@ -47,6 +47,7 @@ models:
       - name: listing_as_of
       - name: latest_net_sales
       - name: latest_net_sales_period
+      - name: latest_net_sales_is_consolidated
       - name: latest_net_sales_source
       - name: latest_net_sales_source_id
       - name: latest_net_sales_source_url

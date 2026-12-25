@@ -10,7 +10,7 @@ Queria の公開データセットを読んで作ります。
 | --- | --- |
 | 国税庁法人番号公表サイト | `houjin_bangou.legal_entities.legal_entity_numbers`、`houjin_bangou.legal_entities.legal_entity_number_changes` |
 | gBizINFO | `gbizinfo.corporate_activities.companies`、`gbizinfo.corporate_activities.workplaces`、`gbizinfo.corporate_activities.subsidies` |
-| EDINET | `edinet.filings.companies`、`edinet.filings.business_results`、`edinet.filings.human_capital`、`edinet.filings.company_financial_history` |
+| EDINET | `edinet.filings.companies`、`edinet.filings.human_capital`、`edinet.filings.company_financial_history` |
 | 調達ポータル | `p_portal.main.procurement_award` |
 | 女性の活躍推進企業データベース | `positive_ryouritsu.josei_katsuyaku.company` |
 | 行政事業レビュー見える化サイト | `rssystem.review.projects`、`rssystem.review.expenditures`、`rssystem.review.block_flows`、`rssystem.review.budgets` |

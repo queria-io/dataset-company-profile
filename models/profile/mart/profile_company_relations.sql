@@ -2,40 +2,27 @@
 -- 有価証券報告書の「大株主の状況」と「関係会社の状況」を、提出者ごとに最新の年度だけ読む。
 -- 相手の会社は名前しか書かれていないので、現存する法人の商号と照合して法人番号を付ける
 
-{# 全角の英数字と記号を半角にする #}
-{% macro halfwidth(s) -%}
-translate({{ s }},
-  '！＂＃＄％＆＇（）＊＋，－．／０１２３４５６７８９：；＜＝＞？＠ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ［＼］＾＿｀ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ｛｜｝～　',
-  '!"#$%&''()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~ ')
-{%- endmacro %}
+{# 全角の英数字と記号を半角にする。halfwidth_open ~ 式 ~ halfwidth_close で使う #}
+{% set halfwidth_open = "translate(" %}
+{% set halfwidth_close %}, '！＂＃＄％＆＇（）＊＋，－．／０１２３４５６７８９：；＜＝＞？＠ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ［＼］＾＿｀ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ｛｜｝～　', '!"#$%&''()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~ '){% endset %}
 
 {# 商号の比較に使う文字列: 法人格の略記を戻し、かっこ書き (信託口・常任代理人など) と空白を除く #}
-{% macro name_key(s) -%}
-regexp_replace(regexp_replace(
-  replace(replace(replace(replace(replace(replace(replace({{ halfwidth(s) }},
-    '㈱', '株式会社'), '㈲', '有限会社'), '(株)', '株式会社'), '(有)', '有限会社'),
-    '(同)', '合同会社'), '(資)', '合資会社'), '(名)', '合名会社'),
-  '\([^)]*\)?', '', 'g'), '\s', '', 'g')
-{%- endmacro %}
+{% set name_key_open = "regexp_replace(regexp_replace(replace(replace(replace(replace(replace(replace(replace(" ~ halfwidth_open %}
+{% set name_key_close = halfwidth_close ~ ", '㈱', '株式会社'), '㈲', '有限会社'), '(株)', '株式会社'), '(有)', '有限会社'), '(同)', '合同会社'), '(資)', '合資会社'), '(名)', '合名会社'), '\\([^)]*\\)?', '', 'g'), '\\s', '', 'g')" %}
 
 {# name_key から法人格を取り出す。無ければ空文字 #}
-{% macro legal_form(key) -%}
-coalesce(regexp_extract({{ key }}, '株式会社|有限会社|合同会社|合資会社|合名会社'), '')
-{%- endmacro %}
+{% set legal_form_open = "coalesce(regexp_extract(" %}
+{% set legal_form_close = ", '株式会社|有限会社|合同会社|合資会社|合名会社'), '')" %}
 
 {# name_key から法人格と区切りの記号を除き、英字を大文字に、小書きの仮名を大きい仮名にする (法人名寄せ API と同じ規則) #}
-{% macro core_name(key) -%}
-translate(upper(regexp_replace(
-  regexp_replace({{ key }}, '株式会社|有限会社|合同会社|合資会社|合名会社', '', 'g'),
-  '[・‐―−–—-]', '', 'g')),
-  'ァィゥェォッャュョヮヵヶぁぃぅぇぉっゃゅょゎ', 'アイウエオツヤユヨワカケあいうえおつやゆよわ')
-{%- endmacro %}
+{% set core_name_open = "translate(upper(regexp_replace(regexp_replace(" %}
+{% set core_name_close = ", '株式会社|有限会社|合同会社|合資会社|合名会社', '', 'g'), '[・‐―−–—-]', '', 'g')), 'ァィゥェォッャュョヮヵヶぁぃぅぇぉっゃゅょゎ', 'アイウエオツヤユヨワカケあいうえおつやゆよわ')" %}
 
 with corporations as (
     select
         legal_entity_number,
         name,
-        {{ name_key('name') }} as name_key,
+        {{ name_key_open }}name{{ name_key_close }} as name_key,
         regexp_replace(coalesce(city_and_county, ''), '\s', '', 'g') as city
     from {{ ref('stg_houjin_bangou') }}
 ),
@@ -61,7 +48,7 @@ shareholders as (
         shareholder_address as counterpart_address,
         cast(null as double) as voting_rights_ratio,
         cast(shareholding_ratio as double) as shareholding_ratio,
-        regexp_matches({{ halfwidth('shareholder_name') }}, '\([^)]*信託[^)]*\)?\s*$') as is_trust_account
+        regexp_matches({{ halfwidth_open }}shareholder_name{{ halfwidth_close }}, '\([^)]*信託[^)]*\)?\s*$') as is_trust_account
     from {{ ref('stg_edinet_major_shareholders') }}
     where legal_entity_number is not null
     qualify fiscal_year = max(fiscal_year) over (partition by edinet_code)
@@ -104,8 +91,8 @@ reported as (
     select
         *,
         row_number() over () as reported_id,
-        {{ name_key('counterpart_name') }} as name_key,
-        regexp_replace({{ halfwidth("coalesce(counterpart_address, '')") }}, '\s', '', 'g') as address_key
+        {{ name_key_open }}counterpart_name{{ name_key_close }} as name_key,
+        regexp_replace({{ halfwidth_open }}coalesce(counterpart_address, ''){{ halfwidth_close }}, '\s', '', 'g') as address_key
     from (select * from shareholders union all select * from affiliates)
 ),
 
@@ -114,8 +101,8 @@ by_city as (
     select r.reported_id, any_value(c.legal_entity_number) as legal_entity_number
     from reported r
     join corporations c
-        on {{ core_name('c.name_key') }} = {{ core_name('r.name_key') }}
-        and {{ legal_form('c.name_key') }} = {{ legal_form('r.name_key') }}
+        on {{ core_name_open }}c.name_key{{ core_name_close }} = {{ core_name_open }}r.name_key{{ core_name_close }}
+        and {{ legal_form_open }}c.name_key{{ legal_form_close }} = {{ legal_form_open }}r.name_key{{ legal_form_close }}
     where c.city <> '' and contains(r.address_key, c.city)
     group by r.reported_id
     having count(*) = 1

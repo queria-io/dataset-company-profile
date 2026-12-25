@@ -18,13 +18,14 @@ josei_company as (
     ) = 1
 ),
 
-business_results as (
-    select *
-    from {{ ref('stg_edinet_business_results') }}
-    where legal_entity_number is not null and year_offset = 0
+-- 最新の決算期の売上高。訂正有報があれば最後に提出された値を使う
+net_sales as (
+    select legal_entity_number, period_end, revenue, is_consolidated, document_id
+    from {{ ref('stg_edinet_financial_history') }}
+    where legal_entity_number is not null and revenue is not null
     qualify row_number() over (
         partition by legal_entity_number
-        order by period_end desc nulls last, document_id desc
+        order by period_end desc, disclosed_at desc, document_id desc
     ) = 1
 ),
 
@@ -169,18 +170,22 @@ select
     ) as listing_source_url,
     if(e.listing_status is null and m.market_segment is not null, m.last_updated, null) as listing_as_of,
 
-    coalesce(b.net_sales, cast(g.latest_net_sales as decimal(38, 4))) as latest_net_sales,
+    coalesce(b.revenue, cast(g.latest_net_sales as decimal(38, 4))) as latest_net_sales,
     case
-        when b.net_sales is not null then cast(b.period_end as varchar)
+        when b.revenue is not null then cast(b.period_end as varchar)
         when g.latest_net_sales is not null then g.latest_fiscal_year
     end as latest_net_sales_period,
     case
-        when b.net_sales is not null then 'edinet.filings.business_results'
+        when b.revenue is not null then b.is_consolidated
+        when g.latest_net_sales is not null then false
+    end as latest_net_sales_is_consolidated,
+    case
+        when b.revenue is not null then 'edinet.filings.company_financial_history'
         when g.latest_net_sales is not null then 'gbizinfo.corporate_activities.companies'
     end as latest_net_sales_source,
-    if(b.net_sales is not null, b.document_id, null) as latest_net_sales_source_id,
+    if(b.revenue is not null, b.document_id, null) as latest_net_sales_source_id,
     if(
-        b.net_sales is not null,
+        b.revenue is not null,
         'https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?' || b.document_id,
         null
     ) as latest_net_sales_source_url,
@@ -243,7 +248,7 @@ left join {{ ref('stg_gbizinfo_company') }} g using (legal_entity_number)
 left join {{ ref('stg_gbizinfo_workplace') }} w using (legal_entity_number)
 left join edinet_company e using (legal_entity_number)
 left join josei_company m using (legal_entity_number)
-left join business_results b using (legal_entity_number)
+left join net_sales b using (legal_entity_number)
 left join human_capital hc using (legal_entity_number)
 left join subsidy s using (legal_entity_number)
 left join procurement p using (legal_entity_number)

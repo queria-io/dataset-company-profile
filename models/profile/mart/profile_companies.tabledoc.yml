@@ -196,13 +196,14 @@ columns:
     title:
       ja: 最新期の売上高
       en: Net sales of the latest period
-    description:
-      ja: 円
-      en: yen
+    description: 円。銀行などは経常収益。有価証券報告書を出す会社は連結の値で、連結財務諸表が無い会社は提出会社単体の値。訂正有価証券報告書があれば訂正後の値。有価証券報告書の値が無い会社は gBizINFO の単体の値。どちらかは latest_net_sales_is_consolidated で分かる
   - name: latest_net_sales_period
     title:
       ja: 売上高の期
       en: Period of net sales
+  - name: latest_net_sales_is_consolidated
+    title: 売上高が連結か
+    description: true は連結、false は提出会社単体。売上高が無い会社は NULL
   - name: latest_net_sales_source
     title:
       ja: 売上高の出典

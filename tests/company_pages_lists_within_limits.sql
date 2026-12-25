@@ -2,6 +2,7 @@
 select page_key
 from {{ ref('profile_company_pages') }}
 where len(financials) > 5 or len(financials) > financial_count
+   or len(investment_metrics) > 5
    or len(major_shareholders) > 10
    or len(subsidies) > 6 or len(subsidies) > subsidy_count
    or len(procurement_awards) > 6 or len(procurement_awards) > procurement_count

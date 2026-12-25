@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: profile_company_identifiers
+    columns:
+      - name: country
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [JP, US]
+      - name: company_id_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [jp.legal_entity, us.cik]
+      - name: company_id
+        data_tests: [not_null]
+      - name: id_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [jp.edinet_code, jp.securities_code, jp.legal_entity, us.ticker, us.ein, us.cik, lei, isin, wikidata]
+      - name: id_value
+        data_tests: [not_null]
+      - name: source
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [edinet, gleif, us_filings, wikidata]

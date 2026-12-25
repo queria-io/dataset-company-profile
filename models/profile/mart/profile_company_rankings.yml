@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: profile_company_rankings
+    columns:
+      - name: ranking_key
+        data_tests: [unique, not_null]
+      - name: country
+        data_tests: [not_null]
+      - name: metric
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [revenue, operating_income, net_income, total_assets, market_cap, number_of_employees, average_annual_salary]
+      - name: industry
+      - name: currency
+        data_tests: [not_null]
+      - name: company_count
+        data_tests: [not_null]
+      - name: companies
+        data_tests: [not_null]

@@ -32,6 +32,7 @@ Queria の公開データセットを読んで作ります。
 | `profile.company_names` | `company_pages` の会社を名称・英語の名称・証券コードから検索するための一覧。1 行が 1 社 |
 | `profile.company_rankings` | 売上高・営業利益・純利益・総資産・従業員数・平均年間給与の順位表。1 行が国・指標・業種の組み合わせ 1 つで、上位 100 社を持つ |
 | `profile.company_relations` | 会社どうしの出資の関係（親会社と子会社・関連会社・大株主）。1 行が出資する側と出資される側の 1 組 |
+| `profile.company_identifiers` | 会社を指す ID どうしの対応表（法人番号・CIK と、EDINET コード・証券コード・ティッカー・LEI・ISIN・Wikidata）。1 行が会社と ID 1 つの組 |
 
 ## 使い方
 

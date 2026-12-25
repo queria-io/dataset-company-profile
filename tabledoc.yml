@@ -5,13 +5,13 @@ title:
   en: Company profile
 description:
   ja: |-
-    法人番号を軸に、法人の基本情報・企業属性・上場情報・最新の売上高・人的資本・補助金と国の落札・有価証券報告書の財務の訂正履歴をまとめたデータセットです。
+    法人番号を軸に、法人の基本情報・企業属性・上場情報・最新の売上高・人的資本・補助金と国の落札・有価証券報告書の財務の訂正履歴をまとめたデータセットです。会社 1 社の決算・大株主・国の事業からの受取を 1 行で取得できるテーブルもあり、こちらは米国の SEC に開示している会社も収録します。
 
-    国税庁法人番号公表サイト、gBizINFO、EDINET、調達ポータル、女性の活躍推進企業データベースの公開データを Queria が加工しています。
+    国税庁法人番号公表サイト、gBizINFO、EDINET、調達ポータル、女性の活躍推進企業データベース、行政事業レビュー見える化サイト、SEC EDGAR、Wikidata の公開データを Queria が加工しています。
   en: |-
-    A dataset organized around the corporate number. It brings together the basic information of a corporation, company attributes, listing information, the latest sales, human capital, subsidies and national contract awards, and the correction history of financial data in securities reports.
+    A dataset organized around the corporate number. It brings together the basic information of a corporation, company attributes, listing information, the latest sales, human capital, subsidies and national contract awards, and the correction history of financial data in securities reports. It also has a table that returns one company's financial results, major shareholders and payments from national government projects in a single row; that table covers companies that file with the U.S. SEC as well.
 
-    Queria processes public data from the National Tax Agency Corporate Number Publication Site, gBizINFO, EDINET, the Government Procurement Portal, and the Database for Women's Participation and Career Advancement.
+    Queria processes public data from the National Tax Agency Corporate Number Publication Site, gBizINFO, EDINET, the Government Procurement Portal, the Database for Women's Participation and Career Advancement, the Administrative Project Review site, SEC EDGAR, and Wikidata.
 image: cover.png
 topics:
   - 企業
@@ -26,6 +26,14 @@ language: ja
 licenses:
   - CC-BY-4.0
   - JP-GOV-STD-2.0
+  - JP-PDL-1.0
+  - CC0-1.0
+  - id: sec-website-dissemination
+    title: SEC.gov Website Dissemination
+    url: https://www.sec.gov/privacy.htm#dissemination
+    commercial_use: true
+    share_alike: false
+    attribution_required: false
 
 sources:
   - id: houjin-bangou
@@ -43,6 +51,15 @@ sources:
   - id: positivedb
     title: 女性の活躍推進企業データベース
     url: https://positive-ryouritsu.mhlw.go.jp/positivedb/
+  - id: rssystem
+    title: 行政事業レビュー見える化サイト
+    url: https://rssystem.go.jp/
+  - id: edgar
+    title: SEC EDGAR
+    url: https://www.sec.gov/search-filings
+  - id: wikidata
+    title: Wikidata
+    url: https://www.wikidata.org/
 
 contributors:
   - id: nta
@@ -62,7 +79,7 @@ contributors:
     url: https://www.mhlw.go.jp/
     roles: [rightsHolder]
 
-spatial_coverage: [JP]
+spatial_coverage: [JP, US]
 update_frequency: monthly
 schemas:
   - name: profile

@@ -77,7 +77,7 @@ columns:
     description: 日本だけ。円
   - name: subsidies
     title: 補助金
-    description: 日本だけ。金額の大きい 6 件。件名・交付機関・交付決定日・金額（円）
+    description: 日本だけ。金額の大きい 6 件。件名・交付機関・交付決定日・金額（円、1 円未満は四捨五入）
   - name: procurement_count
     title: 国の落札の件数
     description: 日本だけ
@@ -86,7 +86,7 @@ columns:
     description: 日本だけ。円
   - name: procurement_awards
     title: 国の落札
-    description: 日本だけ。金額の大きい 6 件。件名・発注機関・落札決定日・金額（円）
+    description: 日本だけ。金額の大きい 6 件。件名・発注機関・落札決定日・金額（円、1 円未満は四捨五入）
   - name: government_payment_fiscal_year
     title: 国の事業からの受取の年度
     description: 日本だけ。支出のあった会計年度（最新のレビュー年度の前年度）

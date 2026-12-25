@@ -25,22 +25,22 @@ company_wikidata as (
 ),
 
 identifier as (
-    select 'JP' as country, legal_entity_number as company_id, 'edinet_code' as id_type, edinet_code as id_value,
+    select 'JP' as country, legal_entity_number as company_id, 'jp.edinet_code' as id_type, edinet_code as id_value,
         'edinet' as source
     from {{ ref('stg_edinet_companies') }}
     where legal_entity_number is not null
     union all
-    select 'JP', legal_entity_number, 'securities_code', securities_code, 'edinet'
+    select 'JP', legal_entity_number, 'jp.securities_code', securities_code, 'edinet'
     from {{ ref('profile_companies') }}
     where securities_code is not null
     union all
-    select 'US', cik, 'ticker', unnest(tickers), 'us_filings'
+    select 'US', cik, 'us.ticker', unnest(tickers), 'us_filings'
     from {{ ref('stg_us_filings_companies') }}
     union all
     select 'US', cik, 'lei', lei, 'us_filings'
     from {{ ref('stg_us_filings_companies') }}
     union all
-    select 'US', cik, 'ein', ein, 'us_filings'
+    select 'US', cik, 'us.ein', ein, 'us_filings'
     from {{ ref('stg_us_filings_companies') }}
     union all
     select country, company_id, 'wikidata', wikidata_id, 'wikidata'
@@ -54,17 +54,19 @@ identifier as (
     from company_wikidata as c
     inner join wikidata_id as w on w.wikidata_id = c.wikidata_id and w.property = 'P946'
     union all
-    select 'JP', j.company_id, 'sec_cik', u.company_id, 'wikidata'
+    select 'JP', j.company_id, 'us.cik', u.company_id, 'wikidata'
     from jp_wikidata as j
     inner join us_wikidata as u using (wikidata_id)
     union all
-    select 'US', u.company_id, 'jp_corporate_number', j.company_id, 'wikidata'
+    select 'US', u.company_id, 'jp.legal_entity', j.company_id, 'wikidata'
     from jp_wikidata as j
     inner join us_wikidata as u using (wikidata_id)
 )
 
 select
     country,
+    -- company_id の種類。種類の名前は 国.型
+    case country when 'JP' then 'jp.legal_entity' when 'US' then 'us.cik' end as company_id_type,
     company_id,
     id_type,
     id_value,

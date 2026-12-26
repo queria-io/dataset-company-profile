@@ -17,128 +17,280 @@ primary_key: [document_id]
 sources: [disclosure2]
 columns:
   - name: shard
-    title: 法人番号の下 3 桁
-    description: ファイルを分ける単位。法人番号から取得するときに、読むファイルを決める
+    title:
+      ja: 法人番号の下 3 桁
+      en: Last 3 digits of corporate number
+    description:
+      ja: ファイルを分ける単位。法人番号から取得するときに、読むファイルを決める
+      en: Unit for splitting files. Determines which file to read when retrieving by corporate number
   - name: legal_entity_number
-    title: 提出者法人番号
-    description: 13 桁
+    title:
+      ja: 提出者法人番号
+      en: Filer corporate number
+    description:
+      ja: 13 桁
+      en: 13 digits
     entity: legal_entity
   - name: edinet_code
-    title: 提出者 EDINET コード
-    description: edinet.filings.companies と結合できる
+    title:
+      ja: 提出者 EDINET コード
+      en: Filer EDINET code
+    description:
+      ja: edinet.filings.companies と結合できる
+      en: Can be joined with edinet.filings.companies
   - name: securities_code
-    title: 提出者証券コード
+    title:
+      ja: 提出者証券コード
+      en: Filer securities code
   - name: filer_name
-    title: 提出者名
+    title:
+      ja: 提出者名
+      en: Filer name
   - name: fiscal_year
-    title: 会計年度
-    description: period_end の年。business_results の year_offset = 0 の行と同じ数え方
+    title:
+      ja: 会計年度
+      en: Fiscal year
+    description:
+      ja: period_end の年。business_results の year_offset = 0 の行と同じ数え方
+      en: Year of period_end. Counted the same way as the year_offset = 0 rows of business_results
   - name: period_start
-    title: 当期会計期間（自）
+    title:
+      ja: 当期会計期間（自）
+      en: Current accounting period (from)
   - name: period_end
-    title: 当期会計期間（至）
+    title:
+      ja: 当期会計期間（至）
+      en: Current accounting period (to)
   - name: disclosed_at
-    title: 公表日時
-    description: 書類が EDINET で公表された日時（提出日時、日本時間）。ある時刻に公表済みの値は、この列がその時刻以前の行から選ぶ
+    title:
+      ja: 公表日時
+      en: Publication date and time
+    description:
+      ja: 書類が EDINET で公表された日時（提出日時、日本時間）。ある時刻に公表済みの値は、この列がその時刻以前の行から選ぶ
+      en: Date and time the document was published on EDINET (submission date and time, Japan time). For values that had been published at a given time, select from rows where this column is at or before that time
   - name: superseded_at
-    title: 訂正された日時
-    description: 同じ会社・同じ決算期の次の書類（訂正有報など）が公表された日時。最新の書類は NULL
+    title:
+      ja: 訂正された日時
+      en: Date and time corrected
+    description:
+      ja: 同じ会社・同じ決算期の次の書類（訂正有報など）が公表された日時。最新の書類は NULL
+      en: Date and time the next filing by the same company for the same fiscal period (such as an amended annual securities report) was published. NULL for the latest filing
   - name: is_amendment
-    title: 訂正有報か
-    description: true なら訂正有価証券報告書、false なら有価証券報告書
+    title:
+      ja: 訂正有報か
+      en: Whether an amended annual securities report
+    description:
+      ja: true なら訂正有価証券報告書、false なら有価証券報告書
+      en: true means an amended annual securities report, false means an annual securities report
   - name: accounting_standard
-    title: 会計基準
-    description: Japan GAAP・IFRS・US GAAP。XBRL を取得できず CSV の値だけの書類は NULL
+    title:
+      ja: 会計基準
+      en: Accounting standards
+    description:
+      ja: Japan GAAP・IFRS・US GAAP。XBRL を取得できず CSV の値だけの書類は NULL
+      en: Japan GAAP, IFRS, US GAAP. NULL for documents whose XBRL could not be obtained and that have only CSV values
     dimension: categorical
   - name: is_consolidated
-    title: 連結の値か
-    description: true なら連結、false なら個別（連結財務諸表を作っていない会社）
+    title:
+      ja: 連結の値か
+      en: Whether a consolidated value
+    description:
+      ja: true なら連結、false なら個別（連結財務諸表を作っていない会社）
+      en: true means consolidated, false means non-consolidated (companies that do not prepare consolidated financial statements)
   - name: revenue
-    title: 売上高・営業収益
-    description: 主要な経営指標等の推移の売上高。営業収益・営業総収入で開示する会社はその値、銀行・保険会社は経常収益。建設業で完成工事高だけを開示する会社はその値。IFRS は売上収益（保険会社は保険収益）。会社独自の要素で開示した会社（トヨタ自動車の営業収益、創薬企業の事業収益など）は、主要な経営指標の値。売上の無い会社は NULL
+    title:
+      ja: 売上高・営業収益
+      en: Net sales and operating revenue
+    description:
+      ja: 主要な経営指標等の推移の売上高。営業収益・営業総収入で開示する会社はその値、銀行・保険会社は経常収益。建設業で完成工事高だけを開示する会社はその値。IFRS は売上収益（保険会社は保険収益）。会社独自の要素で開示した会社（トヨタ自動車の営業収益、創薬企業の事業収益など）は、主要な経営指標の値。売上の無い会社は NULL
+      en: Net sales in the trends in major management indicators, etc. For companies that disclose operating revenue or gross operating revenue, that value; for banks and insurance companies, ordinary revenue. For construction companies that disclose only net sales of completed construction contracts, that value. For IFRS, revenue (insurance revenue for insurance companies). For companies that disclose with company-specific elements (Toyota Motor's operating revenue, drug discovery companies' business revenue, etc.), the value from the major management indicators. NULL for companies with no sales
   - name: cost_of_sales
-    title: 売上原価
+    title:
+      ja: 売上原価
+      en: Cost of sales
   - name: gross_profit
-    title: 売上総利益
+    title:
+      ja: 売上総利益
+      en: Gross profit
   - name: sga_expenses
-    title: 販売費及び一般管理費
+    title:
+      ja: 販売費及び一般管理費
+      en: Selling, general and administrative expenses
   - name: operating_income
-    title: 営業利益
-    description: IFRS で営業利益を表示しない会社、米国基準で主要な経営指標に営業利益の無い会社、銀行・保険会社は NULL
+    title:
+      ja: 営業利益
+      en: Operating profit
+    description:
+      ja: IFRS で営業利益を表示しない会社、米国基準で主要な経営指標に営業利益の無い会社、銀行・保険会社は NULL
+      en: NULL for IFRS companies that do not present operating profit, US GAAP companies without operating profit in their key management indicators, and banks and insurers
   - name: ordinary_income
-    title: 経常利益
-    description: 日本基準だけ。IFRS・米国基準は NULL
+    title:
+      ja: 経常利益
+      en: Ordinary profit
+    description:
+      ja: 日本基準だけ。IFRS・米国基準は NULL
+      en: Japan GAAP only. NULL for IFRS and US GAAP
   - name: profit_before_tax
-    title: 税引前当期純利益
+    title:
+      ja: 税引前当期純利益
+      en: Income before income taxes
   - name: net_income
-    title: 親会社株主に帰属する当期純利益
-    description: 個別の値の会社は当期純利益（IFRS は当期利益）。IFRS・米国基準は親会社の所有者に帰属する当期利益
+    title:
+      ja: 親会社株主に帰属する当期純利益
+      en: Net income attributable to owners of parent
+    description:
+      ja: 個別の値の会社は当期純利益（IFRS は当期利益）。IFRS・米国基準は親会社の所有者に帰属する当期利益
+      en: Profit (profit for the period under IFRS) for companies with non-consolidated values. For IFRS and US GAAP, profit attributable to owners of the parent
   - name: total_assets
-    title: 総資産
+    title:
+      ja: 総資産
+      en: Total assets
   - name: current_assets
-    title: 流動資産
+    title:
+      ja: 流動資産
+      en: Current assets
   - name: total_liabilities
-    title: 負債合計
+    title:
+      ja: 負債合計
+      en: Total liabilities
   - name: current_liabilities
-    title: 流動負債
+    title:
+      ja: 流動負債
+      en: Current liabilities
   - name: net_assets
-    title: 純資産
-    description: IFRS は資本合計、米国基準は非支配持分を含む純資産
+    title:
+      ja: 純資産
+      en: Net assets
+    description:
+      ja: IFRS は資本合計、米国基準は非支配持分を含む純資産
+      en: Total equity for IFRS, net assets including non-controlling interests for US GAAP
   - name: owners_equity
-    title: 自己資本
-    description: 日本基準は純資産から新株予約権と非支配株主持分を引いた額。IFRS・米国基準は親会社の所有者に帰属する持分。IFRS で個別の値の会社は資本合計
+    title:
+      ja: 自己資本
+      en: Equity
+    description:
+      ja: 日本基準は純資産から新株予約権と非支配株主持分を引いた額。IFRS・米国基準は親会社の所有者に帰属する持分。IFRS で個別の値の会社は資本合計
+      en: Under Japan GAAP, net assets minus share acquisition rights and non-controlling interests. Under IFRS and US GAAP, equity attributable to owners of the parent. Total equity for IFRS companies with non-consolidated values
   - name: cash_and_equivalents
-    title: 現金及び現金同等物の期末残高
+    title:
+      ja: 現金及び現金同等物の期末残高
+      en: Cash and cash equivalents at end of period
   - name: operating_cash_flow
-    title: 営業活動によるキャッシュ・フロー
+    title:
+      ja: 営業活動によるキャッシュ・フロー
+      en: Cash flows from operating activities
   - name: investing_cash_flow
-    title: 投資活動によるキャッシュ・フロー
+    title:
+      ja: 投資活動によるキャッシュ・フロー
+      en: Cash flows from investing activities
   - name: financing_cash_flow
-    title: 財務活動によるキャッシュ・フロー
+    title:
+      ja: 財務活動によるキャッシュ・フロー
+      en: Cash flows from financing activities
   - name: capital_expenditure
-    title: 有形固定資産の取得による支出
-    description: キャッシュ・フロー計算書の値で、支出は負の値
+    title:
+      ja: 有形固定資産の取得による支出
+      en: Payments for acquisition of property, plant and equipment
+    description:
+      ja: キャッシュ・フロー計算書の値で、支出は負の値
+      en: Value from the cash flow statement; expenditures are negative values
   - name: depreciation
-    title: 減価償却費
-    description: 営業活動によるキャッシュ・フローの調整項目の値
+    title:
+      ja: 減価償却費
+      en: Depreciation expense
+    description:
+      ja: 営業活動によるキャッシュ・フローの調整項目の値
+      en: Value of the adjustment item in cash flows from operating activities
   - name: research_and_development_expenses
-    title: 研究開発費
-    description: 有報の「研究開発活動」に記載された研究開発費の総額
+    title:
+      ja: 研究開発費
+      en: Research and development expenses
+    description:
+      ja: 有報の「研究開発活動」に記載された研究開発費の総額
+      en: Total research and development expenses stated in "Research and Development Activities" of the annual securities report
   - name: number_of_employees
-    title: 従業員数
-    description: 連結の値の会社は連結、個別の値の会社は提出会社の当期末の人数
+    title:
+      ja: 従業員数
+      en: Number of employees
+    description:
+      ja: 連結の値の会社は連結、個別の値の会社は提出会社の当期末の人数
+      en: For companies with consolidated values, the consolidated headcount; for companies with non-consolidated values, the filing company's headcount at the end of the current period
   - name: total_issued_shares
-    title: 発行済株式総数
-    description: 提出会社の当期末の値
+    title:
+      ja: 発行済株式総数
+      en: Total number of issued shares
+    description:
+      ja: 提出会社の当期末の値
+      en: Value of the filing company at the end of the current period
   - name: basic_eps
-    title: 1株当たり当期純利益（EPS）
+    title:
+      ja: 1株当たり当期純利益（EPS）
+      en: Earnings per share (EPS)
   - name: bps
-    title: 1株当たり純資産（BPS）
-    description: IFRS は 1 株当たり親会社所有者帰属持分、米国基準は 1 株当たり株主資本
+    title:
+      ja: 1株当たり純資産（BPS）
+      en: Book value per share (BPS)
+    description:
+      ja: IFRS は 1 株当たり親会社所有者帰属持分、米国基準は 1 株当たり株主資本
+      en: Equity attributable to owners of the parent per share for IFRS, shareholders' equity per share for US GAAP
   - name: dividend_per_share
-    title: 1株当たり配当額
-    description: 提出会社の当期の年間配当額
+    title:
+      ja: 1株当たり配当額
+      en: Dividend per share
+    description:
+      ja: 提出会社の当期の年間配当額
+      en: Annual dividend of the filing company for the current period
   - name: operating_margin
-    title: 営業利益率
+    title:
+      ja: 営業利益率
+      en: Operating margin
     description: operating_income / revenue
   - name: roe
-    title: 自己資本利益率（ROE）
-    description: net_income を期首と期末の owners_equity の平均で割った値。期首の値は同じ有報に載った前期末の値
+    title:
+      ja: 自己資本利益率（ROE）
+      en: Return on equity (ROE)
+    description:
+      ja: net_income を期首と期末の owners_equity の平均で割った値。期首の値は同じ有報に載った前期末の値
+      en: net_income divided by the average of owners_equity at the beginning and end of the period. The beginning value is the previous period-end value reported in the same annual securities report
   - name: roa
-    title: 総資産利益率（ROA）
-    description: net_income を期首と期末の total_assets の平均で割った値
+    title:
+      ja: 総資産利益率（ROA）
+      en: Return on assets (ROA)
+    description:
+      ja: net_income を期首と期末の total_assets の平均で割った値
+      en: net_income divided by the average of total_assets at the beginning and end of the period
   - name: equity_ratio
-    title: 自己資本比率
-    description: owners_equity / total_assets。債務超過なら負の値
+    title:
+      ja: 自己資本比率
+      en: Equity ratio
+    description:
+      ja: owners_equity / total_assets。債務超過なら負の値
+      en: owners_equity / total_assets. Negative if liabilities exceed assets
   - name: revenue_growth
-    title: 売上高の前期比
-    description: revenue を同じ有報に載った前期の値で割って 1 を引いた値（0.05 なら 5% 増）。決算期を変更した年は月数の違う期間どうしの比
+    title:
+      ja: 売上高の前期比
+      en: Net sales change from previous period
+    description:
+      ja: revenue を同じ有報に載った前期の値で割って 1 を引いた値（0.05 なら 5% 増）。決算期を変更した年は月数の違う期間どうしの比
+      en: revenue divided by the previous period value carried in the same annual securities report, minus 1 (0.05 means a 5% increase). For years in which the fiscal year end changed, this is a ratio between periods with different numbers of months
   - name: document_id
-    title: 書類管理番号
-    description: 値の取得元の有報または訂正有報。mart_documents / stg_financial_facts と結合できる
+    title:
+      ja: 書類管理番号
+      en: Document control number
+    description:
+      ja: 値の取得元の有報または訂正有報。mart_documents / stg_financial_facts と結合できる
+      en: Annual securities report or amended annual securities report from which the value was obtained. Can be joined to mart_documents / stg_financial_facts
   - name: original_document_id
-    title: 訂正の元の有報の書類管理番号
-    description: 訂正有報は訂正した有報、有報は自分の document_id
+    title:
+      ja: 訂正の元の有報の書類管理番号
+      en: Document management number of the original annual securities report being corrected
+    description:
+      ja: 訂正有報は訂正した有報、有報は自分の document_id
+      en: For an amended annual securities report, the document_id of the report that was amended; for an annual securities report, its own document_id
   - name: source_url
-    title: 出典 URL
-    description: EDINET の書類の閲覧ページ
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: EDINET の書類の閲覧ページ
+      en: EDINET document viewing page

@@ -22,23 +22,35 @@ description:
 sources: [disclosure2, edgar]
 columns:
   - name: ranking_key
-    title: キー
+    title:
+      ja: キー
+      en: Key
     description: 国・指標・業種を / でつないだ値。業種を絞らない順位は末尾が空（JP/revenue/）
   - name: country
-    title: 国
-    description: ISO 3166-1 の 2 文字。JP か US
+    title:
+      ja: 国
+      en: Country
+    description:
+      ja: ISO 3166-1 の 2 文字。JP か US
+      en: 2 letters of ISO 3166-1. JP or US
     entity: country
     dimension: categorical
   - name: metric
-    title: 指標
+    title:
+      ja: 指標
+      en: Indicator
     description: revenue（売上高）・operating_income（営業利益）・net_income（純利益）・total_assets（総資産）・market_cap（時価総額。日本だけ。決算期末の時点の概算）・number_of_employees（従業員数）・average_annual_salary（平均年間給与）
     dimension: categorical
   - name: industry
-    title: 業種
+    title:
+      ja: 業種
+      en: Industry
     description: 日本は EDINET か gBizINFO の業種、米国は SIC の分類名。NULL は業種を絞らない順位
     dimension: categorical
   - name: currency
-    title: 通貨
+    title:
+      ja: 通貨
+      en: Currency
     description: 金額の指標の通貨。日本は JPY、米国は USD
   - name: company_count
     title: 対象の会社数

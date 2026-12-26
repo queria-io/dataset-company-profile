@@ -14,158 +14,310 @@ description:
 sources: [houjin-bangou, info, disclosure2, p-portal, positivedb]
 columns:
   - name: shard
-    title: 法人番号の下 3 桁
-    description: ファイルを分ける単位。法人番号から 1 件を取得するときに、読むファイルを決める
+    title:
+      ja: 法人番号の下 3 桁
+      en: Last 3 digits of corporate number
+    description:
+      ja: ファイルを分ける単位。法人番号から 1 件を取得するときに、読むファイルを決める
+      en: Unit for splitting files. Determines which file to read when retrieving 1 record by corporate number
   - name: legal_entity_number
-    title: 法人番号
-    description: 13 桁
+    title:
+      ja: 法人番号
+      en: Corporate number
+    description:
+      ja: 13 桁
+      en: 13 digits
     entity: legal_entity
   - name: name
-    title: 商号または名称
+    title:
+      ja: 商号または名称
+      en: Trade name or name
   - name: company_kind_code
-    title: 法人種別コード
+    title:
+      ja: 法人種別コード
+      en: Corporation type code
     dimension: categorical
   - name: company_kind
-    title: 法人種別
+    title:
+      ja: 法人種別
+      en: Corporation type
     dimension: categorical
   - name: prefecture_code
-    title: 都道府県コード
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
   - name: city_code
-    title: 市区町村コード
-    description: 5 桁
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 5 桁
+      en: 5 digits
   - name: local_government_code
-    title: 全国地方公共団体コード
-    description: 検査数字付きの 6 桁
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: 検査数字付きの 6 桁
+      en: 6 digits with check digit
     entity: city
   - name: city_and_county
-    title: 市区町村名
+    title:
+      ja: 市区町村名
+      en: Municipality name
   - name: assignment_date
-    title: 法人番号指定年月日
+    title:
+      ja: 法人番号指定年月日
+      en: Corporate number designation date
   - name: base_source
-    title: 基本情報の出典
+    title:
+      ja: 基本情報の出典
+      en: Source of basic information
   - name: base_as_of
-    title: 基本情報の更新日
+    title:
+      ja: 基本情報の更新日
+      en: Basic information update date
   - name: capital_stock
-    title: 資本金
-    description: 円
+    title:
+      ja: 資本金
+      en: Share capital
+    description:
+      ja: 円
+      en: yen
   - name: capital_stock_source
-    title: 資本金の出典
+    title:
+      ja: 資本金の出典
+      en: Source of share capital
   - name: capital_stock_as_of
-    title: 資本金の時点
+    title:
+      ja: 資本金の時点
+      en: As-of date of share capital
   - name: employee_number
-    title: 従業員数
+    title:
+      ja: 従業員数
+      en: Number of employees
   - name: employee_number_source
-    title: 従業員数の出典
+    title:
+      ja: 従業員数の出典
+      en: Source of number of employees
   - name: employee_number_as_of
-    title: 従業員数の時点
+    title:
+      ja: 従業員数の時点
+      en: As-of date of number of employees
   - name: establishment_date
-    title: 設立日
+    title:
+      ja: 設立日
+      en: Date of establishment
   - name: establishment_year
-    title: 設立年
+    title:
+      ja: 設立年
+      en: Year of establishment
   - name: establishment_source
-    title: 設立日の出典
+    title:
+      ja: 設立日の出典
+      en: Source of establishment date
   - name: establishment_as_of
-    title: 設立日の時点
+    title:
+      ja: 設立日の時点
+      en: As-of date of establishment date
   - name: industry
-    title: 業種
+    title:
+      ja: 業種
+      en: Industry
     dimension: categorical
   - name: industry_source
-    title: 業種の出典
+    title:
+      ja: 業種の出典
+      en: Source of industry
   - name: industry_source_url
-    title: 業種の原本 URL
+    title:
+      ja: 業種の原本 URL
+      en: Source document URL of industry
   - name: industry_as_of
-    title: 業種の時点
+    title:
+      ja: 業種の時点
+      en: As-of date of industry
   - name: is_listed
-    title: 上場の有無
+    title:
+      ja: 上場の有無
+      en: Listing status
   - name: listing_status
-    title: 上場区分
+    title:
+      ja: 上場区分
+      en: Listing category
     dimension: categorical
   - name: market_segment
-    title: 市場区分
+    title:
+      ja: 市場区分
+      en: Market segment
     dimension: categorical
   - name: market_segment_source
-    title: 市場区分の出典
+    title:
+      ja: 市場区分の出典
+      en: Source of market segment
   - name: market_segment_as_of
-    title: 市場区分の時点
+    title:
+      ja: 市場区分の時点
+      en: As-of date of market segment
   - name: securities_code
-    title: 証券コード
+    title:
+      ja: 証券コード
+      en: Securities code
   - name: securities_code_source
-    title: 証券コードの出典
+    title:
+      ja: 証券コードの出典
+      en: Source of securities code
   - name: securities_code_source_url
-    title: 証券コードの原本 URL
+    title:
+      ja: 証券コードの原本 URL
+      en: Original source URL of securities code
   - name: securities_code_as_of
-    title: 証券コードの時点
+    title:
+      ja: 証券コードの時点
+      en: As-of date of securities code
   - name: listing_source
-    title: 上場情報の出典
+    title:
+      ja: 上場情報の出典
+      en: Source of listing information
   - name: listing_source_url
-    title: 上場情報の原本 URL
+    title:
+      ja: 上場情報の原本 URL
+      en: Original URL of listing information
   - name: listing_as_of
-    title: 上場情報の時点
+    title:
+      ja: 上場情報の時点
+      en: Point in time of listing information
   - name: latest_net_sales
-    title: 最新期の売上高
+    title:
+      ja: 最新期の売上高
+      en: Net sales of the latest period
     description: 円。銀行などは経常収益。有価証券報告書を出す会社は連結の値で、連結財務諸表が無い会社は提出会社単体の値。訂正有価証券報告書があれば訂正後の値。有価証券報告書の値が無い会社は gBizINFO の単体の値。どちらかは latest_net_sales_is_consolidated で分かる
   - name: latest_net_sales_period
-    title: 売上高の期
+    title:
+      ja: 売上高の期
+      en: Period of net sales
   - name: latest_net_sales_is_consolidated
     title: 売上高が連結か
     description: true は連結、false は提出会社単体。売上高が無い会社は NULL
   - name: latest_net_sales_source
-    title: 売上高の出典
+    title:
+      ja: 売上高の出典
+      en: Source of net sales
   - name: latest_net_sales_source_id
-    title: 売上高の原本 ID
+    title:
+      ja: 売上高の原本 ID
+      en: Original document ID for net sales
   - name: latest_net_sales_source_url
-    title: 売上高の原本 URL
+    title:
+      ja: 売上高の原本 URL
+      en: Original document URL for net sales
   - name: average_annual_salary
-    title: 平均年間給与
-    description: 円。提出会社単体
+    title:
+      ja: 平均年間給与
+      en: Average annual salary
+    description:
+      ja: 円。提出会社単体
+      en: yen. Reporting company alone (non-consolidated)
   - name: average_annual_salary_source
-    title: 平均年間給与の出典
+    title:
+      ja: 平均年間給与の出典
+      en: Source of average annual salary
   - name: average_annual_salary_source_id
-    title: 平均年間給与の原本 ID
+    title:
+      ja: 平均年間給与の原本 ID
+      en: Source document ID of average annual salary
   - name: average_annual_salary_source_url
-    title: 平均年間給与の原本 URL
+    title:
+      ja: 平均年間給与の原本 URL
+      en: Source document URL of average annual salary
   - name: average_annual_salary_as_of
-    title: 平均年間給与の期末日
+    title:
+      ja: 平均年間給与の期末日
+      en: Period end date of average annual salary
   - name: average_age
-    title: 平均年齢
-    description: 歳
+    title:
+      ja: 平均年齢
+      en: Average age
+    description:
+      ja: 歳
+      en: Age in years
   - name: average_age_source
-    title: 平均年齢の出典
+    title:
+      ja: 平均年齢の出典
+      en: Source of average age
   - name: average_age_source_id
-    title: 平均年齢の原本 ID
+    title:
+      ja: 平均年齢の原本 ID
+      en: Source document ID of average age
   - name: average_age_source_url
-    title: 平均年齢の原本 URL
+    title:
+      ja: 平均年齢の原本 URL
+      en: Source document URL of average age
   - name: average_age_as_of
-    title: 平均年齢の期末日
+    title:
+      ja: 平均年齢の期末日
+      en: Period end date of average age
   - name: female_manager_ratio
-    title: 女性管理職比率
+    title:
+      ja: 女性管理職比率
+      en: Percentage of female managers
     description: '%'
   - name: female_manager_ratio_source
-    title: 女性管理職比率の出典
+    title:
+      ja: 女性管理職比率の出典
+      en: Source of percentage of female managers
   - name: female_manager_ratio_source_id
-    title: 女性管理職比率の原本 ID
+    title:
+      ja: 女性管理職比率の原本 ID
+      en: Original document ID for percentage of female managers
   - name: female_manager_ratio_source_url
-    title: 女性管理職比率の原本 URL
+    title:
+      ja: 女性管理職比率の原本 URL
+      en: Original document URL for percentage of female managers
   - name: female_manager_ratio_as_of
-    title: 女性管理職比率の時点
+    title:
+      ja: 女性管理職比率の時点
+      en: Reference point of percentage of female managers
   - name: subsidy_count
-    title: 補助金の件数
+    title:
+      ja: 補助金の件数
+      en: Number of subsidies
   - name: subsidy_total_amount
-    title: 補助金の合計額
-    description: 円
+    title:
+      ja: 補助金の合計額
+      en: Total subsidy amount
+    description:
+      ja: 円
+      en: yen
   - name: subsidy_source
-    title: 補助金の出典
+    title:
+      ja: 補助金の出典
+      en: Subsidy source
   - name: subsidy_as_of
-    title: 補助金の最終交付決定日
+    title:
+      ja: 補助金の最終交付決定日
+      en: Final grant decision date of subsidy
   - name: procurement_count
-    title: 国の落札件数
+    title:
+      ja: 国の落札件数
+      en: Number of national government contract awards
   - name: procurement_total_amount
-    title: 国の落札合計額
-    description: 円
+    title:
+      ja: 国の落札合計額
+      en: Total amount of national government contract awards
+    description:
+      ja: 円
+      en: yen
   - name: procurement_source
-    title: 国の落札の出典
+    title:
+      ja: 国の落札の出典
+      en: Source of national government contract awards
   - name: procurement_as_of
-    title: 国の落札の最終決定日
+    title:
+      ja: 国の落札の最終決定日
+      en: Latest award date of national government contracts

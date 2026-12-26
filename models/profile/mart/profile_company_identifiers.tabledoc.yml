@@ -18,7 +18,9 @@ description:
 sources: [houjin-bangou, disclosure2, edgar, gleif, wikidata]
 columns:
   - name: country
-    title: 国
+    title:
+      ja: 国
+      en: Country
     description: 会社の ID を発行した国。ISO 3166-1 の 2 文字。JP か US
     entity: country
     dimension: categorical
@@ -27,8 +29,12 @@ columns:
     description: company_id の種類。日本は jp.legal_entity（法人番号）、米国は us.cik（CIK）
     dimension: categorical
   - name: company_id
-    title: 会社の ID
-    description: 日本は 13 桁の法人番号、米国は 10 桁の CIK
+    title:
+      ja: 会社の ID
+      en: Company ID
+    description:
+      ja: 日本は 13 桁の法人番号、米国は 10 桁の CIK
+      en: 13-digit corporate number for Japan, 10-digit CIK for the US
   - name: id_type
     title: ID の種類
     description: >-
@@ -37,6 +43,8 @@ columns:
   - name: id_value
     title: ID の値
   - name: source
-    title: 出典
+    title:
+      ja: 出典
+      en: Source
     description: この対応を得たデータセット。edinet・gleif・us_filings・wikidata
     dimension: categorical

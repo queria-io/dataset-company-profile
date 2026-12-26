@@ -10,32 +10,66 @@ description:
 sources: [houjin-bangou, info, disclosure2, edgar]
 columns:
   - name: page_key
-    title: キー
-    description: 国と会社の ID をつないだ値。JP-<法人番号> か US-<CIK>
+    title:
+      ja: キー
+      en: Key
+    description:
+      ja: 国と会社の ID をつないだ値。JP-<法人番号> か US-<CIK>
+      en: Value joining country and company ID. JP-<corporate number> or US-<CIK>
   - name: country
-    title: 国
-    description: ISO 3166-1 の 2 文字。JP か US
+    title:
+      ja: 国
+      en: Country
+    description:
+      ja: ISO 3166-1 の 2 文字。JP か US
+      en: 2 letters of ISO 3166-1. JP or US
     entity: country
     dimension: categorical
   - name: company_id
-    title: 会社の ID
-    description: 日本は 13 桁の法人番号、米国は 10 桁の CIK
+    title:
+      ja: 会社の ID
+      en: Company ID
+    description:
+      ja: 日本は 13 桁の法人番号、米国は 10 桁の CIK
+      en: 13-digit corporate number for Japan, 10-digit CIK for the US
   - name: name
-    title: 名称
+    title:
+      ja: 名称
+      en: Name
   - name: name_en
-    title: 英語の名称
+    title:
+      ja: 英語の名称
+      en: English name
   - name: ticker
-    title: 証券コード・ティッカー
-    description: 日本は 5 桁の証券コード、米国は最初のティッカー
+    title:
+      ja: 証券コード・ティッカー
+      en: Securities code or ticker
+    description:
+      ja: 日本は 5 桁の証券コード、米国は最初のティッカー
+      en: 5-digit securities code for Japan, first ticker for the US
   - name: location
-    title: 所在地
+    title:
+      ja: 所在地
+      en: Location
   - name: industry
-    title: 業種
+    title:
+      ja: 業種
+      en: Industry
   - name: is_listed
-    title: 上場
+    title:
+      ja: 上場
+      en: Listed
   - name: latest_revenue
-    title: 最新の売上高
-    description: 最新の決算期の売上高。通貨は latest_revenue_currency
+    title:
+      ja: 最新の売上高
+      en: Latest net sales
+    description:
+      ja: 最新の決算期の売上高。通貨は latest_revenue_currency
+      en: Net sales of the latest fiscal period. The currency is latest_revenue_currency
   - name: latest_revenue_currency
-    title: 最新の売上高の通貨
-    description: ISO 4217 の 3 文字
+    title:
+      ja: 最新の売上高の通貨
+      en: Currency of latest net sales
+    description:
+      ja: ISO 4217 の 3 文字
+      en: 3 letters of ISO 4217

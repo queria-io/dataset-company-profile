@@ -289,8 +289,8 @@ columns:
       ja: ROE
       en: ROE
     description:
-      ja: 純利益を期首と期末の自己資本の平均で割った値。0.1 なら 10%
-      en: Net income divided by the average of owners' equity at the beginning and end of the period. 0.1 means 10%
+      ja: 純利益を期首と期末の自己資本の平均で割った値。0.1 なら 10%。期末か平均の自己資本が 0 以下の会社は空
+      en: Net income divided by the average of owners' equity at the beginning and end of the period. 0.1 means 10%. Empty when the ending or average owners' equity is zero or negative
   - name: equity_ratio
     title:
       ja: 自己資本比率

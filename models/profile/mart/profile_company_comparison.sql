@@ -203,7 +203,8 @@ select
     {% endfor %}
     round(f.operating_income / nullif(f.revenue, 0), 4) as operating_margin,
     round(f.net_income / nullif(f.revenue, 0), 4) as net_margin,
-    f.roe,
+    -- 自己資本が 0 以下だと、赤字の会社の ROE がプラスになる。純利益と符号が違う ROE は、期首と期末の平均が 0 以下
+    if(f.owners_equity <= 0 or f.roe * f.net_income < 0, null, f.roe) as roe,
     round(f.owners_equity / nullif(f.total_assets, 0), 4) as equity_ratio,
     if(f.is_full_year, f.revenue_growth, null) as revenue_growth,
     round(power(f.revenue_ratio_3y, 1 / 3.0) - 1, 4) as revenue_growth_3y,

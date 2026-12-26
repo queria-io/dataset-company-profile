@@ -1,10 +1,11 @@
--- 会社を国の区別なく比べるための表。1 社 1 行で、最新の決算期の値を報告の通貨・米ドル・円で持つ。
+-- 会社を国の区別なく比べるための表。1 社 1 行で、最新の決算期の値を、報告の通貨と、画面で選べる通貨 (米ドル・円・ユーロ・ポンド・ルピー) で持つ。
 -- 日本は EDINET に提出している上場企業、ほかは SEC に開示していてティッカーのある会社 (米国の外の会社を含む)。
 -- 両方に開示している会社は EDINET の行だけを残し、SEC の側は same_as_page_key で指す。
 --
 -- 換算は、期間の値 (売上高・利益) に期間の月平均レートの平均、期末の値 (資産・自己資本・時価総額) に期末の月の月末レートを使う。
 -- 超インフレの通貨 (IAS 29) は、財務諸表が期末の貨幣価値で書かれるので、期間の値も月末レートで換算する (IAS 21 の 42 項)
 {% set hyperinflationary = ['ARS', 'TRY', 'VES'] %}
+{% set targets = ['jpy', 'eur', 'gbp', 'inr'] %}
 {% set flows = ['revenue', 'operating_income', 'net_income', 'research_and_development_expenses'] %}
 {% set stocks = ['total_assets', 'owners_equity', 'market_cap'] %}
 
@@ -146,7 +147,7 @@ period_rate as (
         max(r.closing_rate) filter (where r.month = date_trunc('month', t.period_end - interval 7 day)) as closing_rate
     from (
         select distinct c.currency, period_start, period_end
-        from latest, unnest([currency, 'JPY']) as c(currency)
+        from latest, unnest([currency, '{{ targets | join("', '") | upper }}']) as c(currency)
         where c.currency <> 'USD'
     ) as t
     inner join rate as r
@@ -189,17 +190,23 @@ select
     f.currency,
     r.average_rate as usd_average_rate,
     r.closing_rate as usd_closing_rate,
-    jpy.average_rate as usd_jpy_average_rate,
-    jpy.closing_rate as usd_jpy_closing_rate,
+    {% for t in targets %}
+    {{ t }}.average_rate as usd_{{ t }}_average_rate,
+    {{ t }}.closing_rate as usd_{{ t }}_closing_rate,
+    {% endfor %}
     {% for c in flows %}
     f.{{ c }},
     round(f.{{ c }} / r.flow_rate) as {{ c }}_usd,
-    round(f.{{ c }} / r.flow_rate * jpy.average_rate) as {{ c }}_jpy,
+    {% for t in targets %}
+    round(f.{{ c }} / r.flow_rate * {{ t }}.average_rate) as {{ c }}_{{ t }},
+    {% endfor %}
     {% endfor %}
     {% for c in stocks %}
     f.{{ c }},
     round(f.{{ c }} / r.closing_rate) as {{ c }}_usd,
-    round(f.{{ c }} / r.closing_rate * jpy.closing_rate) as {{ c }}_jpy,
+    {% for t in targets %}
+    round(f.{{ c }} / r.closing_rate * {{ t }}.closing_rate) as {{ c }}_{{ t }},
+    {% endfor %}
     {% endfor %}
     round(f.operating_income / nullif(f.revenue, 0), 4) as operating_margin,
     round(f.net_income / nullif(f.revenue, 0), 4) as net_margin,
@@ -221,6 +228,8 @@ left join (
         if(currency in ('{{ hyperinflationary | join("', '") }}'), closing_rate, average_rate) as flow_rate
     from period_rate
 ) as r on r.currency = f.currency and r.period_start = f.period_start and r.period_end = f.period_end
-left join period_rate as jpy
-    on jpy.currency = 'JPY' and jpy.period_start = f.period_start and jpy.period_end = f.period_end
+{% for t in targets %}
+left join period_rate as {{ t }}
+    on {{ t }}.currency = '{{ t | upper }}' and {{ t }}.period_start = f.period_start and {{ t }}.period_end = f.period_end
+{% endfor %}
 order by revenue_usd desc nulls last, page_key

@@ -4,7 +4,7 @@ title:
   en: Company comparison
 description:
   ja: |-
-    日本・米国・その他の国の会社を、最新の決算期の値で並べて比べるための表です。1 行が 1 社で、金額を報告の通貨・米ドル・円の 3 つで持ちます。
+    日本・米国・その他の国の会社を、最新の決算期の値で並べて比べるための表です。1 行が 1 社で、金額を報告の通貨と、米ドル・円・ユーロ・ポンド・ルピーで持ちます。列の名前の末尾（`_usd`・`_jpy`・`_eur`・`_gbp`・`_inr`）で通貨を選べます。
 
     - 日本は EDINET に有価証券報告書を出している上場企業、ほかは SEC に年次報告書を出していてティッカーのある会社です。米国以外の会社は、米国に開示している会社だけです
     - 日本と米国の両方に開示している会社は、日本の行だけを収録します
@@ -12,7 +12,7 @@ description:
 
     換算の方法などの注意は、このテーブルのガイドにあります。
   en: |-
-    Compares companies in Japan, the United States and other countries by their latest fiscal period. One row is one company, with amounts in the reporting currency, US dollars and yen.
+    Compares companies in Japan, the United States and other countries by their latest fiscal period. One row is one company, with amounts in the reporting currency, US dollars, yen, euros, pounds and rupees. Pick a currency by the column suffix (`_usd`, `_jpy`, `_eur`, `_gbp`, `_inr`).
 
     - Japan covers listed companies that file annual securities reports on EDINET. Other rows are companies with a ticker that file annual reports with the SEC, so companies outside Japan and the United States are included only if they file in the United States
     - Companies that file in both Japan and the United States appear only once, as the Japanese row
@@ -165,6 +165,48 @@ columns:
     description:
       ja: 1 米ドルに当たる円
       en: Yen per US dollar
+  - name: usd_eur_average_rate
+    title:
+      ja: ユーロの期間の平均レート
+      en: Average euro rate of the period
+    description:
+      ja: 1 米ドルに当たるユーロ
+      en: Euros per US dollar
+  - name: usd_eur_closing_rate
+    title:
+      ja: ユーロの期末のレート
+      en: Closing euro rate
+    description:
+      ja: 1 米ドルに当たるユーロ
+      en: Euros per US dollar
+  - name: usd_gbp_average_rate
+    title:
+      ja: ポンドの期間の平均レート
+      en: Average pound rate of the period
+    description:
+      ja: 1 米ドルに当たるポンド
+      en: Pounds per US dollar
+  - name: usd_gbp_closing_rate
+    title:
+      ja: ポンドの期末のレート
+      en: Closing pound rate
+    description:
+      ja: 1 米ドルに当たるポンド
+      en: Pounds per US dollar
+  - name: usd_inr_average_rate
+    title:
+      ja: ルピーの期間の平均レート
+      en: Average rupee rate of the period
+    description:
+      ja: 1 米ドルに当たるルピー
+      en: Rupees per US dollar
+  - name: usd_inr_closing_rate
+    title:
+      ja: ルピーの期末のレート
+      en: Closing rupee rate
+    description:
+      ja: 1 米ドルに当たるルピー
+      en: Rupees per US dollar
   - name: revenue
     title:
       ja: 売上高
@@ -180,6 +222,18 @@ columns:
     title:
       ja: 円換算の売上高
       en: Revenue in JPY
+  - name: revenue_eur
+    title:
+      ja: ユーロ換算の売上高
+      en: Revenue in EUR
+  - name: revenue_gbp
+    title:
+      ja: ポンド換算の売上高
+      en: Revenue in GBP
+  - name: revenue_inr
+    title:
+      ja: ルピー換算の売上高
+      en: Revenue in INR
   - name: operating_income
     title:
       ja: 営業利益
@@ -195,6 +249,18 @@ columns:
     title:
       ja: 円換算の営業利益
       en: Operating income in JPY
+  - name: operating_income_eur
+    title:
+      ja: ユーロ換算の営業利益
+      en: Operating income in EUR
+  - name: operating_income_gbp
+    title:
+      ja: ポンド換算の営業利益
+      en: Operating income in GBP
+  - name: operating_income_inr
+    title:
+      ja: ルピー換算の営業利益
+      en: Operating income in INR
   - name: net_income
     title:
       ja: 純利益
@@ -210,6 +276,18 @@ columns:
     title:
       ja: 円換算の純利益
       en: Net income in JPY
+  - name: net_income_eur
+    title:
+      ja: ユーロ換算の純利益
+      en: Net income in EUR
+  - name: net_income_gbp
+    title:
+      ja: ポンド換算の純利益
+      en: Net income in GBP
+  - name: net_income_inr
+    title:
+      ja: ルピー換算の純利益
+      en: Net income in INR
   - name: research_and_development_expenses
     title:
       ja: 研究開発費
@@ -225,6 +303,18 @@ columns:
     title:
       ja: 円換算の研究開発費
       en: Research and development expenses in JPY
+  - name: research_and_development_expenses_eur
+    title:
+      ja: ユーロ換算の研究開発費
+      en: Research and development expenses in EUR
+  - name: research_and_development_expenses_gbp
+    title:
+      ja: ポンド換算の研究開発費
+      en: Research and development expenses in GBP
+  - name: research_and_development_expenses_inr
+    title:
+      ja: ルピー換算の研究開発費
+      en: Research and development expenses in INR
   - name: total_assets
     title:
       ja: 総資産
@@ -240,6 +330,18 @@ columns:
     title:
       ja: 円換算の総資産
       en: Total assets in JPY
+  - name: total_assets_eur
+    title:
+      ja: ユーロ換算の総資産
+      en: Total assets in EUR
+  - name: total_assets_gbp
+    title:
+      ja: ポンド換算の総資産
+      en: Total assets in GBP
+  - name: total_assets_inr
+    title:
+      ja: ルピー換算の総資産
+      en: Total assets in INR
   - name: owners_equity
     title:
       ja: 自己資本
@@ -255,6 +357,18 @@ columns:
     title:
       ja: 円換算の自己資本
       en: Owners' equity in JPY
+  - name: owners_equity_eur
+    title:
+      ja: ユーロ換算の自己資本
+      en: Owners' equity in EUR
+  - name: owners_equity_gbp
+    title:
+      ja: ポンド換算の自己資本
+      en: Owners' equity in GBP
+  - name: owners_equity_inr
+    title:
+      ja: ルピー換算の自己資本
+      en: Owners' equity in INR
   - name: market_cap
     title:
       ja: 時価総額
@@ -270,6 +384,18 @@ columns:
     title:
       ja: 円換算の時価総額
       en: Market capitalization in JPY
+  - name: market_cap_eur
+    title:
+      ja: ユーロ換算の時価総額
+      en: Market capitalization in EUR
+  - name: market_cap_gbp
+    title:
+      ja: ポンド換算の時価総額
+      en: Market capitalization in GBP
+  - name: market_cap_inr
+    title:
+      ja: ルピー換算の時価総額
+      en: Market capitalization in INR
   - name: operating_margin
     title:
       ja: 営業利益率

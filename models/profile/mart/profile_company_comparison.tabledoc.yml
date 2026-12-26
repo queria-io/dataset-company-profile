@@ -4,7 +4,9 @@ title:
   en: Company comparison
 description:
   ja: |-
-    日本・米国・その他の国の会社を、最新の決算期の値で並べて比べるための表です。1 行が 1 社で、金額を報告の通貨と、米ドル・円・ユーロ・ポンド・ルピーで持ちます。列の名前の末尾（`_usd`・`_jpy`・`_eur`・`_gbp`・`_inr`）で通貨を選べます。
+    日本・米国・その他の国の会社を、最新の決算期の値で並べて比べるための表です。
+
+    1 行が 1 社で、金額を報告の通貨と、米ドル・円・ユーロ・ポンド・ルピーで持ちます。列の名前の末尾（`_usd`・`_jpy`・`_eur`・`_gbp`・`_inr`）で通貨を選べます。
 
     - 日本は EDINET に有価証券報告書を出している上場企業、ほかは SEC に年次報告書を出していてティッカーのある会社です。米国以外の会社は、米国に開示している会社だけです
     - 日本と米国の両方に開示している会社は、日本の行だけを収録します
@@ -12,7 +14,9 @@ description:
 
     換算の方法などの注意は、このテーブルのガイドにあります。
   en: |-
-    Compares companies in Japan, the United States and other countries by their latest fiscal period. One row is one company, with amounts in the reporting currency, US dollars, yen, euros, pounds and rupees. Pick a currency by the column suffix (`_usd`, `_jpy`, `_eur`, `_gbp`, `_inr`).
+    Compares companies in Japan, the United States and other countries by their latest fiscal period.
+
+    One row is one company, with amounts in the reporting currency, US dollars, yen, euros, pounds and rupees. Pick a currency by the column suffix (`_usd`, `_jpy`, `_eur`, `_gbp`, `_inr`).
 
     - Japan covers listed companies that file annual securities reports on EDINET. Other rows are companies with a ticker that file annual reports with the SEC, so companies outside Japan and the United States are included only if they file in the United States
     - Companies that file in both Japan and the United States appear only once, as the Japanese row

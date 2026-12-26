@@ -14,7 +14,7 @@ models:
           - not_null
           - accepted_values:
               arguments:
-                values: [jp.legal_entity, us.cik]
+                values: [jp.legal_entity_number, us.cik]
       - name: company_id
         data_tests: [not_null]
       - name: id_type
@@ -22,7 +22,7 @@ models:
           - not_null
           - accepted_values:
               arguments:
-                values: [jp.edinet_code, jp.securities_code, jp.legal_entity, us.ticker, us.ein, us.cik, lei, isin, ror, wikidata]
+                values: [jp.edinet_code, jp.securities_code, jp.legal_entity_number, us.ticker, us.ein, us.cik, lei, isin, ror, wikidata]
       - name: id_value
         data_tests: [not_null]
       - name: source

@@ -98,15 +98,15 @@ identifier as (
     from jp_wikidata as j
     inner join us_wikidata as u using (wikidata_id)
     union all
-    select 'US', u.company_id, 'jp.legal_entity', j.company_id, 'wikidata'
+    select 'US', u.company_id, 'jp.legal_entity_number', j.company_id, 'wikidata'
     from jp_wikidata as j
     inner join us_wikidata as u using (wikidata_id)
 )
 
 select
     country,
-    -- company_id の種類。種類の名前は 国.型
-    case country when 'JP' then 'jp.legal_entity' when 'US' then 'us.cik' end as company_id_type,
+    -- company_id の種類。名前は、国ごとの番号なら 国.番号の名前
+    case country when 'JP' then 'jp.legal_entity_number' when 'US' then 'us.cik' end as company_id_type,
     company_id,
     id_type,
     id_value,

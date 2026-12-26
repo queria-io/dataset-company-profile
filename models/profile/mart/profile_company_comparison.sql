@@ -3,6 +3,8 @@
 -- 日本は EDINET に提出している上場企業、ほかは SEC に開示していてティッカーのある会社 (米国の外の会社を含む)。
 -- 両方に開示している会社は EDINET の行だけを残し、SEC の側は same_as_page_key で指す。
 --
+-- 時価総額・PER・PBR は決算期末の時点の概算。日本は有価証券報告書の PER から、ほかは期末の終値と年次報告書の株数から計算したもの。
+--
 -- 換算は、期間の値 (売上高・利益) に期間の月平均レートの平均、期末の値 (資産・自己資本・時価総額) に期末の月の月末レートを使う。
 -- 超インフレの通貨 (IAS 29) は、財務諸表が期末の貨幣価値で書かれるので、期間の値も月末レートで換算する (IAS 21 の 42 項)
 {% set hyperinflationary = ['ARS', 'TRY', 'VES'] %}
@@ -90,10 +92,10 @@ jp_financial as (
 
 us_financial as (
     select
-        cik as source_id,
+        f.cik as source_id,
         -- 期間の値を 1 つも書いていない書類は開始日が無いので、換算のために 1 年とみなす
-        coalesce(period_start, (period_end - interval 1 year + interval 1 day)::date) as period_start,
-        period_end,
+        coalesce(period_start, (f.period_end - interval 1 year + interval 1 day)::date) as period_start,
+        f.period_end,
         case accounting_standard when 'us-gaap' then 'US GAAP' when 'ifrs-full' then 'IFRS' end as accounting_standard,
         null::boolean as is_consolidated,
         currency,
@@ -101,8 +103,10 @@ us_financial as (
         {{ c }},
         {% endfor %}
         roe, revenue_growth,
-        source_url
-    from {{ ref('stg_us_filings_company_financials') }}
+        m.market_cap_usd,
+        f.source_url
+    from {{ ref('stg_us_filings_company_financials') }} as f
+    left join {{ ref('stg_us_filings_company_market_caps') }} as m using (cik, period_end)
 ),
 
 financial as (
@@ -160,6 +164,29 @@ period_rate as (
     select distinct 'USD', period_start, period_end, 1.0, 1.0 from latest
 ),
 
+-- SEC に開示している会社の株価は米ドルなので、時価総額を期末のレートで報告の通貨にしてから、PER と PBR を計算する。
+-- 赤字と、期間が 1 年でない決算期の PER、自己資本が 0 以下の PBR は意味を持たないので空にする
+valued as (
+    select
+        f.* replace (
+            coalesce(f.market_cap, f.market_cap_usd * r.closing_rate) as market_cap,
+            coalesce(
+                f.per,
+                if(f.net_income > 0 and f.is_full_year, round(f.market_cap_usd * r.closing_rate / f.net_income, 2), null)
+            ) as per,
+            coalesce(
+                f.pbr,
+                if(f.owners_equity > 0, round(f.market_cap_usd * r.closing_rate / f.owners_equity, 2), null)
+            ) as pbr
+        ),
+        r.average_rate,
+        r.closing_rate,
+        if(f.currency in ('{{ hyperinflationary | join("', '") }}'), r.closing_rate, r.average_rate) as flow_rate
+    from with_growth as f
+    left join period_rate as r
+        on r.currency = f.currency and r.period_start = f.period_start and r.period_end = f.period_end
+),
+
 company as (
     select
         j.edinet_code as source_id, j.page_key, j.country, j.company_id,
@@ -189,21 +216,21 @@ select
     f.accounting_standard,
     f.is_consolidated,
     f.currency,
-    r.average_rate as usd_average_rate,
-    r.closing_rate as usd_closing_rate,
+    f.average_rate as usd_average_rate,
+    f.closing_rate as usd_closing_rate,
     {% for t in targets %}
     {{ t }}.average_rate as usd_{{ t }}_average_rate,
     {{ t }}.closing_rate as usd_{{ t }}_closing_rate,
     {% endfor %}
     {% for c in flows %}
     f.{{ c }},
-    round(f.{{ c }} / r.flow_rate) as {{ c }}_usd,
-    round(f.{{ c }} / r.flow_rate * jpy.average_rate) as {{ c }}_jpy,
+    round(f.{{ c }} / f.flow_rate) as {{ c }}_usd,
+    round(f.{{ c }} / f.flow_rate * jpy.average_rate) as {{ c }}_jpy,
     {% endfor %}
     {% for c in stocks %}
     f.{{ c }},
-    round(f.{{ c }} / r.closing_rate) as {{ c }}_usd,
-    round(f.{{ c }} / r.closing_rate * jpy.closing_rate) as {{ c }}_jpy,
+    round(f.{{ c }} / f.closing_rate) as {{ c }}_usd,
+    round(f.{{ c }} / f.closing_rate * jpy.closing_rate) as {{ c }}_jpy,
     {% endfor %}
     round(f.operating_income / nullif(f.revenue, 0), 4) as operating_margin,
     round(f.net_income / nullif(f.revenue, 0), 4) as net_margin,
@@ -218,13 +245,7 @@ select
     f.number_of_employees,
     f.source_url
 from company as c
-inner join with_growth as f using (source_id)
-left join (
-    select
-        *,
-        if(currency in ('{{ hyperinflationary | join("', '") }}'), closing_rate, average_rate) as flow_rate
-    from period_rate
-) as r on r.currency = f.currency and r.period_start = f.period_start and r.period_end = f.period_end
+inner join valued as f using (source_id)
 {% for t in targets %}
 left join period_rate as {{ t }}
     on {{ t }}.currency = '{{ t | upper }}' and {{ t }}.period_start = f.period_start and {{ t }}.period_end = f.period_end

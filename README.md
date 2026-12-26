@@ -32,6 +32,8 @@ Queria の公開データセットを読んで作ります。
 | `profile.company_pages` | 会社 1 社の決算・投資指標・大株主・補助金・国の事業からの受取・国の落札・提出書類。1 行が 1 社。日本の上場企業と国の事業の支出先、米国の SEC の提出者 |
 | `profile.company_names` | `company_pages` の会社を名称・英語の名称・証券コードから検索するための一覧。1 行が 1 社 |
 | `profile.company_rankings` | 売上高・営業利益・純利益・総資産・時価総額・従業員数・平均年間給与の順位表。1 行が国・指標・業種の組み合わせ 1 つで、上位 100 社を持つ |
+| `profile.company_comparison` | 日本・米国・その他の国の会社の最新の決算を、報告の通貨・米ドル・円で並べた比較の表。1 行が 1 社 |
+| `profile.industry_correspondences` | EDINET の業種と米国の SIC を共通の 30 業種に対応させた表 |
 | `profile.company_relations` | 会社どうしの出資の関係（親会社と子会社・関連会社・大株主）。1 行が出資する側と出資される側の 1 組 |
 | `profile.company_identifiers` | 会社を指す ID どうしの対応表（法人番号・CIK と、EDINET コード・証券コード・ティッカー・LEI・ISIN・ROR・Wikidata）。1 行が会社と ID 1 つの組 |
 

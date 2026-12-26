@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: profile_company_comparison
+    columns:
+      - name: page_key
+        data_tests: [unique, not_null]
+      - name: country
+        data_tests: [not_null]
+      - name: period_end
+        data_tests: [not_null]
+      - name: accounting_standard
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Japan GAAP, IFRS, US GAAP]

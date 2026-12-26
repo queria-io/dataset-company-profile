@@ -1,4 +1,5 @@
--- 会社を国の区別なく比べるための表。1 社 1 行で、最新の決算期の値を、報告の通貨と、画面で選べる通貨 (米ドル・円・ユーロ・ポンド・ルピー) で持つ。
+-- 会社を国の区別なく比べるための表。1 社 1 行で、最新の決算期の値を報告の通貨・米ドル・円で持つ。
+-- ほかの通貨は、米ドルの値に usd_<通貨>_average_rate か usd_<通貨>_closing_rate を掛けて出す。
 -- 日本は EDINET に提出している上場企業、ほかは SEC に開示していてティッカーのある会社 (米国の外の会社を含む)。
 -- 両方に開示している会社は EDINET の行だけを残し、SEC の側は same_as_page_key で指す。
 --
@@ -197,16 +198,12 @@ select
     {% for c in flows %}
     f.{{ c }},
     round(f.{{ c }} / r.flow_rate) as {{ c }}_usd,
-    {% for t in targets %}
-    round(f.{{ c }} / r.flow_rate * {{ t }}.average_rate) as {{ c }}_{{ t }},
-    {% endfor %}
+    round(f.{{ c }} / r.flow_rate * jpy.average_rate) as {{ c }}_jpy,
     {% endfor %}
     {% for c in stocks %}
     f.{{ c }},
     round(f.{{ c }} / r.closing_rate) as {{ c }}_usd,
-    {% for t in targets %}
-    round(f.{{ c }} / r.closing_rate * {{ t }}.closing_rate) as {{ c }}_{{ t }},
-    {% endfor %}
+    round(f.{{ c }} / r.closing_rate * jpy.closing_rate) as {{ c }}_jpy,
     {% endfor %}
     round(f.operating_income / nullif(f.revenue, 0), 4) as operating_margin,
     round(f.net_income / nullif(f.revenue, 0), 4) as net_margin,

@@ -48,7 +48,13 @@ shareholders as (
         shareholder_address as counterpart_address,
         cast(null as double) as voting_rights_ratio,
         cast(shareholding_ratio as double) as shareholding_ratio,
-        regexp_matches({{ halfwidth_open }}shareholder_name{{ halfwidth_close }}, '\([^)]*信託[^)]*\)?\s*$') as is_trust_account
+        -- 信託口などの口座の名義。かっこの後ろに注記の番号が付く書き方 (「(信託口)(注)1」) と、
+        -- かっこの無い書き方 (「信託口」「退職給付信託 Ａ口 再信託受託者 Ｂ銀行」) も拾う。
+        -- 常任代理人が信託銀行なだけの行 (「Ａ生命 (常任代理人 Ｂ信託銀行)」) は拾わない
+        regexp_matches(
+            {{ halfwidth_open }}shareholder_name{{ halfwidth_close }},
+            '信託[^()]*口|年金口|特金口|投信口|退給口|再信託受託者'
+        ) as is_trust_account
     from {{ ref('stg_edinet_major_shareholders') }}
     where legal_entity_number is not null
     qualify fiscal_year = max(fiscal_year) over (partition by edinet_code)

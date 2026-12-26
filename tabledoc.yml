@@ -34,6 +34,12 @@ licenses:
     commercial_use: true
     share_alike: false
     attribution_required: false
+  - id: bis-terms
+    title: BIS Terms of Use
+    url: https://data.bis.org/help/legal
+    commercial_use: true
+    share_alike: false
+    attribution_required: true
 
 sources:
   - id: houjin-bangou
@@ -57,6 +63,9 @@ sources:
   - id: edgar
     title: SEC EDGAR
     url: https://www.sec.gov/search-filings
+  - id: bis
+    title: BIS US dollar exchange rates
+    url: https://data.bis.org/topics/XRU
   - id: gleif
     title: GLEIF LEI データ
     url: https://www.gleif.org/en/lei-data/gleif-golden-copy

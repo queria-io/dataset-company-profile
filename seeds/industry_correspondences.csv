@@ -1,0 +1,81 @@
+classification,code_from,code_to,industry_group,industry_group_name,industry_group_name_en
+edinet,水産・農林業,水産・農林業,agriculture,農林水産,"Agriculture, forestry and fishing"
+sic,0100,0999,agriculture,農林水産,"Agriculture, forestry and fishing"
+edinet,鉱業,鉱業,mining,鉱業・石油ガス開発,Mining and oil and gas extraction
+sic,1000,1499,mining,鉱業・石油ガス開発,Mining and oil and gas extraction
+edinet,建設業,建設業,construction,建設,Construction
+sic,1500,1799,construction,建設,Construction
+edinet,食料品,食料品,food,食品・飲料・たばこ,"Food, beverages and tobacco"
+sic,2000,2199,food,食品・飲料・たばこ,"Food, beverages and tobacco"
+edinet,繊維製品,繊維製品,textiles,繊維・衣料,Textiles and apparel
+sic,2200,2399,textiles,繊維・衣料,Textiles and apparel
+edinet,パルプ・紙,パルプ・紙,paper,紙・パルプ,Paper and pulp
+sic,2600,2699,paper,紙・パルプ,Paper and pulp
+edinet,化学,化学,chemicals,化学,Chemicals
+sic,2800,2829,chemicals,化学,Chemicals
+sic,2840,2899,chemicals,化学,Chemicals
+sic,3080,3089,chemicals,化学,Chemicals
+edinet,医薬品,医薬品,pharmaceuticals,医薬品,Pharmaceuticals
+sic,2830,2839,pharmaceuticals,医薬品,Pharmaceuticals
+edinet,石油・石炭製品,石油・石炭製品,petroleum,石油・石炭製品,Petroleum and coal products
+sic,2900,2999,petroleum,石油・石炭製品,Petroleum and coal products
+edinet,ゴム製品,ゴム製品,rubber,ゴム製品,Rubber products
+sic,3000,3079,rubber,ゴム製品,Rubber products
+edinet,ガラス・土石製品,ガラス・土石製品,glass_ceramics,ガラス・土石製品,Glass and ceramics products
+sic,3200,3299,glass_ceramics,ガラス・土石製品,Glass and ceramics products
+edinet,鉄鋼,鉄鋼,steel,鉄鋼,Iron and steel
+sic,3310,3329,steel,鉄鋼,Iron and steel
+edinet,非鉄金属,非鉄金属,nonferrous_metals,非鉄金属,Nonferrous metals
+sic,3330,3399,nonferrous_metals,非鉄金属,Nonferrous metals
+edinet,金属製品,金属製品,metal_products,金属製品,Metal products
+sic,3400,3499,metal_products,金属製品,Metal products
+edinet,機械,機械,machinery,機械,Machinery
+sic,3500,3569,machinery,機械,Machinery
+sic,3580,3599,machinery,機械,Machinery
+edinet,電気機器,電気機器,electronics,電気機器・半導体・コンピューター,"Electronics, semiconductors and computers"
+sic,3570,3579,electronics,電気機器・半導体・コンピューター,"Electronics, semiconductors and computers"
+sic,3600,3699,electronics,電気機器・半導体・コンピューター,"Electronics, semiconductors and computers"
+edinet,輸送用機器,輸送用機器,transport_equipment,自動車・輸送用機器,Automobiles and transport equipment
+sic,3700,3799,transport_equipment,自動車・輸送用機器,Automobiles and transport equipment
+edinet,精密機器,精密機器,precision_instruments,精密機器・医療機器,Precision and medical instruments
+sic,3800,3899,precision_instruments,精密機器・医療機器,Precision and medical instruments
+edinet,その他製品,その他製品,other_manufacturing,その他の製造,Other manufacturing
+sic,2400,2599,other_manufacturing,その他の製造,Other manufacturing
+sic,2750,2799,other_manufacturing,その他の製造,Other manufacturing
+sic,3100,3199,other_manufacturing,その他の製造,Other manufacturing
+sic,3900,3999,other_manufacturing,その他の製造,Other manufacturing
+edinet,電気・ガス業,電気・ガス業,utilities,電気・ガス・水道,"Electricity, gas and water"
+sic,4900,4949,utilities,電気・ガス・水道,"Electricity, gas and water"
+sic,4960,4999,utilities,電気・ガス・水道,"Electricity, gas and water"
+edinet,陸運業,陸運業,transportation,運輸・倉庫,Transportation and warehousing
+edinet,海運業,海運業,transportation,運輸・倉庫,Transportation and warehousing
+edinet,空運業,空運業,transportation,運輸・倉庫,Transportation and warehousing
+edinet,倉庫・運輸関連,倉庫・運輸関連,transportation,運輸・倉庫,Transportation and warehousing
+sic,4000,4799,transportation,運輸・倉庫,Transportation and warehousing
+edinet,情報・通信業,情報・通信業,information_communication,情報・通信,Information and communication
+sic,2700,2749,information_communication,情報・通信,Information and communication
+sic,4800,4899,information_communication,情報・通信,Information and communication
+sic,7370,7379,information_communication,情報・通信,Information and communication
+sic,7800,7829,information_communication,情報・通信,Information and communication
+edinet,卸売業,卸売業,wholesale,卸売,Wholesale trade
+sic,5000,5199,wholesale,卸売,Wholesale trade
+edinet,小売業,小売業,retail,小売・飲食,Retail trade and restaurants
+sic,5200,5999,retail,小売・飲食,Retail trade and restaurants
+edinet,銀行業,銀行業,banks,銀行,Banks
+sic,6000,6099,banks,銀行,Banks
+edinet,証券、商品先物取引業,証券、商品先物取引業,securities,証券・商品先物,Securities and commodity futures
+sic,6200,6299,securities,証券・商品先物,Securities and commodity futures
+edinet,保険業,保険業,insurance,保険,Insurance
+sic,6300,6499,insurance,保険,Insurance
+edinet,その他金融業,その他金融業,other_financials,その他の金融,Other financial services
+sic,6100,6199,other_financials,その他の金融,Other financial services
+sic,6700,6797,other_financials,その他の金融,Other financial services
+sic,6799,6799,other_financials,その他の金融,Other financial services
+edinet,不動産業,不動産業,real_estate,不動産,Real estate
+sic,6500,6599,real_estate,不動産,Real estate
+sic,6798,6798,real_estate,不動産,Real estate
+edinet,サービス業,サービス業,services,サービス,Services
+sic,4950,4959,services,サービス,Services
+sic,7000,7369,services,サービス,Services
+sic,7380,7799,services,サービス,Services
+sic,7830,8999,services,サービス,Services

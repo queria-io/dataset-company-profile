@@ -1,0 +1,48 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 業種の対応表
+  en: Industry correspondences
+description:
+  ja: |-
+    EDINET の業種と米国の標準産業分類（SIC）を、30 の共通の業種に対応させた表です。1 行が、EDINET の業種 1 つか、SIC のコードの範囲 1 つです。
+
+    公式の対応表が無いため、Queria が分類の名前をもとに作りました。SPAC（SIC 6770）はその他の金融に入ります。
+  en: |-
+    Maps EDINET industries and U.S. Standard Industrial Classification (SIC) codes to 30 common industry groups. One row is one EDINET industry or one range of SIC codes.
+
+    There is no official correspondence, so Queria made this one from the names of the classifications. Blank check companies (SIC 6770) are in other financial services.
+columns:
+  - name: classification
+    title:
+      ja: 元の分類
+      en: Classification
+    description:
+      ja: edinet か sic
+      en: edinet or sic
+    dimension: categorical
+  - name: code_from
+    title:
+      ja: 範囲の最初のコード
+      en: First code of the range
+    description:
+      ja: EDINET は業種の名前
+      en: Industry name for EDINET
+  - name: code_to
+    title:
+      ja: 範囲の最後のコード
+      en: Last code of the range
+  - name: industry_group
+    title:
+      ja: 共通の業種
+      en: Common industry
+    dimension: categorical
+  - name: industry_group_name
+    title:
+      ja: 共通の業種の名前
+      en: Name of common industry
+    dimension: categorical
+  - name: industry_group_name_en
+    title:
+      ja: 共通の業種の英語の名前
+      en: English name of common industry
+    dimension: categorical

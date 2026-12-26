@@ -13,6 +13,14 @@ clean-targets:
   - "target"
   - "dbt_packages"
 
+seeds:
+  company_profile:
+    # 業種の対応表も公開名のスキーマに置く (main は使わない)
+    +schema: profile
+    +column_types:
+      code_from: varchar
+      code_to: varchar
+
 models:
   company_profile:
     +database: company_profile

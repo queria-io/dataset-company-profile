@@ -82,6 +82,8 @@ identifier as (
     union all
     select 'US', cik, 'us.ein', ein, 'us_filings'
     from {{ ref('stg_us_filings_companies') }}
+    -- 番号が無いときに届出に書かれる埋め草 (00 で始まる値と、同じ数字の並び) を除く
+    where ein not like '00%' and rtrim(ein, left(ein, 1)) <> ''
     union all
     select country, company_id, 'wikidata', wikidata_id, 'wikidata'
     from company_wikidata

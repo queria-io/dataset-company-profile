@@ -10,6 +10,7 @@ description:
 
     - 日本は EDINET に有価証券報告書を出している上場企業、ほかは SEC に年次報告書を出していてティッカーのある会社です。米国以外の会社は、米国に開示している会社だけです
     - 日本と米国の両方に開示している会社は、日本の行だけを収録します
+    - 金・原油・暗号資産などを持つだけの上場投資信託は収録していません
     - 会計基準（Japan GAAP・US GAAP・IFRS）の違いは調整していません。基準で定義が変わる営業利益より、売上高・純利益・自己資本のほうが、国をまたぐ比較に向きます
 
     換算の方法などの注意は、このテーブルのガイドにあります。
@@ -20,6 +21,7 @@ description:
 
     - Japan covers listed companies that file annual securities reports on EDINET. Other rows are companies with a ticker that file annual reports with the SEC, so companies outside Japan and the United States are included only if they file in the United States
     - Companies that file in both Japan and the United States appear only once, as the Japanese row
+    - Exchange-traded trusts that only hold gold, oil, crypto assets and the like are not included
     - Differences between accounting standards (Japan GAAP, US GAAP, IFRS) are not adjusted. Revenue, net income and owners' equity compare better across countries than operating income, whose definition varies by standard
 
     See the guide of this table for how amounts are converted.
@@ -306,8 +308,8 @@ columns:
       ja: 時価総額
       en: Market capitalization
     description:
-      ja: 報告の通貨。決算期末の時点の概算。JP だけ
-      en: In the reporting currency. Approximate value at the period end. JP only
+      ja: 報告の通貨。決算期末の時点の概算。JP は有価証券報告書の PER か株主総利回りから求めた株価、US は us_filings の company_market_caps の値
+      en: In the reporting currency. Approximate value at the period end. JP uses the share price derived from the PER or total shareholder return in the annual securities report; US uses company_market_caps in us_filings
   - name: market_cap_usd
     title:
       ja: 米ドル換算の時価総額
@@ -363,15 +365,15 @@ columns:
       ja: PER
       en: PER
     description:
-      ja: 決算期末の時点の概算。JP だけ
-      en: Approximate value at the period end. JP only
+      ja: 決算期末の時点の概算。US は market_cap / net_income で、赤字と期間が 1 年でない決算期は NULL
+      en: Approximate value at the period end. For US, market_cap / net_income; NULL for a loss or when the period is not one year
   - name: pbr
     title:
       ja: PBR
       en: PBR
     description:
-      ja: 決算期末の時点の概算。JP だけ
-      en: Approximate value at the period end. JP only
+      ja: 決算期末の時点の概算。US は market_cap / owners_equity で、自己資本が 0 以下の会社は NULL
+      en: Approximate value at the period end. For US, market_cap / owners_equity; NULL when owners' equity is zero or negative
   - name: dividend_yield
     title:
       ja: 配当利回り

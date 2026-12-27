@@ -2,14 +2,19 @@
 -- 比べるのは、会社ごとの最新の決算期。その国でいちばん新しい決算期の前 1 年に終わった期だけを並べる。
 -- 日本は円、米国は米ドルで報告した会社だけ。金額は換算しない。連結があれば連結、無ければ単体で、
 -- 連結か単体か・会計基準・決算期を 1 社ごとに持つ。平均年間給与は提出会社 (単体) の値。
--- 時価総額は日本だけで、決算期末の時点の概算
+-- 時価総額は決算期末の時点の概算
 with company as (
     select
-        page_key, country, company_id, name, name_en, ticker, industry,
-        financials[1] as latest,
+        p.page_key, p.country, p.company_id, p.name, p.name_en, p.ticker, p.industry,
+        p.financials[1] as latest,
         -- 最新の決算と同じ期の投資指標だけを使う
-        list_filter(investment_metrics, lambda m: m.period_end = financials[1].period_end)[1].market_cap as market_cap
-    from {{ ref('profile_company_pages') }}
+        coalesce(
+            list_filter(investment_metrics, lambda m: m.period_end = financials[1].period_end)[1].market_cap::double,
+            u.market_cap_usd
+        ) as market_cap
+    from {{ ref('profile_company_pages') }} as p
+    left join {{ ref('stg_us_filings_company_market_caps') }} as u
+        on p.country = 'US' and u.cik = p.company_id and u.period_end = p.financials[1].period_end
     where financials is not null
 ),
 

@@ -87,7 +87,7 @@ jp_financial_list as (
     group by legal_entity_number
 ),
 
--- 決算期末の時点の投資指標。株価は、有報に書かれた PER から EDINET のデータセットが求めた概算
+-- 決算期末の時点の投資指標。株価は、有報に書かれた PER か株主総利回りから EDINET のデータセットが求めた概算
 jp_investment_metric_list as (
     select
         f.legal_entity_number,

@@ -14,14 +14,24 @@ description:
     Queria processes public data from the National Tax Agency Corporate Number Publication Site, gBizINFO, EDINET, the Government Procurement Portal, the Database for Women's Participation and Career Advancement, the Administrative Project Review site, SEC EDGAR, and Wikidata.
 image: cover.png
 topics:
-  - 企業
-  - 法人
-  - 法人番号
-  - 上場企業
-  - 売上高
-  - 平均年間給与
-  - 補助金
-  - 落札
+  ja:
+    - 企業
+    - 法人
+    - 法人番号
+    - 上場企業
+    - 売上高
+    - 平均年間給与
+    - 補助金
+    - 落札
+  en:
+    - companies
+    - corporations
+    - corporate number
+    - listed companies
+    - sales
+    - average annual salary
+    - subsidies
+    - contract awards
 language: ja
 licenses:
   - CC-BY-4.0

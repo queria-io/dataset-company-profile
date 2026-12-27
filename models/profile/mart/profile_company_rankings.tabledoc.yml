@@ -10,7 +10,7 @@ description:
 
     従業員数と平均年間給与は日本だけです。平均年間給与は有価証券報告書を出した会社（単体）の値で、持株会社は少人数の値になります。
 
-    時価総額は決算期末の時点の概算で、今の株価の値ではありません。日本は、株価を有価証券報告書に書かれた PER から求めているので、PER が書かれない赤字の期の会社は並びません（自己株式を含みません）。米国は、決算期末の終値に年次報告書の表紙の株数を掛けた値（us_filings の company_market_caps）です。
+    時価総額は決算期末の時点の概算で、今の株価の値ではありません。日本は、株価を有価証券報告書に書かれた PER から求めます。赤字などで PER が無い期は、前の期の株価と株主総利回りから求めます。どちらもできない会社は並びません（自己株式を含みません）。米国は、決算期末の終値に年次報告書の表紙の株数を掛けた値（us_filings の company_market_caps）です。
   en: |-
     Rankings of companies by revenue, operating income, net income, total assets, market capitalization, number of employees and average annual salary. One row per combination of country, metric and industry, with the top 100 companies in `companies`. Rows where `industry` is NULL rank all industries together.
 
@@ -18,7 +18,7 @@ description:
 
     Number of employees and average annual salary are available for Japan only. Average annual salary is the figure of the filing company itself (non-consolidated), so holding companies report it for a small headcount.
 
-    Market capitalization is an approximate value as of the end of the fiscal period, not a current one. For Japan, the share price is derived from the PER stated in the annual securities report, so companies with a loss, for which no PER is stated, are not ranked (treasury shares are excluded). For the United States, it is the closing price at the period end multiplied by the number of shares on the cover of the annual report (company_market_caps in us_filings).
+    Market capitalization is an approximate value as of the end of the fiscal period, not a current one. For Japan, the share price is derived from the PER stated in the annual securities report, or, when no PER is stated (for example, for a loss), from the prior share price and the total shareholder return. Companies for which neither is possible are not ranked (treasury shares are excluded). For the United States, it is the closing price at the period end multiplied by the number of shares on the cover of the annual report (company_market_caps in us_filings).
 sources: [disclosure2, edgar]
 columns:
   - name: ranking_key

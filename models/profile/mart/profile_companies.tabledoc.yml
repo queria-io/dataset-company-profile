@@ -58,6 +58,7 @@ columns:
     description:
       ja: 5 桁
       en: 5 digits
+    entity: jp.city
   - name: local_government_code
     title:
       ja: 全国地方公共団体コード

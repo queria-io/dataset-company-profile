@@ -250,4 +250,6 @@ inner join valued as f using (source_id)
 left join period_rate as {{ t }}
     on {{ t }}.currency = '{{ t | upper }}' and {{ t }}.period_start = f.period_start and {{ t }}.period_end = f.period_end
 {% endfor %}
+-- 金・原油・暗号資産などを持つだけの上場投資信託は会社ではない。業種が商品先物の仲介 (SIC 6221) で、売上高が無い
+where not (c.country = 'US' and coalesce(c.industry, '') = 'Commodity Contracts Brokers & Dealers' and f.revenue is null)
 order by revenue_usd desc nulls last, page_key

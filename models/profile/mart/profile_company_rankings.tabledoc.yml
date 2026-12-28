@@ -19,6 +19,7 @@ description:
     Number of employees and average annual salary are available for Japan only. Average annual salary is the figure of the filing company itself (non-consolidated), so holding companies report it for a small headcount.
 
     Market capitalization is an approximate value as of the end of the fiscal period, not a current one. For Japan, the share price is derived from the PER stated in the annual securities report, or, when no PER is stated (for example, for a loss), from the prior share price and the total shareholder return. Companies for which neither is possible are not ranked (treasury shares are excluded). For the United States, it is the closing price at the period end multiplied by the number of shares on the cover of the annual report (company_market_caps in us_filings).
+primary_key: [ranking_key]
 sources: [disclosure2, edgar]
 columns:
   - name: ranking_key

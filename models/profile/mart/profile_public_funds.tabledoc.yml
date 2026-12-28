@@ -11,6 +11,7 @@ description:
     Subsidies and national contract awards received by corporations, one row per record. Join to the `companies` table by corporate number.
 
     Subsidies come from gBizINFO and national contract awards from the Government Procurement Portal. gBizINFO subsidies have no identifier in the original data, so `source_record_id` is NULL for them. Jgrants (Jグランツ) is not included because it publishes calls for applications for subsidy programs and has no recipient corporations.
+primary_key: [fund_id]
 sources: [info, p-portal]
 columns:
   - name: fund_id

@@ -7,6 +7,7 @@ description:
     `company_pages` テーブルの会社を、名称・英語の名称・証券コードやティッカーから検索するための一覧です。1 行が 1 社で、`page_key` で `company_pages` と結合できます。
   en: |-
     A list for finding the companies in the `company_pages` table by name, English name, securities code or ticker. One row per company; join to `company_pages` by `page_key`.
+primary_key: [page_key]
 sources: [houjin-bangou, info, disclosure2, edgar]
 columns:
   - name: page_key

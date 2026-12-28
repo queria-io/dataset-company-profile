@@ -19,6 +19,7 @@ description:
     Repeated items are LISTs. Financial results and filings are ordered newest first, the others by amount or ratio, up to a fixed number of entries. Total counts and sums are in the `*_count` and `*_total_amount` columns. Read the full records from the source tables (`financials`, `public_funds`, and the `edinet`, `rssystem` and `us_filings` datasets).
 
     Amounts are in the reported currency and are not converted. Values from companies that use different accounting standards are not directly comparable.
+primary_key: [page_key]
 sources: [houjin-bangou, info, disclosure2, p-portal, rssystem, edgar, wikidata]
 columns:
   - name: page_key

@@ -15,6 +15,7 @@ description:
     The table reads the major shareholders and the affiliated entities reported in securities reports, using only the latest fiscal year of each filer. When the same two companies are reported in more than one place (as a major shareholder and as an other affiliated company, or in the reports of both the parent and the subsidiary), they are merged into one row and `relation` holds the strongest relation.
 
     Reports give only the name of the other company, so the name is matched to the registered names of existing corporations to find its corporate number. Major shareholders without a corporate number (individuals, foreign institutions and others) are not included. Affiliated entities without a corporate number (such as foreign subsidiaries) are included by name with a NULL corporate number.
+primary_key: [relation_id]
 sources: [disclosure2, houjin-bangou]
 columns:
   - name: relation_id

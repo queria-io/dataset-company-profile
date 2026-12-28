@@ -15,6 +15,7 @@ description:
     Filter by `id_type` and `id_value` to find the company for an identifier, or by `country` and `company_id` to list the identifiers of a company.
 
     Mappings taken from Wikidata are limited to pairs where one Wikidata item and one company match one to one. LEIs are matched by the registration number in the GLEIF record (the corporate number for Japan, the CIK for the United States), and supplemented with SEC filings and Wikidata. Lapsed and retired LEIs are included. Coverage is not complete, because some companies have no LEI and some GLEIF records have no registration number. ISIN and ROR, the identifier for research organizations, cover only companies registered in Wikidata.
+primary_key: [country, company_id_type, company_id, id_type, id_value]
 sources: [houjin-bangou, disclosure2, edgar, gleif, wikidata]
 columns:
   - name: country

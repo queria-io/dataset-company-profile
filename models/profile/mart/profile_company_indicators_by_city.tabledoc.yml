@@ -11,6 +11,7 @@ description:
     Company indicators for each city: the number of active corporations, the number of listed companies, the median of the average annual salary of listed companies, the totals of subsidies and national contract awards, and the numbers of corporations established and closed in the last year. Each row is one city.
 
     The period for establishments and closures runs from `period_start` to `period_end`, inclusive. Establishments are counted by the corporate number assignment date, and closures by the closure date in the registration record.
+primary_key: [city_code]
 sources: [houjin-bangou, info, disclosure2, p-portal]
 columns:
   - name: prefecture_code

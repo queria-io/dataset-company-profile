@@ -11,6 +11,7 @@ description:
     Maps EDINET industries and U.S. Standard Industrial Classification (SIC) codes to 30 common industry groups. One row is one EDINET industry or one range of SIC codes.
 
     There is no official correspondence, so Queria made this one from the names of the classifications. Blank check companies (SIC 6770) are in other financial services.
+primary_key: [classification, code_from, code_to]
 columns:
   - name: classification
     title:

@@ -13,7 +13,7 @@ with company as (
             u.market_cap_usd
         ) as market_cap
     from {{ ref('profile_company_pages') }} as p
-    left join {{ ref('stg_us_filings_company_market_caps') }} as u
+    left join {{ ref('int_us_filings_company_market_caps') }} as u
         on p.country = 'US' and u.cik = p.company_id and u.period_end = p.financials[1].period_end
     where financials is not null
 ),

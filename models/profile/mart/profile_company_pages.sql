@@ -207,7 +207,7 @@ us_financial_list as (
             'revenue': revenue, 'operating_income': operating_income,
             'net_income': net_income, 'total_assets': total_assets, 'source_url': source_url
         } order by period_end desc, accession_number desc)[1:5] as financials
-    from {{ ref('stg_us_filings_company_financials') }}
+    from {{ ref('int_us_filings_company_financials') }}
     group by cik
 ),
 

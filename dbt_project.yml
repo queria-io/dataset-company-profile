@@ -35,6 +35,9 @@ models:
       # テーブルにすると同じ行を 2 重に持つので、ephemeral にする
       stg:
         +materialized: ephemeral
+      # stg の行を読み替えるだけなので、実体化しない
+      intermediate:
+        +materialized: ephemeral
       +pre-hook:
         - "CREATE SCHEMA IF NOT EXISTS company_profile.profile"
         - "CALL company_profile.set_option('parquet_row_group_size', 2048, schema => 'profile')"

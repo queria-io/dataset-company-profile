@@ -105,8 +105,8 @@ us_financial as (
         roe, revenue_growth,
         m.market_cap_usd,
         f.source_url
-    from {{ ref('stg_us_filings_company_financials') }} as f
-    left join {{ ref('stg_us_filings_company_market_caps') }} as m using (cik, period_end)
+    from {{ ref('int_us_filings_company_financials') }} as f
+    left join {{ ref('int_us_filings_company_market_caps') }} as m using (cik, period_end)
 ),
 
 financial as (

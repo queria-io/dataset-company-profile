@@ -4,44 +4,42 @@ title:
   en: Company comparison
 description:
   ja: |-
-    日本・米国・その他の国の会社を、最新の決算期の値で並べて比べるための表です。
+    日本・米国・欧州などの会社を、最新の決算期の値で並べて比べるための表です。
 
     1 行が 1 社で、金額を報告の通貨・米ドル・円の 3 つで持ちます。ユーロ・ポンド・ルピーには、米ドルの値にレートの列を掛けて換算できます。
 
-    - 日本は EDINET に有価証券報告書を出している上場企業、ほかは SEC に年次報告書を出していてティッカーのある会社です。米国以外の会社は、米国に開示している会社だけです
-    - 日本と米国の両方に開示している会社は、日本の行だけを収録します
-    - 金・原油・暗号資産などを持つだけの上場投資信託は収録していません
+    - 日本は EDINET に有価証券報告書を出している上場企業、米国は SEC に年次報告書を出していてティッカーのある会社（米国以外の会社を含む）、欧州は、英国や EU などの国で XBRL の年次報告書を届け出た会社です
+    - 複数の国に開示している会社は 1 行だけです。日本、米国、欧州の順に、先にある行を収録します
     - 会計基準（Japan GAAP・US GAAP・IFRS）の違いは調整していません。基準で定義が変わる営業利益より、売上高・純利益・自己資本のほうが、国をまたぐ比較に向きます
 
     換算の方法などの注意は、このテーブルのガイドにあります。
   en: |-
-    Compares companies in Japan, the United States and other countries by their latest fiscal period.
+    Compares companies in Japan, the United States, Europe and elsewhere by their latest fiscal period.
 
     One row is one company, with amounts in the reporting currency, US dollars and yen. Multiply the US dollar amounts by the rate columns to get euros, pounds or rupees.
 
-    - Japan covers listed companies that file annual securities reports on EDINET. Other rows are companies with a ticker that file annual reports with the SEC, so companies outside Japan and the United States are included only if they file in the United States
-    - Companies that file in both Japan and the United States appear only once, as the Japanese row
-    - Exchange-traded trusts that only hold gold, oil, crypto assets and the like are not included
+    - Japan covers listed companies that file annual securities reports on EDINET. The United States covers companies with a ticker that file annual reports with the SEC, including foreign companies. Europe covers companies that filed XBRL annual reports in the UK, EU countries and their neighbors
+    - Companies that file in several places appear only once. The Japanese row is kept first, then the US row, then the European row
     - Differences between accounting standards (Japan GAAP, US GAAP, IFRS) are not adjusted. Revenue, net income and owners' equity compare better across countries than operating income, whose definition varies by standard
 
     See the guide of this table for how amounts are converted.
 primary_key: [page_key]
-sources: [disclosure2, edgar, bis, wikidata]
+sources: [disclosure2, edgar, esef, bis, gleif, wikidata]
 columns:
   - name: page_key
     title:
       ja: キー
       en: Key
     description:
-      ja: company_pages の page_key と同じ値
-      en: Same value as page_key in company_pages
+      ja: JP と US の行は company_pages の page_key と同じ値。欧州の行は「国-LEI」で、company_pages にはありません
+      en: For JP and US rows, the same value as page_key in company_pages. For European rows, the country and the LEI joined by a hyphen, which is not in company_pages
   - name: country
     title:
       ja: ID の国
       en: Country of the ID
     description:
-      ja: company_id を付けた国。JP か US。本社の国は headquarters_country_code
-      en: "Country that assigned company_id: JP or US. See headquarters_country_code for where the head office is"
+      ja: JP・US と、欧州の会社が報告書を届け出た国。本社の国は headquarters_country_code
+      en: "JP, US, or the European country where the report was filed. See headquarters_country_code for where the head office is"
     entity: country
     dimension: categorical
   - name: company_id
@@ -49,15 +47,15 @@ columns:
       ja: 会社の ID
       en: Company ID
     description:
-      ja: JP は 13 桁の法人番号、US は 10 桁の CIK
-      en: 13-digit corporate number for JP, 10-digit CIK for US
+      ja: JP は 13 桁の法人番号、US は 10 桁の CIK、欧州の国は 20 桁の LEI（european_filings の lei）
+      en: 13-digit corporate number for JP, 10-digit CIK for US, 20-character LEI for European countries (lei in european_filings)
   - name: headquarters_country_code
     title:
       ja: 本社の国
       en: Country of head office
     description:
-      ja: ISO 3166-1 の 2 文字。JP の行はすべて JP。US の行は SEC に届け出た主な事業所の国
-      en: 2 letters of ISO 3166-1. Always JP for JP rows; for US rows, the country of the business address registered with the SEC
+      ja: ISO 3166-1 の 2 文字。JP の行はすべて JP。US の行は SEC に届け出た主な事業所の国、欧州の行は LEI に登録された本社の国
+      en: 2 letters of ISO 3166-1. Always JP for JP rows; for US rows, the country of the business address registered with the SEC; for European rows, the country of the head office registered with the LEI
     entity: country
     dimension: categorical
   - name: same_as_page_key
@@ -84,15 +82,15 @@ columns:
       ja: 上場
       en: Listed
     description:
-      ja: 米国の店頭（OTC）だけで取引されている会社は false
-      en: false for companies traded only over the counter (OTC) in the United States
+      ja: 米国の店頭（OTC）だけで取引されている会社は false。欧州の行は、上場しているかが配布元のデータに無いため NULL。債券だけを上場している会社もあります
+      en: false for companies traded only over the counter (OTC) in the United States. NULL for European rows, because the source does not say whether shares are listed; some companies list only bonds
   - name: industry
     title:
       ja: 元の業種
       en: Original industry
     description:
-      ja: JP は EDINET の業種、US は SIC の分類名
-      en: EDINET industry for JP, SIC description for US
+      ja: JP は EDINET の業種、US は SIC の分類名。欧州の行は配布元のデータに無いため NULL
+      en: EDINET industry for JP, SIC description for US. NULL for European rows, because the source does not have it
     dimension: categorical
   - name: industry_group
     title:
@@ -133,8 +131,8 @@ columns:
       ja: 連結
       en: Consolidated
     description:
-      ja: US の行は NULL
-      en: NULL for US rows
+      ja: US の行は NULL。欧州の行は、親会社だけの決算と示した報告書が false、ほかは NULL
+      en: NULL for US rows. For European rows, false when the report is marked as separate financial statements, NULL otherwise
   - name: currency
     title:
       ja: 報告の通貨
@@ -393,5 +391,5 @@ columns:
       ja: 決算の書類
       en: Filing
     description:
-      ja: EDINET か EDGAR の書類のページ
-      en: Page of the filing on EDINET or EDGAR
+      ja: EDINET・EDGAR・filings.xbrl.org の書類のページ
+      en: Page of the filing on EDINET, EDGAR or filings.xbrl.org

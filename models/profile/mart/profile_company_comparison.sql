@@ -1,7 +1,9 @@
 -- 会社を国の区別なく比べるための表。1 社 1 行で、最新の決算期の値を報告の通貨・米ドル・円で持つ。
 -- ほかの通貨は、米ドルの値に usd_<通貨>_average_rate か usd_<通貨>_closing_rate を掛けて出す。
--- 日本は EDINET に提出している上場企業、ほかは SEC に開示していてティッカーのある会社 (米国の外の会社を含む)。
--- 両方に開示している会社は EDINET の行だけを残し、SEC の側は same_as_page_key で指す。
+-- 日本は EDINET に提出している上場企業、SEC に開示していてティッカーのある会社 (米国の外の会社を含む)、
+-- 欧州で ESEF・UKSEF の年次報告書を出している会社。
+-- 日本と米国の両方に開示している会社は EDINET の行だけを残し、SEC の側は same_as_page_key で指す。
+-- 欧州と、日本か米国の両方に開示している会社は、欧州の行を残さない。
 --
 -- 時価総額・PER・PBR は決算期末の時点の概算。日本は有価証券報告書の PER か株主総利回りから、ほかは期末の終値と年次報告書の株数から計算したもの。
 --
@@ -11,6 +13,12 @@
 {% set targets = ['jpy', 'eur', 'gbp', 'inr'] %}
 {% set flows = ['revenue', 'operating_income', 'net_income', 'research_and_development_expenses'] %}
 {% set stocks = ['total_assets', 'owners_equity', 'market_cap'] %}
+{# 会社名の比較で、末尾から除く会社の形と「グループ」「ホールディングス」 #}
+{% set legal_forms = [
+    'plc', 'p l c', 'public limited company', 'public ltd co', 'ltd', 'limited', 'inc', 'incorporated', 'corp',
+    'corporation', 'co', 'company', 'sa', 's a', 'nv', 'n v', 'ab', 'asa', 'a s', 'as', 'se', 's e', 'spa', 's p a',
+    'oyj', 'ag', 'sca', 's c a', 'aktiebolag', 'aktieselskab', 'societe anonyme', 'group', 'holding', 'holdings',
+] %}
 
 with jp_company as (
     select
@@ -71,6 +79,34 @@ same_company as (
     where j.country = 'JP' and u.country = 'US' and name_key <> ''
 ),
 
+-- 欧州の会社。英語の名前は、名前がラテン文字でないとき (ギリシャ語や韓国語など) に LEI の登録の英語名かローマ字の名前を使う
+eu_company as (
+    select
+        f.country_code || '-' || f.lei as page_key,
+        f.country_code as country,
+        f.lei as company_id,
+        coalesce(g.headquarters_address_country_code, f.country_code) as headquarters_country_code,
+        [f.country_code, g.headquarters_address_country_code, g.legal_address_country_code] as country_codes,
+        f.name,
+        if(regexp_matches(f.name, '[\x{0370}-\x{1FFF}\x{3000}-\x{FFEF}]'), o.name, f.name) as name_en,
+        g.name as registered_name,
+        g.legal_entity_number
+    from (select distinct lei, name, country_code from {{ ref('stg_european_filings_company_financials') }}) as f
+    left join {{ ref('stg_gleif_entities') }} as g using (lei)
+    left join (
+        select
+            lei,
+            arg_min(name, (case name_type
+                when 'ALTERNATIVE_LANGUAGE_LEGAL_NAME' then 1
+                when 'PREFERRED_ASCII_TRANSLITERATED_LEGAL_NAME' then 2
+                else 3 end, name)) as name
+        from {{ ref('stg_gleif_other_names') }}
+        where name_type in ('PREFERRED_ASCII_TRANSLITERATED_LEGAL_NAME', 'AUTO_ASCII_TRANSLITERATED_LEGAL_NAME')
+           or (name_type = 'ALTERNATIVE_LANGUAGE_LEGAL_NAME' and name_language_code = 'en')
+        group by lei
+    ) as o using (lei)
+),
+
 jp_financial as (
     select
         f.edinet_code as source_id,
@@ -109,12 +145,31 @@ us_financial as (
     left join {{ ref('stg_us_filings_company_market_caps') }} as m using (cik, period_end)
 ),
 
+eu_financial as (
+    select
+        lei as source_id,
+        period_start, period_end,
+        'IFRS' as accounting_standard,
+        is_consolidated,
+        currency,
+        {% for c in flows + ['total_assets', 'owners_equity'] %}
+        {{ c }},
+        {% endfor %}
+        roe, revenue_growth,
+        source_url
+    from {{ ref('stg_european_filings_company_financials') }}
+),
+
 financial as (
     select
         *,
         -- 伸びは、期間が 1 年の決算どうしで、会計基準と通貨が替わっていないときだけ計算する
         date_diff('day', period_start, period_end) between 350 and 380 as is_full_year
-    from (select * from jp_financial union all by name select * from us_financial)
+    from (
+        select * from jp_financial
+        union all by name select * from us_financial
+        union all by name select * from eu_financial
+    )
 ),
 
 latest as (
@@ -187,6 +242,35 @@ valued as (
         on r.currency = f.currency and r.period_start = f.period_start and r.period_end = f.period_end
 ),
 
+-- 米国と欧州の両方に開示している会社。本社か届け出の国が同じで名前が一致する組と、
+-- 同じ期末・同じ通貨の総資産と純利益がどちらも一致する組
+name_key as (
+    select
+        lei, cik, country_codes,
+        replace(regexp_replace(
+            trim(regexp_replace(lower(strip_accents(regexp_replace(name, '/[A-Z]+/?$', ''))), '[^a-z0-9]+', ' ', 'g')),
+            '( ({{ legal_forms | join('|') }}))+$', ''
+        ), ' ', '') as name_key
+    from (
+        select company_id as lei, null as cik, country_codes, unnest([name, registered_name]) as name from eu_company
+        union all
+        select null, company_id, [headquarters_country_code], name from us_company
+    )
+),
+
+eu_us_company as (
+    select e.lei, u.cik
+    from name_key as e
+    inner join name_key as u using (name_key)
+    where e.lei is not null and u.cik is not null and name_key <> ''
+        and list_contains(e.country_codes, u.country_codes[1])
+    union
+    select e.source_id, u.source_id
+    from eu_financial as e
+    inner join us_financial as u using (period_end, currency, total_assets, net_income)
+    where net_income <> 0
+),
+
 company as (
     select
         j.edinet_code as source_id, j.page_key, j.country, j.company_id,
@@ -207,6 +291,14 @@ company as (
     left join {{ ref('industry_correspondences') }} as i
         on i.classification = 'sic' and u.sic between i.code_from and i.code_to
     where u.page_key not in (select us_page_key from same_company)
+    union all by name
+    select company_id as source_id, page_key, country, company_id, headquarters_country_code, name, name_en
+    from eu_company
+    where company_id not in (
+            select lei from eu_us_company
+            where cik in (select company_id from us_company) and cik in (select source_id from latest)
+        )
+        and coalesce(legal_entity_number, '') not in (select company_id from jp_company)
 )
 
 select
@@ -252,4 +344,6 @@ left join period_rate as {{ t }}
 {% endfor %}
 -- 金・原油・暗号資産などを持つだけの上場投資信託は会社ではない。業種が商品先物の仲介 (SIC 6221) で、売上高が無い
 where not (c.country = 'US' and coalesce(c.industry, '') = 'Commodity Contracts Brokers & Dealers' and f.revenue is null)
+    -- 欧州の会社で、BIS に為替レートの無い通貨 (ザンビアの旧通貨など) を使うものは比べられない
+    and (c.country in ('JP', 'US') or f.closing_rate is not null)
 order by revenue_usd desc nulls last, page_key

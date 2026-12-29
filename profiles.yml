@@ -81,6 +81,13 @@ company_profile:
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/us_filings/tables/"
             OVERRIDE_DATA_PATH: true
+        - path: "ducklake:https://data.queria.io/datasets/queria/european_filings/metadata.db"
+          alias: european_filings
+          is_ducklake: true
+          read_only: true
+          options:
+            DATA_PATH: "https://data.queria.io/datasets/queria/european_filings/tables/"
+            OVERRIDE_DATA_PATH: true
         - path: "ducklake:https://data.queria.io/datasets/queria/gleif/metadata.db"
           alias: gleif
           is_ducklake: true

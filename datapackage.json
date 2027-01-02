@@ -154,6 +154,15 @@
   "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
   "fdl:id": "01a2b215-bf2f-7fe3-b606-a5c8f1f3adfb",
   "repository": "https://github.com/queria-io/dataset-company-profile",
+  "documents": [
+    "semantics/municipalities.ossie.yaml"
+  ],
+  "fdl:dependencies": {
+    "lg_code": {
+      "url": "https://data.queria.io/datasets/queria/lg_code/",
+      "version": "=1.4.0"
+    }
+  },
   "fdl:dbt": {
     "manifest": "target/manifest.json",
     "sql": true

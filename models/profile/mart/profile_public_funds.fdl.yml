@@ -1,0 +1,95 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: profile.public_funds
+title:
+  ja: 法人が受け取った公的なお金
+  en: Public funds received by corporations
+description:
+  ja: '法人が受け取った補助金と国の落札を、1 件 1 行で収録したテーブルです。法人番号で `companies` テーブルと結合できます。
+
+
+    補助金は gBizINFO、国の落札は調達ポータルから取得します。gBizINFO の補助金には原本 ID がないため、該当する `source_record_id`
+    は NULL です。Jグランツは制度の公募情報で受給法人を持たないため、このテーブルには含めません。'
+  en: 'Subsidies and national contract awards received by corporations, one row per
+    record. Join to the `companies` table by corporate number.
+
+
+    Subsidies come from gBizINFO and national contract awards from the Government
+    Procurement Portal. gBizINFO subsidies have no identifier in the original data,
+    so `source_record_id` is NULL for them. Jgrants (Jグランツ) is not included because
+    it publishes calls for applications for subsidy programs and has no recipient
+    corporations.'
+primary_key:
+- fund_id
+sources:
+- info
+- p-portal
+columns:
+- name: fund_id
+  title:
+    ja: 行 ID
+    en: Row ID
+  description:
+    ja: 出典・法人番号・内容・金額・日付のハッシュと、同じ内容の行の連番から作った識別子
+    en: Identifier made from a hash of source, corporate number, content, amount and
+      date, plus a sequence number for rows with the same content
+- name: legal_entity_number
+  title:
+    ja: 法人番号
+    en: Corporate number
+  description:
+    ja: 13 桁
+    en: 13 digits
+  entity: jp.legal_entity
+- name: company_name
+  title:
+    ja: 商号または名称
+    en: Trade name or name
+  description:
+    ja: 原典に記載された名称
+    en: Name as written in the source
+- name: fund_type
+  title:
+    ja: 種類
+    en: Kind
+  description:
+    ja: subsidy=補助金、procurement=国の落札
+    en: subsidy=subsidy, procurement=national government contract award
+  dimension: categorical
+- name: title
+  title:
+    ja: 件名
+    en: Subject
+- name: amount
+  title:
+    ja: 金額
+    en: Amount
+  description:
+    ja: 円
+    en: yen
+- name: event_date
+  title:
+    ja: 日付
+    en: Date
+  description:
+    ja: 補助金は交付決定日、落札は落札決定日
+    en: Grant decision date for subsidies, award decision date for successful bids
+- name: issuer
+  title:
+    ja: 交付・発注機関
+    en: Granting or ordering agency
+- name: source_dataset
+  title:
+    ja: 出典データセット
+    en: Source dataset
+- name: source_table
+  title:
+    ja: 出典テーブル
+    en: Source table
+- name: source_record_id
+  title:
+    ja: 原本 ID
+    en: Original document ID
+  description:
+    ja: 調達ポータルは調達案件番号。gBizINFO の補助金は原本に ID 列がないため NULL
+    en: Procurement item number for the Government Electronic Procurement portal.
+      NULL for gBizINFO subsidies because the original has no ID column

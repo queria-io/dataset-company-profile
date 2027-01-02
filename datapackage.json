@@ -1,0 +1,161 @@
+{
+  "name": "company_profile",
+  "title": {
+    "ja": "企業カルテ",
+    "en": "Company profile"
+  },
+  "description": {
+    "ja": "法人番号を軸に、法人の基本情報・企業属性・上場情報・最新の売上高・人的資本・補助金と国の落札・有価証券報告書の財務の訂正履歴をまとめたデータセットです。会社 1 社の決算・大株主・国の事業からの受取を 1 行で取得できるテーブルもあり、こちらは米国の SEC に開示している会社も収録します。\n\n国税庁法人番号公表サイト、gBizINFO、EDINET、調達ポータル、女性の活躍推進企業データベース、行政事業レビュー見える化サイト、SEC EDGAR、Wikidata の公開データを Queria が加工しています。",
+    "en": "A dataset organized around the corporate number. It brings together the basic information of a corporation, company attributes, listing information, the latest sales, human capital, subsidies and national contract awards, and the correction history of financial data in securities reports. It also has a table that returns one company's financial results, major shareholders and payments from national government projects in a single row; that table covers companies that file with the U.S. SEC as well.\n\nQueria processes public data from the National Tax Agency Corporate Number Publication Site, gBizINFO, EDINET, the Government Procurement Portal, the Database for Women's Participation and Career Advancement, the Administrative Project Review site, SEC EDGAR, and Wikidata."
+  },
+  "image": "cover.png",
+  "topics": {
+    "ja": [
+      "企業",
+      "法人",
+      "法人番号",
+      "上場企業",
+      "売上高",
+      "平均年間給与",
+      "補助金",
+      "落札"
+    ],
+    "en": [
+      "companies",
+      "corporations",
+      "corporate number",
+      "listed companies",
+      "sales",
+      "average annual salary",
+      "subsidies",
+      "contract awards"
+    ]
+  },
+  "language": "ja",
+  "licenses": [
+    "CC-BY-4.0",
+    "JP-GOV-STD-2.0",
+    "JP-PDL-1.0",
+    "CC0-1.0",
+    {
+      "id": "sec-website-dissemination",
+      "title": "SEC.gov Website Dissemination",
+      "url": "https://www.sec.gov/privacy.htm#dissemination",
+      "commercial_use": true,
+      "share_alike": false,
+      "attribution_required": false
+    },
+    {
+      "id": "bis-terms",
+      "title": "BIS Terms of Use",
+      "url": "https://data.bis.org/help/legal",
+      "commercial_use": true,
+      "share_alike": false,
+      "attribution_required": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "houjin-bangou",
+      "title": "国税庁法人番号公表サイト",
+      "url": "https://www.houjin-bangou.nta.go.jp/"
+    },
+    {
+      "id": "info",
+      "title": "gBizINFO",
+      "url": "https://info.gbiz.go.jp/"
+    },
+    {
+      "id": "disclosure2",
+      "title": "EDINET",
+      "url": "https://disclosure2.edinet-fsa.go.jp/"
+    },
+    {
+      "id": "p-portal",
+      "title": "調達ポータル",
+      "url": "https://www.p-portal.go.jp/"
+    },
+    {
+      "id": "positivedb",
+      "title": "女性の活躍推進企業データベース",
+      "url": "https://positive-ryouritsu.mhlw.go.jp/positivedb/"
+    },
+    {
+      "id": "rssystem",
+      "title": "行政事業レビュー見える化サイト",
+      "url": "https://rssystem.go.jp/"
+    },
+    {
+      "id": "edgar",
+      "title": "SEC EDGAR",
+      "url": "https://www.sec.gov/search-filings"
+    },
+    {
+      "id": "bis",
+      "title": "BIS US dollar exchange rates",
+      "url": "https://data.bis.org/topics/XRU"
+    },
+    {
+      "id": "gleif",
+      "title": "GLEIF LEI データ",
+      "url": "https://www.gleif.org/en/lei-data/gleif-golden-copy"
+    },
+    {
+      "id": "wikidata",
+      "title": "Wikidata",
+      "url": "https://www.wikidata.org/"
+    }
+  ],
+  "contributors": [
+    {
+      "id": "nta",
+      "title": "国税庁",
+      "url": "https://www.nta.go.jp/",
+      "roles": [
+        "rightsHolder"
+      ]
+    },
+    {
+      "id": "digital",
+      "title": "デジタル庁",
+      "url": "https://www.digital.go.jp/",
+      "roles": [
+        "rightsHolder"
+      ]
+    },
+    {
+      "id": "fsa",
+      "title": "金融庁",
+      "url": "https://www.fsa.go.jp/",
+      "roles": [
+        "rightsHolder"
+      ]
+    },
+    {
+      "id": "mhlw",
+      "title": "厚生労働省",
+      "url": "https://www.mhlw.go.jp/",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "spatial_coverage": [
+    "JP",
+    "US"
+  ],
+  "update_frequency": "monthly",
+  "synonyms": [
+    "企業カルテ",
+    "法人カルテ",
+    "企業プロファイル",
+    "法人の概要"
+  ],
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "fdl:id": "01a2b215-bf2f-7fe3-b606-a5c8f1f3adfb",
+  "repository": "https://github.com/queria-io/dataset-company-profile",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

@@ -1,4 +1,5 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: profile.industry_correspondences
 title:
   ja: 業種の対応表
   en: Industry correspondences

@@ -163,3 +163,9 @@ DuckLake のカタログを読まずに Parquet を直接読んで法人番号�
 ## ライセンス
 
 このリポジトリのコードのライセンスは [MIT](LICENSE.md) です。データには適用されません。データの利用条件は、出典の説明を確認してください。
+
+## 地域コードと表示名
+
+[Ossie モデル](semantics/municipalities.ossie.yaml) に、`profile.company_indicators_by_city` から 自治体コードの台帳 `queria/lg_code` への参照を定義しています。`prefecture_code` は `main.prefectures.id`、`city_code` は `main.cities5.id`、`local_government_code` は `main.cities6.id` を参照します。
+
+表示には台帳の `title` を使い、絞り込みには元のコードを使います。先頭のゼロを含む文字列のまま照合してください。過去の自治体など、指定した版の台帳にないコードは名称を補わずに残します。
